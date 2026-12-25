@@ -1,0 +1,4679 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 11:19+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "English"
+msgstr "อังกฤษ"
+
+msgid "Italian"
+msgstr "อิตาลี"
+
+msgid "Thai"
+msgstr "ไทย"
+
+msgid "Everyday"
+msgstr "ประจำวัน"
+
+msgid "Banks"
+msgstr "ธนาคาร"
+
+msgid "Investing"
+msgstr "การลงทุน"
+
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+msgid "This page is not available for your account."
+msgstr "หน้านี้ไม่เปิดให้บัญชีของคุณ"
+
+msgid ""
+"This is not a bank emails file (make it with scripts/read_bank_emails.py)."
+msgstr "ไฟล์นี้ไม่ใช่ไฟล์อีเมลธนาคาร (สร้างด้วย scripts/read_bank_emails.py)"
+
+msgid "Account"
+msgstr "บัญชี"
+
+msgid "Who spent it"
+msgstr "ใครเป็นคนจ่าย"
+
+msgid "Bank text"
+msgstr "ข้อความจากธนาคาร"
+
+msgid "Note"
+msgstr "หมายเหตุ"
+
+msgid "Balance"
+msgstr "ยอดคงเหลือ"
+
+msgid "Confirmed balance"
+msgstr "ยอดคงเหลือที่ยืนยันแล้ว"
+
+msgid "Original"
+msgstr "ต้นฉบับ"
+
+msgid "Months"
+msgstr "เดือน"
+
+msgid "Total"
+msgstr "รวม"
+
+msgid "Average"
+msgstr "เฉลี่ย"
+
+msgid "Lots"
+msgstr "ล็อต"
+
+msgid "Avg. price"
+msgstr "ราคาเฉลี่ย"
+
+msgid "Price"
+msgstr "ราคา"
+
+msgid "Margin"
+msgstr "มาร์จิ้น"
+
+msgid "Profit / loss"
+msgstr "กำไร / ขาดทุน"
+
+msgid "Overnight / night"
+msgstr "ค่าข้ามคืน / คืน"
+
+msgid "Value"
+msgstr "มูลค่า"
+
+msgid "Trades"
+msgstr "รายการซื้อขาย"
+
+msgid "Realised P/L"
+msgstr "กำไร/ขาดทุนที่รับรู้"
+
+msgid "Dividends"
+msgstr "เงินปันผล"
+
+msgid "Fees"
+msgstr "ค่าธรรมเนียม"
+
+msgid "Before taxes"
+msgstr "ก่อนหักภาษี"
+
+msgid "Taxes"
+msgstr "ภาษี"
+
+msgid "Net"
+msgstr "สุทธิ"
+
+#, python-format
+msgid "% of net worth"
+msgstr "% ของความมั่งคั่งสุทธิ"
+
+msgid "Bar chart"
+msgstr "กราฟแท่ง"
+
+msgid "Loss"
+msgstr "ขาดทุน"
+
+msgid "Used"
+msgstr "ใช้แล้ว"
+
+msgid "Left"
+msgstr "คงเหลือ"
+
+msgid "Expires"
+msgstr "หมดอายุ"
+
+msgid "New losses"
+msgstr "ขาดทุนใหม่"
+
+msgid "Used against gains"
+msgstr "ใช้หักกับกำไร"
+
+msgid "Expired"
+msgstr "หมดอายุแล้ว"
+
+msgid "Tax saved"
+msgstr "ภาษีที่ประหยัดได้"
+
+msgid "Realised"
+msgstr "รับรู้แล้ว"
+
+msgid "Fees and dividends"
+msgstr "ค่าธรรมเนียมและเงินปันผล"
+
+msgid "Open"
+msgstr "เปิดอยู่"
+
+msgid "Closed"
+msgstr "ปิดเมื่อ"
+
+msgid "Open → close"
+msgstr "เปิด → ปิด"
+
+msgid "Phase"
+msgstr "ช่วง"
+
+msgid "Cycle"
+msgstr "วัฏจักร"
+
+msgid "Saving/m"
+msgstr "ออม/ด."
+
+msgid "Start capital"
+msgstr "ทุนต้นปี"
+
+msgid "P&L"
+msgstr "กำไร/ขาดทุน"
+
+msgid "Flow"
+msgstr "เงินเข้า/ออก"
+
+msgid "End capital"
+msgstr "ทุนสิ้นปี"
+
+msgid "Withdrawal/m"
+msgstr "ถอน/ด."
+
+msgid "State"
+msgstr "สถานะ"
+
+msgid "At most 2 decimals (more only for crypto accounts)."
+msgstr "ทศนิยมได้ไม่เกิน 2 ตำแหน่ง (มากกว่านี้เฉพาะบัญชีคริปโต)"
+
+msgid "Too many wrong passwords: wait 15 minutes and try again."
+msgstr "ใส่รหัสผ่านผิดหลายครั้งเกินไป รอ 15 นาทีแล้วลองใหม่"
+
+msgid "Type"
+msgstr "ประเภท"
+
+msgid "Expense"
+msgstr "รายจ่าย"
+
+msgid "Income"
+msgstr "รายรับ"
+
+msgid "Transfer"
+msgstr "โอน"
+
+msgid "Amount"
+msgstr "จำนวนเงิน"
+
+msgid "Currency"
+msgstr "สกุลเงิน"
+
+msgid "Category"
+msgstr "หมวดหมู่"
+
+msgid "Date"
+msgstr "วันที่"
+
+msgid "Description"
+msgstr "รายละเอียด"
+
+msgid "Amount charged by the bank (optional)"
+msgstr "จำนวนเงินที่ธนาคารหัก (ไม่บังคับ)"
+
+msgid ""
+"Only when paying in another currency. Leave empty to estimate it with "
+"today's exchange rate."
+msgstr ""
+"ใช้เฉพาะเมื่อจ่ายด้วยสกุลเงินอื่น "
+"เว้นว่างไว้เพื่อประมาณจากอัตราแลกเปลี่ยนวันนี้"
+
+msgid "To account"
+msgstr "ไปยังบัญชี"
+
+msgid "Amount received"
+msgstr "จำนวนที่ได้รับ"
+
+msgid ""
+"In the currency of the account it went to. Leave empty to estimate it with "
+"that day's exchange rate."
+msgstr ""
+"เป็นสกุลเงินของบัญชีปลายทาง "
+"เว้นว่างไว้เพื่อประมาณด้วยอัตราแลกเปลี่ยนของวันนั้น"
+
+msgid ""
+"Normally the owner of the account. Change it when one paid with the other's "
+"card, or for a shared expense."
+msgstr ""
+"ปกติคือเจ้าของบัญชี เปลี่ยนได้เมื่อคนหนึ่งจ่ายด้วยบัตรของอีกคน "
+"หรือเป็นค่าใช้จ่ายร่วมกัน"
+
+msgid "Choose the account the money went to."
+msgstr "เลือกบัญชีที่เงินโอนไป"
+
+msgid "Choose another account than the one it left."
+msgstr "เลือกบัญชีที่ไม่ใช่บัญชีต้นทาง"
+
+msgid "Shown as spending in reports (not for income, savings…)."
+msgstr "นับเป็นรายจ่ายในรายงาน (ไม่ใช่รายรับหรือเงินออม…)"
+
+msgid ""
+"Money moved between your own accounts: left out of income and spending."
+msgstr "เงินที่โอนระหว่างบัญชีของคุณเอง ไม่นับเป็นรายรับหรือรายจ่าย"
+
+msgid ""
+"Investments and their results: left out of spending, shown in Profit and "
+"loss."
+msgstr "การลงทุนและผลลัพธ์ ไม่นับเป็นรายจ่าย แสดงในหน้ากำไรและขาดทุน"
+
+msgid "Buying something that keeps value (Net worth › Assets)."
+msgstr "ซื้อของที่ยังมีมูลค่า (ความมั่งคั่งสุทธิ › ทรัพย์สิน)"
+
+msgid "General category"
+msgstr "หมวดหมู่หลัก"
+
+msgid "– none: this is a general category –"
+msgstr "– ไม่มี: นี่คือหมวดหมู่หลัก –"
+
+msgid "Leave empty to have it translated."
+msgstr "เว้นว่างไว้เพื่อให้แปลอัตโนมัติ"
+
+#, python-format
+msgid "name (%(language)s)"
+msgstr "ชื่อ (%(language)s)"
+
+msgid "It has specific categories: move them first, or keep it general."
+msgstr "มีหมวดหมู่ย่อยอยู่ ย้ายออกก่อน หรือคงเป็นหมวดหมู่หลัก"
+
+msgid ""
+"It has movements, which need a specific category: keep a general category "
+"above it."
+msgstr "มีรายการที่ต้องใช้หมวดหมู่ย่อย ให้คงหมวดหมู่หลักไว้ด้านบน"
+
+msgid "There is already a category with this name here."
+msgstr "มีหมวดหมู่ชื่อนี้อยู่แล้ว"
+
+msgid "Statement file"
+msgstr "ไฟล์รายการเดินบัญชี"
+
+msgid ""
+"PDF, Excel or CSV from Fineco, Hype, Trade Republic, Bangkok Bank, KBank, "
+"Krungsri or SCB."
+msgstr ""
+"PDF, Excel หรือ CSV จาก Fineco, Hype, Trade Republic, Bangkok Bank, KBank, "
+"Krungsri หรือ SCB"
+
+msgid "PDF password"
+msgstr "รหัสผ่าน PDF"
+
+msgid ""
+"Only for protected PDFs (Thai banks). It is used to open the file and never "
+"saved."
+msgstr ""
+"ใช้เฉพาะ PDF ที่มีรหัสผ่าน (ธนาคารไทย) ใช้เปิดไฟล์เท่านั้นและจะไม่ถูกบันทึก"
+
+msgid "Automatic – from the account number on the statement"
+msgstr "อัตโนมัติ – จากเลขที่บัญชีในรายการเดินบัญชี"
+
+msgid "Statement format"
+msgstr "รูปแบบรายการเดินบัญชี"
+
+msgid "Automatic"
+msgstr "อัตโนมัติ"
+
+msgid "display currency"
+msgstr "สกุลเงินที่แสดง"
+
+msgid "language"
+msgstr "ภาษา"
+
+msgid "Value lost on the first 1 January, e.g. 20 for a laptop."
+msgstr "มูลค่าที่ลดลงในวันที่ 1 มกราคมครั้งแรก เช่น 20 สำหรับแล็ปท็อป"
+
+msgid "Value lost on every following 1 January, e.g. 3."
+msgstr "มูลค่าที่ลดลงทุกวันที่ 1 มกราคมหลังจากนั้น เช่น 3"
+
+msgid "Leave empty while you still have it."
+msgstr "เว้นว่างไว้ถ้ายังมีอยู่"
+
+msgid ""
+"What you want to live on, in today's money. The goal is worked out: spending"
+" x 12 / withdrawal rate."
+msgstr ""
+"จำนวนที่คุณอยากใช้ชีวิต เป็นมูลค่าเงินวันนี้ เป้าหมายคำนวณจาก ค่าใช้จ่าย x "
+"12 / อัตราการถอน"
+
+msgid "Instead of the spending: a net worth you choose yourself."
+msgstr "แทนค่าใช้จ่าย: ความมั่งคั่งสุทธิที่คุณเลือกเอง"
+
+msgid ""
+"How much of the money you take out every year. 4% is the usual rule for 30 "
+"years, 3% to 3.5% to be safer for longer."
+msgstr ""
+"ถอนเงินใช้ปีละเท่าไร 4% คือกฎทั่วไปสำหรับ 30 ปี 3% ถึง 3.5% "
+"ปลอดภัยกว่าสำหรับระยะยาวกว่า"
+
+msgid ""
+"What you add every month until then. Do not count what the money earns."
+msgstr "จำนวนที่เพิ่มทุกเดือนจนถึงตอนนั้น ไม่นับผลตอบแทนของเงิน"
+
+msgid "The month you want to live on it. Needed for the \"relax a bit\" line."
+msgstr "เดือนที่คุณอยากเริ่มใช้ชีวิตด้วยเงินนี้ จำเป็นสำหรับเส้นผ่อนคลาย"
+
+msgid "Withdrawal rate, % a year"
+msgstr "อัตราการถอน % ต่อปี"
+
+msgid "Return, % a year"
+msgstr "ผลตอบแทน % ต่อปี"
+
+msgid "What the money earns, after its costs and taxes, before inflation."
+msgstr "ผลตอบแทนของเงินหลังหักค่าใช้จ่ายและภาษี ก่อนหักเงินเฟ้อ"
+
+msgid "Inflation, % a year"
+msgstr "เงินเฟ้อ % ต่อปี"
+
+msgid "Shared with the FIRE page, like the return."
+msgstr "ใช้ร่วมกับหน้า FIRE เช่นเดียวกับผลตอบแทน"
+
+msgid "Enter an amount above zero."
+msgstr "ใส่จำนวนที่มากกว่าศูนย์"
+
+msgid "Fill in the spending or the amount, one of the two."
+msgstr "กรอกค่าใช้จ่ายหรือจำนวนเงิน อย่างใดอย่างหนึ่ง"
+
+msgid "This amount is too big."
+msgstr "จำนวนนี้มากเกินไป"
+
+msgid "Choose this month or a later one."
+msgstr "เลือกเดือนนี้หรือเดือนถัดไป"
+
+msgid "This date is too far away."
+msgstr "วันที่นี้ไกลเกินไป"
+
+msgid "A general category counts all its specific ones."
+msgstr "หมวดหมู่หลักรวมหมวดหมู่ย่อยทั้งหมด"
+
+msgid ""
+"What is left at the end of a month is added to the next one; what is "
+"overspent is taken off."
+msgstr ""
+"ส่วนที่เหลือเมื่อสิ้นเดือนจะเพิ่มไปเดือนถัดไป ส่วนที่ใช้เกินจะถูกหักออก"
+
+msgid "The first month counted."
+msgstr "เดือนแรกที่นับ"
+
+msgid "Household (everybody)"
+msgstr "ครัวเรือน (ทุกคน)"
+
+msgid "In the account's currency."
+msgstr "ในสกุลเงินของบัญชี"
+
+msgid ""
+"Optional: words the bank writes for it, e.g. the landlord's name. Without "
+"words or category any movement with the amount counts."
+msgstr ""
+"ไม่บังคับ: คำที่ธนาคารเขียน เช่น ชื่อเจ้าของบ้าน ถ้าไม่มีคำหรือหมวดหมู่ "
+"รายการใดก็ได้ที่มีจำนวนนี้จะนับ"
+
+msgid ""
+"Optional: only movements of this category (a general one counts its specific"
+" ones)."
+msgstr "ไม่บังคับ: เฉพาะรายการในหมวดหมู่นี้ (หมวดหมู่หลักรวมหมวดหมู่ย่อย)"
+
+msgid "How much the amount may differ, e.g. 10."
+msgstr "จำนวนเงินต่างได้เท่าไร เช่น 10"
+
+msgid "The first month it is expected."
+msgstr "เดือนแรกที่คาดว่าจะมี"
+
+msgid ""
+"Empty while it goes on. Moving house? Set the last month here and add the "
+"new payment."
+msgstr ""
+"เว้นว่างไว้ถ้ายังมีต่อไป ย้ายบ้าน? ใส่เดือนสุดท้ายที่นี่แล้วเพิ่มรายการใหม่"
+
+msgid "A day from 1 to 31."
+msgstr "วันที่ 1 ถึง 31"
+
+msgid "Before the first month."
+msgstr "ก่อนเดือนแรก"
+
+msgid ""
+"Units of the instrument currency for 1 EUR (Fineco \"Cambio\"). Leave empty "
+"for the rate of that day."
+msgstr ""
+"จำนวนหน่วยของสกุลเงินตราสารต่อ 1 EUR (\"Cambio\" ของ Fineco) "
+"เว้นว่างเพื่อใช้อัตราของวันนั้น"
+
+msgid "Leave empty to compute it."
+msgstr "เว้นว่างไว้เพื่อคำนวณอัตโนมัติ"
+
+msgid "CFD and futures only; empty = the instrument's default."
+msgstr "เฉพาะ CFD และฟิวเจอร์ส ว่างไว้ = ค่าเริ่มต้นของสินทรัพย์"
+
+msgid "Must be more than zero."
+msgstr "ต้องมากกว่าศูนย์"
+
+msgid "No exchange rate for that day: type the one of the broker."
+msgstr "ไม่มีอัตราแลกเปลี่ยนของวันนั้น: ใส่อัตราของโบรกเกอร์"
+
+msgid ""
+"Value of 1 contract = price x multiplier (e.g. 50 for the E-mini S&P 500 "
+"future, 1 for shares and CFDs)."
+msgstr ""
+"มูลค่า 1 สัญญา = ราคา x ตัวคูณ (เช่น 50 สำหรับฟิวเจอร์ส E-mini S&P 500, 1 "
+"สำหรับหุ้นและ CFD)"
+
+msgid ""
+"Yahoo Finance symbol for the daily price, e.g. NFLX, ^GSPC, ES=F (S&P 500 "
+"future), ETH-EUR. Empty = no automatic price."
+msgstr ""
+"สัญลักษณ์ Yahoo Finance สำหรับราคารายวัน เช่น NFLX, ^GSPC, ES=F (ฟิวเจอร์ส "
+"S&P 500), ETH-EUR ว่าง = ไม่มีราคาอัตโนมัติ"
+
+msgid "What a CFD or future is on: it sets the overnight cost."
+msgstr "สินทรัพย์อ้างอิงของ CFD หรือฟิวเจอร์ส: ใช้กำหนดค่าข้ามคืน"
+
+#, python-format
+msgid "CFDs and futures: margin % used when a trade has none."
+msgstr "CFD และฟิวเจอร์ส: มาร์จิ้น % ที่ใช้เมื่อรายการซื้อขายไม่ได้ระบุ"
+
+msgid "Fineco securities list (Excel)"
+msgstr "รายการหลักทรัพย์ Fineco (Excel)"
+
+#, python-format
+msgid "Account owner (%(name)s)"
+msgstr "เจ้าของบัญชี (%(name)s)"
+
+msgid "Account owner"
+msgstr "เจ้าของบัญชี"
+
+msgid "Shared"
+msgstr "ใช้ร่วมกัน"
+
+msgid "Amount in the original currency"
+msgstr "จำนวนเงินในสกุลเดิม"
+
+msgid ""
+"Only when paid in another currency than the account's. Up to 8 decimals, for"
+" crypto (0.12345)."
+msgstr ""
+"เฉพาะเมื่อจ่ายด้วยสกุลเงินอื่นที่ไม่ใช่ของบัญชี ทศนิยมได้ถึง 8 ตำแหน่ง "
+"สำหรับคริปโต (0.12345)"
+
+msgid "Tags"
+msgstr "แท็ก"
+
+msgid ""
+"Separated by commas, e.g. Thailand, Trip 2026. New names become new tags."
+msgstr "คั่นด้วยจุลภาค เช่น ไทย, ทริป 2026 ชื่อใหม่จะกลายเป็นแท็กใหม่"
+
+msgid "Confirmed (checked on Review)"
+msgstr "ยืนยันแล้ว (ตรวจสอบในหน้าตรวจสอบ)"
+
+msgid "Time (optional)"
+msgstr "เวลา (ไม่บังคับ)"
+
+msgid "Original currency"
+msgstr "สกุลเงินเดิม"
+
+msgid "Use a colour"
+msgstr "ใช้สี"
+
+msgid "PNG, JPG or WebP, up to 2 MB."
+msgstr "PNG, JPG หรือ WebP ไม่เกิน 2 MB"
+
+msgid "Use a colour like #1a5fb4."
+msgstr "ใช้สีแบบ #1a5fb4"
+
+msgid "The image is larger than 2 MB."
+msgstr "รูปภาพใหญ่เกิน 2 MB"
+
+msgid "This is not an image."
+msgstr "ไฟล์นี้ไม่ใช่รูปภาพ"
+
+msgid "Use a PNG, JPG or WebP image."
+msgstr "ใช้รูป PNG, JPG หรือ WebP"
+
+#, python-format
+msgid "The database has errors: %(detail)s"
+msgstr "ฐานข้อมูลมีข้อผิดพลาด: %(detail)s"
+
+msgid "No backup found."
+msgstr "ไม่พบข้อมูลสำรอง"
+
+#, python-format
+msgid "The last backup is %(hours)s hours old."
+msgstr "ข้อมูลสำรองล่าสุดเมื่อ %(hours)s ชั่วโมงที่แล้ว"
+
+msgid ""
+"The backups are not copied to Google Drive yet (README, Off-site backup)."
+msgstr ""
+"ยังไม่ได้คัดลอกข้อมูลสำรองไปยัง Google Drive (README, Off-site backup)"
+
+#, python-format
+msgid "The copy of the backup to Google Drive failed: %(detail)s"
+msgstr "การคัดลอกข้อมูลสำรองไปยัง Google Drive ล้มเหลว: %(detail)s"
+
+#, python-format
+msgid "The last copy on Google Drive is %(hours)s hours old."
+msgstr "สำเนาล่าสุดบน Google Drive เก่า %(hours)s ชั่วโมง"
+
+msgid "No exchange rates downloaded yet."
+msgstr "ยังไม่ได้ดาวน์โหลดอัตราแลกเปลี่ยน"
+
+#, python-format
+msgid "The exchange rates are %(days)s days old."
+msgstr "อัตราแลกเปลี่ยนเก่า %(days)s วัน"
+
+msgid "No investment prices downloaded yet."
+msgstr "ยังไม่ได้ดาวน์โหลดราคาการลงทุน"
+
+#, python-format
+msgid "The investment prices are %(days)s days old."
+msgstr "ราคาการลงทุนเก่า %(days)s วัน"
+
+#, python-format
+msgid "Old or missing reference rates for overnight costs: %(currencies)s."
+msgstr "อัตราอ้างอิงสำหรับค่าข้ามคืนเก่าหรือไม่มี: %(currencies)s"
+
+#, python-format
+msgid "%(n)s texts are waiting to be translated."
+msgstr "มี %(n)s ข้อความรอการแปล"
+
+#, python-format
+msgid "Only %(gb)s GB free on the disk."
+msgstr "พื้นที่ดิสก์เหลือเพียง %(gb)s GB"
+
+msgid "The SD card is not checked yet (README, SD card check)."
+msgstr "ยังไม่ได้ตรวจการ์ด SD (README, SD card check)"
+
+msgid ""
+"The disk of the Pi turned read-only: the SD card is probably failing. "
+"Replace it and restore the last backup."
+msgstr ""
+"ดิสก์ของ Pi กลายเป็นอ่านอย่างเดียว: การ์ด SD น่าจะกำลังเสีย "
+"ให้เปลี่ยนการ์ดและกู้คืนข้อมูลสำรองล่าสุด"
+
+#, python-format
+msgid ""
+"%(n)s disk errors in the last 24 hours: the SD card may be failing. Last: "
+"%(last)s"
+msgstr ""
+"ข้อผิดพลาดของดิสก์ %(n)s ครั้งใน 24 ชั่วโมงล่าสุด: การ์ด SD อาจกำลังเสีย "
+"ล่าสุด: %(last)s"
+
+#, python-format
+msgid "The SD card check has not run for %(hours)s hours."
+msgstr "การตรวจการ์ด SD ไม่ได้ทำงานมา %(hours)s ชั่วโมงแล้ว"
+
+#, python-format
+msgid ""
+"%(n)s errors in the log in the last 24 hours (data/logs/app.log). Last: "
+"%(last)s"
+msgstr ""
+"มีข้อผิดพลาด %(n)s รายการในล็อกช่วง 24 ชั่วโมงที่ผ่านมา (data/logs/app.log) "
+"ล่าสุด: %(last)s"
+
+#, python-format
+msgid "Some pages fail to open: %(pages)s"
+msgstr "บางหน้าเปิดไม่ได้: %(pages)s"
+
+#, python-format
+msgid "A check could not run: %(detail)s"
+msgstr "การตรวจสอบหนึ่งทำงานไม่ได้: %(detail)s"
+
+#, python-format
+msgid "The self-check has not run since %(when)s."
+msgstr "การตรวจสอบอัตโนมัติไม่ได้ทำงานตั้งแต่ %(when)s"
+
+msgid "default account"
+msgstr "บัญชีเริ่มต้น"
+
+msgid "amount"
+msgstr "จำนวนเงิน"
+
+msgid "currency"
+msgstr "สกุลเงิน"
+
+msgid "spending a month to cover"
+msgstr "ค่าใช้จ่ายต่อเดือนที่ต้องการ"
+
+msgid "withdrawal rate"
+msgstr "อัตราการถอน"
+
+msgid "savings a month"
+msgstr "เงินออมต่อเดือน"
+
+msgid "reach it by"
+msgstr "ให้ถึงภายใน"
+
+msgid "Shared: both can see and use"
+msgstr "ใช้ร่วมกัน: ทั้งสองคนเห็นและใช้ได้"
+
+msgid "Personal: the other user sees it read-only"
+msgstr "ส่วนตัว: อีกคนดูได้อย่างเดียว"
+
+msgid "Hidden: only the owner knows it exists"
+msgstr "ซ่อน: เฉพาะเจ้าของที่รู้ว่ามีบัญชีนี้"
+
+msgid "Bank"
+msgstr "ธนาคาร"
+
+msgid "Cash"
+msgstr "เงินสด"
+
+msgid "Broker"
+msgstr "โบรกเกอร์"
+
+msgid "Crypto"
+msgstr "คริปโต"
+
+msgid "E-wallet"
+msgstr "อีวอลเล็ต"
+
+msgid "name"
+msgstr "ชื่อ"
+
+msgid "type"
+msgstr "ประเภท"
+
+msgid "owner"
+msgstr "เจ้าของ"
+
+msgid "visibility"
+msgstr "การมองเห็น"
+
+msgid "opening balance"
+msgstr "ยอดยกมา"
+
+msgid "opening date"
+msgstr "วันที่เริ่มต้น"
+
+msgid "active"
+msgstr "ใช้งานอยู่"
+
+msgid "Not in the checklist"
+msgstr "ไม่อยู่ในรายการตรวจสอบ"
+
+msgid "Every month"
+msgstr "ทุกเดือน"
+
+msgid "Every quarter"
+msgstr "ทุกไตรมาส"
+
+msgid "Every year"
+msgstr "ทุกปี"
+
+msgid "statement to import"
+msgstr "รายการเดินบัญชีที่ต้องนำเข้า"
+
+msgid "The monthly checklist reminds you when it is missing."
+msgstr "รายการตรวจสอบรายเดือนจะเตือนเมื่อยังขาด"
+
+msgid "IBAN / account number"
+msgstr "IBAN / เลขที่บัญชี"
+
+msgid "previous IBANs"
+msgstr "IBAN เดิม"
+
+msgid ""
+"If the bank changed the IBAN: the old ones, separated by commas. Files with "
+"an old IBAN are then recognised as this account."
+msgstr ""
+"หากธนาคารเปลี่ยน IBAN: ใส่ IBAN เดิมคั่นด้วยจุลภาค ไฟล์ที่มี IBAN "
+"เดิมจะถูกจัดเป็นของบัญชีนี้"
+
+msgid "logo"
+msgstr "โลโก้"
+
+msgid "colour"
+msgstr "สี"
+
+msgid "For the icon background, e.g. #1a5fb4."
+msgstr "สีพื้นหลังของไอคอน เช่น #1a5fb4"
+
+msgid "order"
+msgstr "ลำดับ"
+
+msgid "Lower numbers come first."
+msgstr "เลขน้อยแสดงก่อน"
+
+msgid "show on the overview"
+msgstr "แสดงในภาพรวม"
+
+msgid ""
+"When off, the account is not listed on the overview (it still counts in the "
+"totals)."
+msgstr "ถ้าปิด บัญชีจะไม่แสดงในภาพรวม (แต่ยังนับในยอดรวม)"
+
+msgid "Personal"
+msgstr "ส่วนตัว"
+
+msgid "Hidden"
+msgstr "ซ่อน"
+
+msgid "primary category"
+msgstr "หมวดหมู่หลัก"
+
+msgid "name (English)"
+msgstr "ชื่อ (อังกฤษ)"
+
+msgid "name (Italian)"
+msgstr "ชื่อ (อิตาลี)"
+
+msgid "name (Thai)"
+msgstr "ชื่อ (ไทย)"
+
+msgid "icon"
+msgstr "ไอคอน"
+
+msgid "An emoji shown next to the category, e.g. 🍜"
+msgstr "อีโมจิที่แสดงข้างหมวดหมู่ เช่น 🍜"
+
+msgid "counts as spending"
+msgstr "นับเป็นค่าใช้จ่าย"
+
+msgid "internal transfer"
+msgstr "โอนระหว่างบัญชีตัวเอง"
+
+msgid "trading"
+msgstr "การลงทุน"
+
+msgid "asset purchase"
+msgstr "ซื้อทรัพย์สิน"
+
+msgid "categories"
+msgstr "หมวดหมู่"
+
+msgid "account"
+msgstr "บัญชี"
+
+msgid "date"
+msgstr "วันที่"
+
+msgid "time"
+msgstr "เวลา"
+
+msgid "original amount"
+msgstr "จำนวนเงินเดิม"
+
+msgid "original currency"
+msgstr "สกุลเงินเดิม"
+
+msgid "estimated"
+msgstr "ประมาณการ"
+
+msgid "description"
+msgstr "รายละเอียด"
+
+msgid "category"
+msgstr "หมวดหมู่"
+
+msgid "note"
+msgstr "หมายเหตุ"
+
+msgid "value date"
+msgstr "วันที่มีผล"
+
+msgid "bank description"
+msgstr "รายละเอียดจากธนาคาร"
+
+msgid "payee"
+msgstr "ผู้รับเงิน"
+
+msgid "confirmed"
+msgstr "ยืนยันแล้ว"
+
+msgid "other side of the transfer"
+msgstr "อีกฝั่งของการโอน"
+
+msgid "spent by"
+msgstr "จ่ายโดย"
+
+msgid "shared"
+msgstr "ร่วมกัน"
+
+msgid "tags"
+msgstr "แท็ก"
+
+msgid "text contains"
+msgstr "ข้อความมีคำว่า"
+
+msgid "only for account"
+msgstr "เฉพาะบัญชี"
+
+msgid "priority"
+msgstr "ลำดับความสำคัญ"
+
+msgid "Preview"
+msgstr "ดูตัวอย่าง"
+
+msgid "Confirmed"
+msgstr "ยืนยันแล้ว"
+
+msgid "New"
+msgstr "ใหม่"
+
+msgid "Matches an entry added by hand"
+msgstr "ตรงกับรายการที่บันทึกเอง"
+
+msgid "Already imported"
+msgstr "นำเข้าแล้ว"
+
+msgid "Future"
+msgstr "ฟิวเจอร์ส"
+
+msgid "Stock / ETF"
+msgstr "หุ้น / ETF"
+
+msgid "Share"
+msgstr "หุ้น"
+
+msgid "Index"
+msgstr "ดัชนี"
+
+msgid "Forex"
+msgstr "ฟอเร็กซ์"
+
+msgid "Commodity"
+msgstr "สินค้าโภคภัณฑ์"
+
+msgid "Bond"
+msgstr "พันธบัตร"
+
+msgid "symbol"
+msgstr "สัญลักษณ์"
+
+msgid "price currency"
+msgstr "สกุลเงินของราคา"
+
+msgid "multiplier"
+msgstr "ตัวคูณ"
+
+msgid "default margin %"
+msgstr "มาร์จิ้นเริ่มต้น %"
+
+msgid "instrument type"
+msgstr "ประเภทตราสาร"
+
+msgid "price symbol"
+msgstr "สัญลักษณ์ราคา"
+
+msgid "Buy"
+msgstr "ซื้อ"
+
+msgid "Sell"
+msgstr "ขาย"
+
+msgid "instrument"
+msgstr "สินทรัพย์ลงทุน"
+
+msgid "side"
+msgstr "ประเภท"
+
+msgid "quantity"
+msgstr "จำนวน"
+
+msgid "price"
+msgstr "ราคา"
+
+msgid "exchange rate"
+msgstr "อัตราแลกเปลี่ยน"
+
+msgid "counter value (EUR)"
+msgstr "มูลค่า (EUR)"
+
+msgid "margin %"
+msgstr "มาร์จิ้น %"
+
+msgid "closed on"
+msgstr "ปิดเมื่อ"
+
+msgid "paired"
+msgstr "จับคู่แล้ว"
+
+msgid "ratio"
+msgstr "อัตราส่วน"
+
+msgid "New shares for 1 old share, e.g. 10"
+msgstr "หุ้นใหม่ต่อหุ้นเดิม 1 หุ้น เช่น 10"
+
+msgid "valid from"
+msgstr "มีผลตั้งแต่"
+
+msgid "country"
+msgstr "ประเทศ"
+
+msgid "rate %"
+msgstr "อัตรา %"
+
+msgid "taxable"
+msgstr "ยอดที่ต้องเสียภาษี"
+
+msgid "losses used"
+msgstr "ผลขาดทุนที่ใช้แล้ว"
+
+msgid "tax"
+msgstr "ภาษี"
+
+msgid "losses still to use"
+msgstr "ผลขาดทุนที่ยังใช้ได้"
+
+msgid "purchase date"
+msgstr "วันที่ซื้อ"
+
+msgid "purchase price"
+msgstr "ราคาซื้อ"
+
+msgid "first year depreciation %"
+msgstr "ค่าเสื่อมปีแรก %"
+
+msgid "yearly depreciation %"
+msgstr "ค่าเสื่อมรายปี %"
+
+msgid "sold / gone on"
+msgstr "ขาย / ไม่มีแล้วเมื่อ"
+
+msgid "overnight charged on the value net of the margin"
+msgstr "คิดค่าข้ามคืนจากมูลค่าหลังหักมาร์จิ้น"
+
+msgid "Fineco: yes. Otherwise on the whole position value."
+msgstr "Fineco: ใช่ ถ้าไม่ใช่จะคิดจากมูลค่าสถานะทั้งหมด"
+
+msgid "commission per trade (EUR)"
+msgstr "ค่าคอมมิชชันต่อรายการ (EUR)"
+
+#, python-format
+msgid "commission per trade, % of value"
+msgstr "ค่าคอมมิชชันต่อรายการ % ของมูลค่า"
+
+msgid "stamp duty, % a year of the holdings"
+msgstr "อากรแสตมป์ % ต่อปีของสินทรัพย์"
+
+msgid "account fee per year (EUR)"
+msgstr "ค่าธรรมเนียมบัญชีต่อปี (EUR)"
+
+msgid "code"
+msgstr "รหัส"
+
+msgid "rates downloaded"
+msgstr "ดาวน์โหลดอัตรา"
+
+msgid "currencies"
+msgstr "สกุลเงิน"
+
+msgid "Long"
+msgstr "Long (ซื้อ)"
+
+msgid "Short"
+msgstr "Short (ขาย)"
+
+msgid "Long and short"
+msgstr "ทั้ง Long และ Short"
+
+msgid "Traded in EUR"
+msgstr "ซื้อขายเป็น EUR"
+
+msgid "Not traded in EUR"
+msgstr "ไม่ได้ซื้อขายเป็น EUR"
+
+msgid "Any currency"
+msgstr "ทุกสกุลเงิน"
+
+msgid "reference rate +"
+msgstr "อัตราอ้างอิง +"
+
+msgid "− reference rate +"
+msgstr "− อัตราอ้างอิง +"
+
+msgid "flat"
+msgstr "คงที่"
+
+msgid "Any"
+msgstr "ทั้งหมด"
+
+msgid "formula"
+msgstr "สูตร"
+
+msgid "% a year"
+msgstr "% ต่อปี"
+
+msgid "rate % a year"
+msgstr "อัตรา % ต่อปี"
+
+msgid "source"
+msgstr "แหล่งที่มา"
+
+msgid "Italy – regime forfettario"
+msgstr "อิตาลี – regime forfettario"
+
+msgid "estimate the taxes on my work income"
+msgstr "ประมาณภาษีจากรายได้งานของฉัน"
+
+msgid "tax system"
+msgstr "ระบบภาษี"
+
+msgid "profitability coefficient %"
+msgstr "ค่าสัมประสิทธิ์กำไร %"
+
+#, python-format
+msgid ""
+"Of the ATECO code: 78% for most professionals, 67% for IT services, 40% for "
+"shops…"
+msgstr ""
+"ตามรหัส ATECO: 78% สำหรับอาชีพอิสระส่วนใหญ่ 67% สำหรับบริการไอที 40% "
+"สำหรับร้านค้า…"
+
+msgid "substitute tax %"
+msgstr "ภาษีแทน %"
+
+msgid "5% the first five years for a new activity, then 15%."
+msgstr "5% ในห้าปีแรกสำหรับกิจการใหม่ จากนั้น 15%"
+
+msgid "INPS contributions %"
+msgstr "เงินสมทบ INPS %"
+
+msgid "Gestione separata 26.07% (2025). Artisans and traders pay differently."
+msgstr "Gestione separata 26.07% (2025) ช่างฝีมือและผู้ค้าจ่ายต่างกัน"
+
+msgid "work income categories"
+msgstr "หมวดหมู่รายได้จากงาน"
+
+msgid ""
+"Money in under these categories is work income. A general category counts "
+"all its specific ones; to leave one out (e.g. NASPI), tick only the specific"
+" ones you want. Everything else (transfers, gifts, refunds) is not taxed."
+msgstr ""
+"เงินเข้าในหมวดหมู่เหล่านี้คือรายได้จากงาน หมวดหมู่หลักนับรวมหมวดย่อยทั้งหมด "
+"ถ้าจะไม่นับบางหมวด (เช่น NASPI) ให้เลือกเฉพาะหมวดย่อยที่ต้องการ อย่างอื่น "
+"(โอนเงิน ของขวัญ เงินคืน) ไม่เสียภาษี"
+
+msgid "first year of the activity"
+msgstr "ปีแรกของกิจการ"
+
+msgid ""
+"The year the partita IVA was opened: work income before it is not counted (a"
+" salary as an employee), and the first year has no advance payments."
+msgstr ""
+"ปีที่เปิด partita IVA: รายได้จากงานก่อนหน้านั้นไม่นับ (เงินเดือนลูกจ้าง) "
+"และปีแรกไม่มีการจ่ายล่วงหน้า"
+
+msgid "tax payment categories"
+msgstr "หมวดหมู่การจ่ายภาษี"
+
+msgid ""
+"Money out under these categories is the taxes paid (the F24): the year's "
+"taxes to pay take them off. E.g. Work › Taxes; not the accountant's fee."
+msgstr ""
+"รายจ่ายในหมวดหมู่เหล่านี้คือภาษีที่จ่ายแล้ว (F24) "
+"จะหักออกจากภาษีที่ต้องจ่ายของปี เช่น งาน › ภาษี ไม่รวมค่านักบัญชี"
+
+msgid "balance of the year before"
+msgstr "ยอดคงเหลือของปีก่อน"
+
+msgid "first advance (June)"
+msgstr "จ่ายล่วงหน้างวดแรก (มิถุนายน)"
+
+msgid "second advance (November)"
+msgstr "จ่ายล่วงหน้างวดที่สอง (พฤศจิกายน)"
+
+msgid "Statement"
+msgstr "รายการเดินบัญชี"
+
+msgid "Movements list"
+msgstr "รายการเคลื่อนไหว"
+
+msgid "Other"
+msgstr "อื่น ๆ"
+
+msgid "monthly limit"
+msgstr "วงเงินต่อเดือน"
+
+msgid "for"
+msgstr "สำหรับ"
+
+msgid "carry over"
+msgstr "ยกยอด"
+
+msgid "from"
+msgstr "ตั้งแต่"
+
+msgid "Money out"
+msgstr "เงินออก"
+
+msgid "Money in"
+msgstr "เงินเข้า"
+
+msgid "tolerance %"
+msgstr "ค่าคลาดเคลื่อน %"
+
+msgid "due by day"
+msgstr "ภายในวันที่"
+
+msgid "words in the bank text"
+msgstr "คำในข้อความของธนาคาร"
+
+msgid "until"
+msgstr "ถึง"
+
+msgid "Uncategorised"
+msgstr "ไม่มีหมวดหมู่"
+
+msgid "No tag"
+msgstr "ไม่มีแท็ก"
+
+msgid "Transfers"
+msgstr "การโอนเงิน"
+
+msgid "Statement import"
+msgstr "นำเข้ารายการเดินบัญชี"
+
+msgid "Typed in the app"
+msgstr "พิมพ์ในแอป"
+
+msgid "Google Sheets history"
+msgstr "ประวัติจาก Google Sheets"
+
+msgid "Only with a note"
+msgstr "เฉพาะที่มีบันทึก"
+
+msgid "To check"
+msgstr "รอตรวจสอบ"
+
+msgid "Type a name."
+msgstr "พิมพ์ชื่อ"
+
+#, python-format
+msgid "Merged into %(name)s."
+msgstr "รวมเข้ากับ %(name)s แล้ว"
+
+msgid "Saved."
+msgstr "บันทึกแล้ว"
+
+msgid "Deleted: the movements keep everything else."
+msgstr "ลบแล้ว: รายการยังคงข้อมูลอื่นทั้งหมด"
+
+msgid "Choose the first and the last day."
+msgstr "เลือกวันแรกและวันสุดท้าย"
+
+#, python-format
+msgid "%(n)s movement tagged."
+msgid_plural "%(n)s movements tagged."
+msgstr[0] "ติดแท็ก %(n)s รายการแล้ว"
+
+msgid "Marked as done."
+msgstr "ทำเครื่องหมายว่าเสร็จแล้ว"
+
+msgid "Not done any more."
+msgstr "ยกเลิกเครื่องหมายเสร็จแล้ว"
+
+msgid "That movement is not this payment any more."
+msgstr "รายการนั้นไม่ถูกนับเป็นการชำระนี้แล้ว"
+
+msgid "The movement is matched again."
+msgstr "จับคู่รายการอีกครั้งแล้ว"
+
+msgid "Deleted."
+msgstr "ลบแล้ว"
+
+msgid "Newest first"
+msgstr "ล่าสุดก่อน"
+
+msgid "Oldest first"
+msgstr "เก่าสุดก่อน"
+
+msgid "Biggest amount first"
+msgstr "จำนวนเงินมากก่อน"
+
+msgid "Smallest amount first"
+msgstr "จำนวนเงินน้อยก่อน"
+
+msgid "Description A–Z"
+msgstr "รายละเอียด ก–ฮ"
+
+msgid "Instrument A–Z"
+msgstr "ตราสาร ก–ฮ"
+
+msgid "No exchange rate available yet: enter the amount charged by the bank."
+msgstr "ยังไม่มีอัตราแลกเปลี่ยน: กรุณาใส่จำนวนเงินที่ธนาคารหัก"
+
+msgid "No exchange rate available yet: enter the amount received."
+msgstr "ยังไม่มีอัตราแลกเปลี่ยน: กรอกจำนวนที่ได้รับ"
+
+msgid "This change is not possible."
+msgstr "ไม่สามารถทำรายการนี้ได้"
+
+#, python-format
+msgid ""
+"Imported %(created)s new trades (%(skipped)s already there); %(closed)s open"
+" trades closed."
+msgstr ""
+"นำเข้ารายการใหม่ %(created)s รายการ (มีอยู่แล้ว %(skipped)s) "
+"ปิดรายการที่เปิดอยู่ %(closed)s รายการ"
+
+#, python-format
+msgid "%(d)s %(name)s: Fineco shows %(e)s lots, the app %(h)s."
+msgstr "%(d)s %(name)s: Fineco แสดง %(e)s ล็อต แอปแสดง %(h)s"
+
+#, python-format
+msgid "Positions checked against %(n)s dividend rows: all match."
+msgstr "ตรวจสอบสถานะกับรายการปันผล %(n)s รายการ: ตรงกันทั้งหมด"
+
+#, python-format
+msgid "Saved. It closes %(n)s open trade(s)."
+msgstr "บันทึกแล้ว ปิดรายการที่เปิดอยู่ %(n)s รายการ"
+
+msgid "Split saved: P&L and net worth use it from now on."
+msgstr "บันทึกการแตกหุ้นแล้ว: กำไรขาดทุนและความมั่งคั่งสุทธิจะใช้ตั้งแต่นี้"
+
+msgid "Enter a currency, a date and a rate."
+msgstr "ใส่สกุลเงิน วันที่ และอัตรา"
+
+msgid "It has trades: it cannot be deleted."
+msgstr "มีรายการซื้อขายอยู่: ลบไม่ได้"
+
+msgid "Filters saved."
+msgstr "บันทึกตัวกรองแล้ว"
+
+msgid "Transfer unlinked."
+msgstr "ยกเลิกการจับคู่แล้ว"
+
+msgid "Linked as a transfer."
+msgstr "จับคู่เป็นการโอนแล้ว"
+
+#, python-format
+msgid "%(n)s transfer linked."
+msgid_plural "%(n)s transfers linked."
+msgstr[0] "จับคู่การโอน %(n)s รายการแล้ว"
+
+msgid "OK, it will not be suggested again."
+msgstr "ตกลง จะไม่แนะนำอีก"
+
+msgid "The file is not here any more: upload it again."
+msgstr "ไม่พบไฟล์แล้ว กรุณาอัปโหลดอีกครั้ง"
+
+msgid "Choose a file."
+msgstr "กรุณาเลือกไฟล์"
+
+#, python-format
+msgid "Filled in: %(p)s movements got the payee, %(t)s the time."
+msgstr "เติมข้อมูลแล้ว: เพิ่มผู้รับเงิน %(p)s รายการ และเวลา %(t)s รายการ"
+
+#, python-format
+msgid ""
+"%(account)s, %(start)s – %(end)s: %(n)s movements added from the emails, and"
+" “Not in the emails” for %(diff)s. They are not confirmed: check them on "
+"Review."
+msgstr ""
+"%(account)s, %(start)s – %(end)s: เพิ่ม %(n)s รายการจากอีเมลแล้ว และ “Not in"
+" the emails” %(diff)s ยังไม่ได้ยืนยัน: ตรวจได้ในหน้าตรวจสอบ"
+
+#, python-format
+msgid ""
+"%(account)s, %(start)s – %(end)s: %(n)s movements added from the emails. "
+"They are not confirmed: check them on Review."
+msgstr ""
+"%(account)s, %(start)s – %(end)s: เพิ่ม %(n)s รายการจากอีเมลแล้ว "
+"ยังไม่ได้ยืนยัน: ตรวจได้ในหน้าตรวจสอบ"
+
+msgid "This file is locked: type its password (wrong password?)."
+msgstr "ไฟล์นี้ถูกล็อก: ใส่รหัสผ่านของไฟล์ (รหัสผ่านผิดหรือไม่?)"
+
+#, python-format
+msgid "The time of day was added to %(n)s movement."
+msgid_plural "The time of day was added to %(n)s movements."
+msgstr[0] "เพิ่มเวลาให้ %(n)s รายการแล้ว"
+
+msgid "Import cancelled."
+msgstr "ยกเลิกการนำเข้าแล้ว"
+
+#, python-format
+msgid ""
+"Import finished: %(n)s lines left out. Upload the same file again to import "
+"them later."
+msgstr ""
+"ปิดการนำเข้าแล้ว: เว้นไว้ %(n)s แถว "
+"อัปโหลดไฟล์เดิมอีกครั้งเพื่อนำเข้าภายหลัง"
+
+msgid "Tick at least one row to import."
+msgstr "เลือกอย่างน้อยหนึ่งแถวที่จะนำเข้า"
+
+#, python-format
+msgid ""
+"Imported: %(created)s new, %(matched)s matched with your entries, "
+"%(skipped)s already present."
+msgstr ""
+"นำเข้าแล้ว: ใหม่ %(created)s รายการ, จับคู่กับที่บันทึกเอง %(matched)s "
+"รายการ, มีอยู่แล้ว %(skipped)s รายการ"
+
+#, python-format
+msgid "%(left)s still to import."
+msgstr "เหลือ %(left)s แถวที่ยังไม่ได้นำเข้า"
+
+msgid "Key revoked."
+msgstr "ยกเลิกคีย์แล้ว"
+
+#, python-format
+msgid "Saved, and %(n)s other movement updated."
+msgid_plural "Saved, and %(n)s other movements updated."
+msgstr[0] "บันทึกแล้ว และอัปเดตรายการอื่นอีก %(n)s รายการ"
+
+msgid "Tick some movements first."
+msgstr "เลือกรายการก่อน"
+
+#, python-format
+msgid "%(n)s movements confirmed."
+msgstr "ยืนยันแล้ว %(n)s รายการ"
+
+#, python-format
+msgid "%(n)s movement is to check again."
+msgid_plural "%(n)s movements are to check again."
+msgstr[0] "%(n)s รายการต้องตรวจสอบใหม่"
+
+#, python-format
+msgid "category of %(n)s movement"
+msgid_plural "category of %(n)s movements"
+msgstr[0] "หมวดหมู่ของ %(n)s รายการ"
+
+#, python-format
+msgid "who spent %(n)s movement"
+msgid_plural "who spent %(n)s movements"
+msgstr[0] "ผู้ใช้จ่ายของ %(n)s รายการ"
+
+#, python-format
+msgid "tag on %(n)s movement"
+msgid_plural "tag on %(n)s movements"
+msgstr[0] "แท็กใน %(n)s รายการ"
+
+msgid "Choose a category, who spent it or a tag."
+msgstr "เลือกหมวดหมู่ ผู้ใช้จ่าย หรือแท็ก"
+
+#, python-format
+msgid "Changed: %(what)s."
+msgstr "เปลี่ยนแล้ว: %(what)s"
+
+#, python-format
+msgid ""
+"The AI is reading %(n)s movement: its suggestions appear here in a minute or"
+" two."
+msgid_plural ""
+"The AI is reading %(n)s movements: their suggestions appear here in a minute"
+" or two."
+msgstr[0] "AI กำลังอ่าน %(n)s รายการ: คำแนะนำจะแสดงที่นี่ในอีกหนึ่งถึงสองนาที"
+
+#, python-format
+msgid "%(n)s movement updated."
+msgid_plural "%(n)s movements updated."
+msgstr[0] "อัปเดต %(n)s รายการแล้ว"
+
+msgid "That suggestion is not there any more."
+msgstr "ไม่มีคำแนะนำนั้นแล้ว"
+
+#, python-format
+msgid ""
+"%(n)s changed since the check and were not confirmed: press Check again."
+msgstr ""
+"%(n)s รายการถูกแก้ไขหลังการตรวจสอบและยังไม่ได้ยืนยัน กด ตรวจสอบอีกครั้ง"
+
+msgid "Opening balance"
+msgstr "ยอดยกมา"
+
+msgid "Closing balance"
+msgstr "ยอดคงเหลือปลายงวด"
+
+msgid "Choose at least one file."
+msgstr "เลือกอย่างน้อยหนึ่งไฟล์"
+
+msgid "only PDF, CSV, Excel, OFX, QIF, text or images"
+msgstr "รับเฉพาะ PDF, CSV, Excel, OFX, QIF, ข้อความ หรือรูปภาพ"
+
+msgid "bigger than 20 MB"
+msgstr "ใหญ่กว่า 20 MB"
+
+#, python-format
+msgid "%(name)s not kept: %(why)s"
+msgstr "ไม่ได้เก็บ %(name)s: %(why)s"
+
+#, python-format
+msgid "%(n)s documents added."
+msgstr "เพิ่มเอกสาร %(n)s รายการแล้ว"
+
+#, python-format
+msgid "%(n)s already there."
+msgstr "มีอยู่แล้ว %(n)s รายการ"
+
+msgid "Wrong password: the file could not be opened."
+msgstr "รหัสผ่านไม่ถูกต้อง เปิดไฟล์ไม่ได้"
+
+#, python-format
+msgid "%(name)s deleted."
+msgstr "ลบ %(name)s แล้ว"
+
+#, python-format
+msgid "%(n)s withdrawal moved into the wallet."
+msgid_plural "%(n)s withdrawals moved into the wallet."
+msgstr[0] "ย้ายการถอนเงิน %(n)s รายการเข้ากระเป๋าแล้ว"
+
+msgid "Type the amount you counted, e.g. 3500."
+msgstr "พิมพ์จำนวนเงินที่นับได้ เช่น 3500"
+
+msgid "Exactly what the app expected: nothing to add."
+msgstr "ตรงกับที่แอปคาดไว้พอดี: ไม่ต้องเพิ่มอะไร"
+
+#, python-format
+msgid "%(n)s %(c)s spent without a note: added as Cash › Not tracked."
+msgstr "ใช้ไป %(n)s %(c)s โดยไม่ได้บันทึก: เพิ่มเป็น เงินสด › ไม่ได้บันทึก"
+
+#, python-format
+msgid "%(n)s %(c)s more than expected: added as Cash › Not tracked."
+msgstr "มากกว่าที่คาดไว้ %(n)s %(c)s: เพิ่มเป็น เงินสด › ไม่ได้บันทึก"
+
+msgid "Fineco overnight rules loaded."
+msgstr "โหลดกฎค่าข้ามคืนของ Fineco แล้ว"
+
+msgid "It has specific categories: move or delete them first."
+msgstr "มีหมวดหมู่ย่อยอยู่ ย้ายหรือลบออกก่อน"
+
+msgid "Choose where its movements go."
+msgstr "เลือกว่าจะย้ายรายการไปที่ไหน"
+
+#, python-format
+msgid "The phone bar has room for %(n)s entries."
+msgstr "แถบในมือถือใส่ได้ %(n)s รายการ"
+
+msgid "Use the 3-letter code, e.g. GBP."
+msgstr "ใช้รหัส 3 ตัวอักษร เช่น GBP"
+
+#, python-format
+msgid "%(c)s added: its exchange rates are being downloaded."
+msgstr "เพิ่ม %(c)s แล้ว กำลังดาวน์โหลดอัตราแลกเปลี่ยน"
+
+#, python-format
+msgid ""
+"%(c)s added. The daily download does not cover it: type its rates below."
+msgstr "เพิ่ม %(c)s แล้ว การดาวน์โหลดรายวันไม่ครอบคลุม กรุณาใส่อัตราด้านล่าง"
+
+msgid "Enter a date and a rate above zero."
+msgstr "ใส่วันที่และอัตราที่มากกว่าศูนย์"
+
+#, python-format
+msgid ""
+"%(l)s added. The Pi translates the app in the next minutes; then it can be "
+"chosen in Profile."
+msgstr "เพิ่ม %(l)s แล้ว Pi จะแปลแอปในอีกไม่กี่นาที จากนั้นเลือกได้ในโปรไฟล์"
+
+msgid "Removed."
+msgstr "ลบแล้ว"
+
+msgid "No AI configured (AI_PROVIDER / AI_API_KEY in .env)."
+msgstr "ยังไม่ได้ตั้งค่า AI (AI_PROVIDER / AI_API_KEY ใน .env)"
+
+msgid ""
+"The AI's free limit is reached: try again in a minute (or tomorrow, at the "
+"daily limit)."
+msgstr ""
+"ถึงขีดจำกัดฟรีของ AI แล้ว: ลองใหม่ในอีกหนึ่งนาที (หรือพรุ่งนี้ "
+"ถ้าเป็นขีดจำกัดรายวัน)"
+
+#, python-format
+msgid "The AI did not answer: %(e)s"
+msgstr "AI ไม่ตอบ: %(e)s"
+
+msgid "The AI suggests nothing different."
+msgstr "AI ไม่ได้เสนออะไรที่ต่างออกไป"
+
+#, python-format
+msgid "%(n)s texts saved."
+msgstr "บันทึกแล้ว %(n)s ข้อความ"
+
+msgid "New transaction"
+msgstr "รายการใหม่"
+
+msgid "Movement"
+msgstr "รายการ"
+
+msgid "Close"
+msgstr "ปิด"
+
+msgid "App status"
+msgstr "สถานะแอป"
+
+msgid "AI"
+msgstr "AI"
+
+msgid "not set up (AI_PROVIDER / AI_API_KEY in .env)"
+msgstr "ยังไม่ได้ตั้งค่า (AI_PROVIDER / AI_API_KEY ใน .env)"
+
+msgid "Tokens, last 24 hours"
+msgstr "โทเค็น 24 ชั่วโมงล่าสุด"
+
+msgid "Requests, last 24 hours"
+msgstr "คำขอ 24 ชั่วโมงล่าสุด"
+
+#, python-format
+msgid "Groq itself said %(n)s tokens were used in the 24 hours before %(t)s."
+msgstr "Groq แจ้งว่าใน 24 ชั่วโมงก่อน %(t)s ใช้ไปแล้ว %(n)s โทเค็น"
+
+#, python-format
+msgid ""
+"The background translations stop when only %(n)s tokens are left, so voice "
+"entry keeps working."
+msgstr ""
+"การแปลเบื้องหลังจะหยุดเมื่อเหลือเพียง %(n)s โทเค็น "
+"เพื่อให้การป้อนด้วยเสียงยังใช้งานได้"
+
+#, python-format
+msgid ""
+"24-hour limit reached on %(t)s: tokens free up as those 24 hours move on."
+msgstr ""
+"ถึงขีดจำกัด 24 ชั่วโมงเมื่อ %(t)s: โทเค็นจะกลับมาใช้ได้เมื่อเวลา 24 "
+"ชั่วโมงนั้นผ่านไป"
+
+#, python-format
+msgid "Limit of the minute reached on %(t)s: the next run continues."
+msgstr "ถึงขีดจำกัดต่อนาทีเมื่อ %(t)s รอบถัดไปจะทำต่อ"
+
+msgid "Day (UTC)"
+msgstr "วัน (UTC)"
+
+msgid "Requests"
+msgstr "คำขอ"
+
+msgid "Tokens"
+msgstr "โทเคน"
+
+msgid "Limits hit"
+msgstr "ถึงขีดจำกัด"
+
+msgid ""
+"Groq's free limits count the last 24 hours, not the calendar day: a token "
+"used at 15:00 is free again at 15:00 the next day. The meters count the same"
+" way; the table shows each day (UTC). Counted by the app since 1 December "
+"2026."
+msgstr ""
+"ขีดจำกัดฟรีของ Groq นับ 24 ชั่วโมงล่าสุด ไม่ใช่วันตามปฏิทิน: โทเค็นที่ใช้ตอน"
+" 15:00 จะใช้ได้อีกครั้งตอน 15:00 ของวันถัดไป แถบวัดนับแบบเดียวกัน "
+"ส่วนตารางแสดงแต่ละวัน (UTC) แอปเริ่มนับตั้งแต่ 1 ธันวาคม 2026"
+
+msgid "Translations"
+msgstr "การแปล"
+
+msgid "Languages"
+msgstr "ภาษา"
+
+msgid "Translation of movements is off (no AI or translator set up)."
+msgstr "การแปลรายการปิดอยู่ (ยังไม่ได้ตั้งค่า AI หรือเครื่องแปล)"
+
+msgid "Movement texts waiting"
+msgstr "ข้อความรายการที่รอแปล"
+
+#, python-format
+msgid ""
+"Counted by the self-check of %(t)s; the nightly job translates them a few at"
+" a time."
+msgstr "นับโดยการตรวจระบบเมื่อ %(t)s งานกลางคืนจะแปลทีละส่วน"
+
+#, python-format
+msgid "%(n)s app text missing"
+msgid_plural "%(n)s app texts missing"
+msgstr[0] "ข้อความแอปขาด %(n)s รายการ"
+
+#, python-format
+msgid "all %(n)s texts"
+msgstr "ครบทั้ง %(n)s ข้อความ"
+
+msgid "Health"
+msgstr "สุขภาพระบบ"
+
+msgid "Last self-check"
+msgstr "การตรวจระบบล่าสุด"
+
+msgid "Everything was fine."
+msgstr "ทุกอย่างปกติ"
+
+msgid "The self-check has not run yet."
+msgstr "ยังไม่เคยตรวจระบบ"
+
+msgid "Errors in the last 24 hours"
+msgstr "ข้อผิดพลาดใน 24 ชั่วโมงที่ผ่านมา"
+
+msgid "Last"
+msgstr "ล่าสุด"
+
+msgid "Storage"
+msgstr "พื้นที่จัดเก็บ"
+
+msgid "Database"
+msgstr "ฐานข้อมูล"
+
+msgid "Bank documents"
+msgstr "เอกสารธนาคาร"
+
+msgid "Last backup"
+msgstr "สำรองข้อมูลล่าสุด"
+
+msgid "Free disk"
+msgstr "พื้นที่ดิสก์ว่าง"
+
+#, python-format
+msgid "%(p)s%% spent"
+msgstr "ใช้ไป %(p)s%%"
+
+msgid "Today"
+msgstr "วันนี้"
+
+#, python-format
+msgid "Over by %(n)s %(c)s"
+msgstr "เกินไป %(n)s %(c)s"
+
+#, python-format
+msgid "%(n)s %(c)s left, spending ahead of the month"
+msgstr "เหลือ %(n)s %(c)s ใช้จ่ายเร็วกว่าเดือน"
+
+#, python-format
+msgid "%(n)s %(c)s left"
+msgstr "เหลือ %(n)s %(c)s"
+
+#, python-format
+msgid "%(n)s carried over"
+msgstr "ยกยอดมา %(n)s"
+
+msgid "Exchange rate missing"
+msgstr "ไม่มีอัตราแลกเปลี่ยน"
+
+msgid "Search a category…"
+msgstr "ค้นหาหมวดหมู่…"
+
+msgid "Search a category"
+msgstr "ค้นหาหมวดหมู่"
+
+msgid "Recent"
+msgstr "ล่าสุด"
+
+msgid "General"
+msgstr "หมวดหลัก"
+
+msgid "Specific"
+msgstr "หมวดย่อย"
+
+msgid "No category"
+msgstr "ไม่มีหมวดหมู่"
+
+#, python-format
+msgid "Paid on %(d)s"
+msgstr "จ่ายแล้วเมื่อ %(d)s"
+
+msgid "Marked as done"
+msgstr "ทำเครื่องหมายว่าเสร็จแล้ว"
+
+#, python-format
+msgid "Found on %(d)s, but %(n)s: a different amount"
+msgstr "พบเมื่อ %(d)s แต่เป็น %(n)s: จำนวนไม่ตรง"
+
+#, python-format
+msgid "Not found: it was due by %(d)s"
+msgstr "ไม่พบ: ควรมีภายใน %(d)s"
+
+#, python-format
+msgid "Due by %(d)s: import the statement to check"
+msgstr "ภายใน %(d)s: นำเข้ารายการเดินบัญชีเพื่อตรวจสอบ"
+
+#, python-format
+msgid "Due by %(d)s"
+msgstr "ภายใน %(d)s"
+
+msgid "The movement found is not this payment: look for another one"
+msgstr "รายการที่พบไม่ใช่การชำระนี้: หารายการอื่น"
+
+msgid "Not this one"
+msgstr "ไม่ใช่รายการนี้"
+
+msgid "Not this payment:"
+msgstr "ไม่ใช่การชำระนี้:"
+
+msgid "Undo"
+msgstr "ยกเลิก"
+
+msgid "Paid in another way: tick it by hand"
+msgstr "จ่ายด้วยวิธีอื่น: ทำเครื่องหมายเอง"
+
+msgid "Done"
+msgstr "เสร็จแล้ว"
+
+#, python-format
+msgid "Nothing to import up to %(d)s"
+msgstr "ไม่มีอะไรต้องนำเข้าจนถึง %(d)s"
+
+#, python-format
+msgid "imported up to %(d)s"
+msgstr "นำเข้าถึง %(d)s"
+
+#, python-format
+msgid "Imported up to %(d)s"
+msgstr "นำเข้าถึง %(d)s"
+
+msgid "Missing:"
+msgstr "ยังขาด:"
+
+#, python-format
+msgid "%(n)s month"
+msgid_plural "%(n)s months"
+msgstr[0] "%(n)s เดือน"
+
+msgid "The account was not used: nothing to import up to this date"
+msgstr "ไม่ได้ใช้บัญชีนี้: ไม่มีอะไรต้องนำเข้าจนถึงวันนี้"
+
+msgid "Nothing to import"
+msgstr "ไม่มีอะไรต้องนำเข้า"
+
+msgid "Columns"
+msgstr "คอลัมน์"
+
+msgid "Save"
+msgstr "บันทึก"
+
+msgid "Default columns"
+msgstr "คอลัมน์เริ่มต้น"
+
+msgid "Reviewing a bank document"
+msgstr "กำลังตรวจทานเอกสารธนาคาร"
+
+#, python-format
+msgid "checked %(t)s"
+msgstr "ตรวจสอบเมื่อ %(t)s"
+
+msgid "Open the file"
+msgstr "เปิดไฟล์"
+
+msgid "Check again"
+msgstr "ตรวจสอบอีกครั้ง"
+
+msgid ""
+"This PDF is protected by a password. Type it to check the file: it is used "
+"for this check only and never saved."
+msgstr ""
+"PDF นี้มีรหัสผ่าน พิมพ์รหัสเพื่อตรวจสอบไฟล์ "
+"ใช้เฉพาะการตรวจครั้งนี้และไม่ถูกบันทึก"
+
+msgid "Check"
+msgstr "ตรวจสอบ"
+
+msgid "The file has no movements."
+msgstr "ไฟล์ไม่มีรายการ"
+
+msgid ""
+"The file is missing on the server: delete this document and add it again."
+msgstr "ไม่พบไฟล์บนเซิร์ฟเวอร์ ให้ลบเอกสารนี้แล้วเพิ่มใหม่"
+
+msgid ""
+"This file cannot be read automatically yet (known: Fineco statement PDF and "
+"movements Excel, Hype statement PDF and movements Excel or CSV, Trade "
+"Republic CSV export, Bangkok Bank and KBank): open it and review the "
+"movements by date."
+msgstr ""
+"ยังอ่านไฟล์นี้อัตโนมัติไม่ได้ (ที่รู้จัก: รายการเดินบัญชี Fineco PDF "
+"และรายการเคลื่อนไหว Excel, รายการเดินบัญชี Hype PDF และรายการเคลื่อนไหว "
+"Excel หรือ CSV, ไฟล์ CSV ของ Trade Republic, Bangkok Bank และ KBank) "
+"ให้เปิดไฟล์แล้วตรวจทานรายการตามวันที่"
+
+#, python-format
+msgid ""
+"This file is for account %(ref)s, which is <b>%(name)s</b>, not %(acc)s: the"
+" comparison below is probably meaningless. Delete it here and add it to "
+"%(name)s."
+msgstr ""
+"ไฟล์นี้เป็นของบัญชี %(ref)s คือ <b>%(name)s</b> ไม่ใช่ %(acc)s "
+"การเปรียบเทียบด้านล่างจึงอาจไม่มีความหมาย ให้ลบที่นี่แล้วเพิ่มไปที่ %(name)s"
+
+#, python-format
+msgid "This file is for account %(ref)s, not %(acc)s."
+msgstr "ไฟล์นี้เป็นของบัญชี %(ref)s ไม่ใช่ %(acc)s"
+
+#, python-format
+msgid "%(n)s in the file"
+msgid_plural "%(n)s in the file"
+msgstr[0] "มีในไฟล์ %(n)s"
+
+#, python-format
+msgid "%(n)s other amount"
+msgid_plural "%(n)s other amount"
+msgstr[0] "จำนวนเงินต่างกัน %(n)s"
+
+#, python-format
+msgid "%(n)s not in the file"
+msgid_plural "%(n)s not in the file"
+msgstr[0] "ไม่มีในไฟล์ %(n)s"
+
+#, python-format
+msgid "%(n)s line of the file not in the app"
+msgid_plural "%(n)s lines of the file not in the app"
+msgstr[0] "%(n)s บรรทัดในไฟล์ไม่มีในแอป"
+
+msgid "file"
+msgstr "ไฟล์"
+
+msgid "app"
+msgstr "แอป"
+
+msgid "Reviewed: every movement of this file is confirmed."
+msgstr "ตรวจทานแล้ว: ยืนยันทุกรายการของไฟล์นี้แล้ว"
+
+#, python-format
+msgid "Confirm the %(n)s movement found in the file"
+msgid_plural "Confirm the %(n)s movements found in the file"
+msgstr[0] "ยืนยัน %(n)s รายการที่พบในไฟล์"
+
+msgid ""
+"Same amount and date (or a few days apart) in the bank's file. Rows with "
+"another amount or not in the file stay to check."
+msgstr ""
+"จำนวนเงินและวันที่ตรงกับไฟล์ของธนาคาร (หรือห่างกันไม่กี่วัน) "
+"แถวที่จำนวนเงินต่างกันหรือไม่มีในไฟล์ยังต้องตรวจสอบ"
+
+#, python-format
+msgid ""
+"All the movements found in the file are confirmed: %(n)s row with another "
+"amount or not in the file is left to check."
+msgid_plural ""
+"All the movements found in the file are confirmed: %(n)s rows with another "
+"amount or not in the file are left to check."
+msgstr[0] ""
+"ยืนยันรายการที่พบในไฟล์ครบแล้ว เหลือ %(n)s "
+"แถวที่จำนวนเงินต่างกันหรือไม่มีในไฟล์ให้ตรวจสอบ"
+
+#, python-format
+msgid "%(n)s line of the file is not in the app"
+msgid_plural "%(n)s lines of the file are not in the app"
+msgstr[0] "%(n)s บรรทัดในไฟล์ไม่มีในแอป"
+
+msgid "Add them with Import"
+msgstr "เพิ่มด้วย นำเข้า"
+
+msgid "Import shows a preview first: nothing is saved until you confirm."
+msgstr "นำเข้า จะแสดงตัวอย่างก่อน และจะไม่บันทึกอะไรจนกว่าคุณจะยืนยัน"
+
+msgid ""
+"Statements and movements lists as the bank gave them, kept here to open from"
+" any device. They are not imported: to add the movements use Import."
+msgstr ""
+"รายการเดินบัญชีและรายการเคลื่อนไหวตามที่ธนาคารให้มา "
+"เก็บไว้ที่นี่เพื่อเปิดดูจากอุปกรณ์ใดก็ได้ ไม่ได้นำเข้า: "
+"หากต้องการเพิ่มรายการให้ใช้ นำเข้า"
+
+msgid "Choose or drop one or more files"
+msgstr "เลือกหรือลากไฟล์มาวางหนึ่งไฟล์ขึ้นไป"
+
+msgid ""
+"PDF, CSV, Excel, OFX, QIF, text or images, up to 20 MB each. Type and period"
+" are read from the file name."
+msgstr ""
+"PDF, CSV, Excel, OFX, QIF, ข้อความ หรือรูปภาพ ไฟล์ละไม่เกิน 20 MB "
+"ประเภทและช่วงเวลาอ่านจากชื่อไฟล์"
+
+msgid "From the file name"
+msgstr "จากชื่อไฟล์"
+
+msgid "Add documents"
+msgstr "เพิ่มเอกสาร"
+
+msgid "reviewed"
+msgstr "ตรวจทานแล้ว"
+
+#, python-format
+msgid "%(n)s/%(t)s confirmed"
+msgstr "ยืนยันแล้ว %(n)s/%(t)s"
+
+msgid "not checkable"
+msgstr "ตรวจสอบไม่ได้"
+
+msgid "other account"
+msgstr "บัญชีอื่น"
+
+msgid "matches"
+msgstr "ตรงกัน"
+
+#, python-format
+msgid "%(m)s missing · %(e)s extra"
+msgstr "ขาด %(m)s · เกิน %(e)s"
+
+msgid "Review rows"
+msgstr "ตรวจทานรายการ"
+
+msgid "Movements"
+msgstr "รายการเคลื่อนไหว"
+
+#, python-format
+msgid "Delete %(n)s?"
+msgstr "ลบ %(n)s ใช่ไหม"
+
+msgid "Delete"
+msgstr "ลบ"
+
+msgid "No documents yet."
+msgstr "ยังไม่มีเอกสาร"
+
+msgid "Like before"
+msgstr "เหมือนครั้งก่อน"
+
+msgid "Before it was one of these"
+msgstr "ครั้งก่อน ๆ เป็นหนึ่งในรายการนี้"
+
+msgid "seen on another account"
+msgstr "พบในบัญชีอื่น"
+
+#, python-format
+msgid "%(n)s time"
+msgid_plural "%(n)s times"
+msgstr[0] "%(n)s ครั้ง"
+
+msgid "last"
+msgstr "ล่าสุด"
+
+msgid "Confirmed on Review"
+msgstr "ยืนยันแล้วในหน้าตรวจสอบ"
+
+msgid "all confirmed"
+msgstr "ยืนยันแล้วทั้งหมด"
+
+#, python-format
+msgid "%(n)s confirmed"
+msgstr "ยืนยันแล้ว %(n)s รายการ"
+
+msgid "Not checked yet: may still be what the import guessed"
+msgstr "ยังไม่ได้ตรวจสอบ: อาจยังเป็นค่าที่การนำเข้าเดาไว้"
+
+msgid "none confirmed"
+msgstr "ยังไม่ได้ยืนยัน"
+
+msgid "Use"
+msgstr "ใช้"
+
+#, python-format
+msgid ""
+"Give this to all %(n)s uncategorised movements of this account with the same"
+" bank text?"
+msgstr ""
+"ใช้กับรายการที่ยังไม่มีหมวดหมู่ทั้ง %(n)s "
+"รายการของบัญชีนี้ที่มีข้อความธนาคารเดียวกันหรือไม่?"
+
+#, python-format
+msgid "Use for all %(n)s"
+msgstr "ใช้กับทั้ง %(n)s รายการ"
+
+#, python-format
+msgid ""
+"This bank text was given %(n)s different answer before: check which one is "
+"right. Writing the same description the same way makes it a sure suggestion "
+"again."
+msgid_plural ""
+"This bank text was given %(n)s different answers before: check which one is "
+"right. Writing the same description the same way makes it a sure suggestion "
+"again."
+msgstr[0] ""
+"ข้อความธนาคารนี้เคยได้รับคำตอบต่างกัน %(n)s แบบ: ตรวจสอบว่าแบบไหนถูกต้อง "
+"หากเขียนคำอธิบายเดียวกันในแบบเดียวกันเสมอ คำแนะนำจะกลับมาแน่นอนอีกครั้ง"
+
+msgid "Order"
+msgstr "เรียงตาม"
+
+msgid "Per page"
+msgstr "ต่อหน้า"
+
+msgid "Saved filters"
+msgstr "ที่บันทึกไว้"
+
+msgid "Remove"
+msgstr "ลบ"
+
+msgid "Save these filters"
+msgstr "บันทึกตัวกรองนี้"
+
+msgid "Name, e.g. Food this month"
+msgstr "ชื่อ เช่น อาหารเดือนนี้"
+
+msgid "Name"
+msgstr "ชื่อ"
+
+msgid "Search"
+msgstr "ค้นหา"
+
+msgid "Description, shop, note…"
+msgstr "รายละเอียด ร้านค้า หมายเหตุ…"
+
+msgid "Filters"
+msgstr "ตัวกรอง"
+
+msgid "on"
+msgstr "เปิดอยู่"
+
+msgid "Accounts"
+msgstr "บัญชี"
+
+msgid "Add an account"
+msgstr "เพิ่มบัญชี"
+
+msgid "+ Add an account (all when none)"
+msgstr "+ เพิ่มบัญชี (ทั้งหมดถ้าไม่เลือก)"
+
+msgid "Only these categories"
+msgstr "เฉพาะหมวดหมู่เหล่านี้"
+
+msgid "all"
+msgstr "ทั้งหมด"
+
+msgid "Add a category"
+msgstr "เพิ่มหมวดหมู่"
+
+msgid "+ Add a category (all when none)"
+msgstr "+ เพิ่มหมวดหมู่ (ทั้งหมดถ้าไม่เลือก)"
+
+msgid "Leave out these categories"
+msgstr "ไม่รวมหมวดหมู่เหล่านี้"
+
+msgid "Leave out a category"
+msgstr "ไม่รวมหมวดหมู่"
+
+msgid "+ Leave out a category"
+msgstr "+ ไม่รวมหมวดหมู่"
+
+msgid "Add a tag"
+msgstr "เพิ่มแท็ก"
+
+msgid "+ Add a tag (any of them)"
+msgstr "+ เพิ่มแท็ก (แท็กใดก็ได้)"
+
+msgid "Leave out these tags"
+msgstr "ไม่รวมแท็กเหล่านี้"
+
+msgid "Leave out a tag"
+msgstr "ไม่รวมแท็ก"
+
+msgid "+ Leave out a tag"
+msgstr "+ ไม่รวมแท็ก"
+
+msgid "Amount from"
+msgstr "จำนวนตั้งแต่"
+
+msgid "Amount up to"
+msgstr "จำนวนไม่เกิน"
+
+msgid "All"
+msgstr "ทั้งหมด"
+
+msgid ""
+"Amounts without sign, in the account's currency: from 500 finds −500 and "
+"+500. Choose a currency to compare like with like."
+msgstr ""
+"จำนวนไม่มีเครื่องหมาย ในสกุลเงินของบัญชี: ตั้งแต่ 500 จะพบทั้ง −500 และ +500"
+" เลือกสกุลเงินเพื่อเทียบให้ตรงกัน"
+
+msgid "Everyone"
+msgstr "ทุกคน"
+
+msgid "Added by"
+msgstr "เพิ่มโดย"
+
+msgid "Status"
+msgstr "สถานะ"
+
+msgid "From"
+msgstr "ตั้งแต่"
+
+msgid "To"
+msgstr "ถึง"
+
+msgid "Apply"
+msgstr "ใช้ตัวกรอง"
+
+msgid "Clear"
+msgstr "ล้าง"
+
+msgid "Goal"
+msgstr "เป้าหมาย"
+
+msgid "today"
+msgstr "วันนี้"
+
+msgid "Reached!"
+msgstr "ถึงแล้ว!"
+
+msgid "On track"
+msgstr "ตามแผน"
+
+msgid "Behind"
+msgstr "ช้ากว่าแผน"
+
+msgid "The date has passed"
+msgstr "เลยกำหนดแล้ว"
+
+#, python-format
+msgid "%(s)s %(c)s a month × 12 ÷ %(w)s%%"
+msgstr "%(s)s %(c)s ต่อเดือน × 12 ÷ %(w)s%%"
+
+msgid "Edit"
+msgstr "แก้ไข"
+
+msgid "Relax a bit, line of today"
+msgstr "เส้นผ่อนคลายของวันนี้"
+
+msgid "You are above it"
+msgstr "คุณอยู่เหนือเส้นแล้ว"
+
+#, python-format
+msgid "You have %(p)s%% of it"
+msgstr "คุณมี %(p)s%% ของจำนวนนี้"
+
+msgid "You can relax from"
+msgstr "ผ่อนคลายได้ตั้งแต่"
+
+msgid "not by that date"
+msgstr "ไม่ทันวันนั้น"
+
+#, python-format
+msgid "with %(a)s"
+msgstr "ด้วย %(a)s"
+
+msgid "Financial freedom"
+msgstr "อิสรภาพทางการเงิน"
+
+msgid "over 50 years"
+msgstr "เกิน 50 ปี"
+
+msgid "not reached"
+msgstr "ไปไม่ถึง"
+
+#, python-format
+msgid "saving %(a)s a month"
+msgstr "ออมเดือนละ %(a)s"
+
+#, python-format
+msgid "Savings needed a month, for %(d)s"
+msgstr "ต้องออมต่อเดือน เพื่อให้ทัน %(d)s"
+
+msgid "What your money pays now, a month"
+msgstr "เงินของคุณจ่ายให้ได้ตอนนี้ต่อเดือน"
+
+#, python-format
+msgid "the goal: %(a)s"
+msgstr "เป้าหมาย: %(a)s"
+
+#, python-format
+msgid "Growth so far a month (last %(n)s months)"
+msgstr "เติบโตที่ผ่านมาต่อเดือน (%(n)s เดือนล่าสุด)"
+
+msgid "Net worth"
+msgstr "ความมั่งคั่งสุทธิ"
+
+msgid "Your plan"
+msgstr "แผนของคุณ"
+
+msgid "Relax a bit"
+msgstr "ผ่อนคลายได้บ้าง"
+
+msgid "The way to the goal"
+msgstr "เส้นทางสู่เป้าหมาย"
+
+msgid "Relax"
+msgstr "ผ่อนคลาย"
+
+#, python-format
+msgid ""
+"Relax a bit: above this line you can stop saving. What you have grows to the"
+" goal by %(d)s on its own, as long as your work pays your spending until "
+"then."
+msgstr ""
+"ผ่อนคลายได้บ้าง: เหนือเส้นนี้คุณหยุดออมได้ เงินที่มีจะโตถึงเป้าหมายเองภายใน "
+"%(d)s ตราบใดที่งานยังจ่ายค่าใช้จ่ายของคุณจนถึงตอนนั้น"
+
+msgid "Choose the month you want to live on it"
+msgstr "เลือกเดือนที่คุณอยากเริ่มใช้ชีวิตด้วยเงินนี้"
+
+msgid "to see the line where you can relax a bit."
+msgstr "เพื่อดูเส้นที่คุณผ่อนคลายได้บ้าง"
+
+#, python-format
+msgid ""
+"In today's money: return %(r)s%% − inflation %(i)s%% = %(n)s%% a year; you "
+"take out %(w)s%% a year. All your net worth is counted as invested, every "
+"year the same: real years go up and down."
+msgstr ""
+"เป็นมูลค่าเงินวันนี้: ผลตอบแทน %(r)s%% − เงินเฟ้อ %(i)s%% = %(n)s%% ต่อปี "
+"ถอนใช้ %(w)s%% ต่อปี นับทรัพย์สินทั้งหมดว่าลงทุนอยู่และเท่ากันทุกปี "
+"แต่ปีจริงมีขึ้นมีลง"
+
+#, python-format
+msgid "In the prices of %(d)s the goal is %(a)s."
+msgstr "ในราคาของ %(d)s เป้าหมายคือ %(a)s"
+
+#, python-format
+msgid "No exchange rate from %(a)s to %(b)s: the progress cannot be shown."
+msgstr "ไม่มีอัตราแลกเปลี่ยนจาก %(a)s เป็น %(b)s จึงแสดงความคืบหน้าไม่ได้"
+
+msgid "First page"
+msgstr "หน้าแรก"
+
+msgid "Previous page"
+msgstr "หน้าก่อน"
+
+msgid "Page"
+msgstr "หน้า"
+
+msgid "Go"
+msgstr "ไป"
+
+msgid "Next page"
+msgstr "หน้าถัดไป"
+
+msgid "Last page"
+msgstr "หน้าสุดท้าย"
+
+msgid "No description"
+msgstr "ไม่มีรายละเอียด"
+
+#, python-format
+msgid "Paid %(a)s %(c)s"
+msgstr "จ่าย %(a)s %(c)s"
+
+msgid "estimated: the bank's amount will replace it"
+msgstr "ประมาณการ: จะถูกแทนที่ด้วยยอดจากธนาคาร"
+
+msgid "Transfer between own accounts"
+msgstr "การโอนระหว่างบัญชีตัวเอง"
+
+msgid "account owner"
+msgstr "เจ้าของบัญชี"
+
+msgid "Value date"
+msgstr "วันที่มีผล"
+
+msgid "Bank description"
+msgstr "รายละเอียดจากธนาคาร"
+
+msgid "Added"
+msgstr "เพิ่มเมื่อ"
+
+#, python-format
+msgid "Imported from %(f)s"
+msgstr "นำเข้าจาก %(f)s"
+
+msgid "Imported from the Sheets history"
+msgstr "นำเข้าจากประวัติใน Google Sheets"
+
+#, python-format
+msgid "By %(n)s"
+msgstr "โดย %(n)s"
+
+msgid "Checked"
+msgstr "ตรวจแล้ว"
+
+msgid "Read-only: the account belongs to the other person."
+msgstr "อ่านอย่างเดียว: บัญชีนี้เป็นของอีกคน"
+
+msgid "New account"
+msgstr "บัญชีใหม่"
+
+msgid "Cash wallet"
+msgstr "กระเป๋าเงินสด"
+
+msgid "In the wallet, according to the app"
+msgstr "ในกระเป๋าตามที่แอปคำนวณ"
+
+msgid ""
+"ATM withdrawals come in, cash payments you add go out. Count the real cash "
+"now and then: what nobody wrote down is added as Cash › Not tracked, so the "
+"spending is right."
+msgstr ""
+"เงินที่ถอนจาก ATM เข้ามา ส่วนรายการจ่ายเงินสดที่คุณเพิ่มจะออกไป "
+"นับเงินสดจริงเป็นครั้งคราว: ส่วนที่ไม่มีใครบันทึกจะเพิ่มเป็น เงินสด › "
+"ไม่ได้บันทึก เพื่อให้รายจ่ายถูกต้อง"
+
+msgid "Cash counted"
+msgstr "เงินสดที่นับได้"
+
+msgid "Count the cash"
+msgstr "นับเงินสด"
+
+#, python-format
+msgid "Last count: %(d)s."
+msgstr "นับครั้งล่าสุด: %(d)s"
+
+msgid "ATM withdrawals"
+msgstr "การถอนเงินจาก ATM"
+
+#, python-format
+msgid ""
+"%(n)s withdrawal since %(d)s is still counted as spending (%(t)s %(c)s)."
+msgid_plural ""
+"%(n)s withdrawals since %(d)s are still counted as spending (%(t)s %(c)s)."
+msgstr[0] ""
+"การถอนเงิน %(n)s รายการตั้งแต่ %(d)s ยังนับเป็นรายจ่าย (%(t)s %(c)s)"
+
+msgid "Move them into the wallet"
+msgstr "ย้ายเข้ากระเป๋าเงินสด"
+
+#, python-format
+msgid ""
+"Every ATM withdrawal since %(d)s is in the wallet. New ones go in by "
+"themselves when a statement is imported; earlier ones stay as spending (set "
+"the opening date to change that)."
+msgstr ""
+"การถอนเงินจาก ATM ทั้งหมดตั้งแต่ %(d)s อยู่ในกระเป๋าแล้ว "
+"รายการใหม่จะเข้ามาเองเมื่อนำเข้ารายการเดินบัญชี "
+"ส่วนรายการก่อนหน้านั้นยังนับเป็นรายจ่าย "
+"(เปลี่ยนวันที่เปิดบัญชีหากต้องการเปลี่ยน)"
+
+msgid "Logo, colour, order and what shows on the overview."
+msgstr "โลโก้ สี ลำดับ และสิ่งที่แสดงในภาพรวม"
+
+msgid "not on the overview"
+msgstr "ไม่แสดงในภาพรวม"
+
+msgid "closed"
+msgstr "ปิดแล้ว"
+
+msgid "Say or type: coffee 2 euro"
+msgstr "พูดหรือพิมพ์: กาแฟ 50 บาท"
+
+msgid "Say or type the expense"
+msgstr "พูดหรือพิมพ์รายจ่าย"
+
+msgid "Language you speak"
+msgstr "ภาษาที่คุณพูด"
+
+msgid "Speak"
+msgstr "พูด"
+
+msgid "Fill"
+msgstr "กรอก"
+
+msgid "Empty the whole form"
+msgstr "ล้างแบบฟอร์มทั้งหมด"
+
+msgid "From account"
+msgstr "จากบัญชี"
+
+msgid ""
+"Both movements are saved at once, linked, under Banks › Giroconto: neither "
+"counts as spending or income. When the statements are imported, each is "
+"matched and gets the bank's amount."
+msgstr ""
+"บันทึกทั้งสองรายการพร้อมกันและจับคู่กันในหมวด ธนาคาร › โอนระหว่างบัญชีตัวเอง"
+" จึงไม่นับเป็นรายจ่ายหรือรายรับ เมื่อนำเข้ารายการเดินบัญชี "
+"แต่ละรายการจะถูกจับคู่และใช้จำนวนเงินของธนาคาร"
+
+msgid "Spent by someone else, or shared?"
+msgstr "คนอื่นจ่าย หรือใช้ร่วมกัน?"
+
+msgid "Paid in another currency?"
+msgstr "จ่ายด้วยสกุลเงินอื่น?"
+
+msgid "No connection: saved on this phone, it will be sent automatically."
+msgstr "ไม่มีการเชื่อมต่อ: บันทึกไว้ในโทรศัพท์แล้ว จะส่งให้อัตโนมัติ"
+
+msgid "Waiting to be sent:"
+msgstr "รอส่ง:"
+
+msgid "Listening… say all you want, then tap the microphone again."
+msgstr "กำลังฟัง… พูดได้เลย แล้วแตะไมโครโฟนอีกครั้งเมื่อพูดจบ"
+
+msgid "Understanding…"
+msgstr "กำลังทำความเข้าใจ…"
+
+msgid "Not understood now: check the connection and try again."
+msgstr "ยังไม่เข้าใจ: ตรวจการเชื่อมต่อแล้วลองใหม่"
+
+msgid ""
+"The microphone is blocked: allow it for this site in the browser settings."
+msgstr "ไมโครโฟนถูกบล็อก: อนุญาตให้เว็บนี้ใช้ในการตั้งค่าเบราว์เซอร์"
+
+msgid "Nothing heard: tap the microphone and try again."
+msgstr "ไม่ได้ยินอะไร: แตะไมโครโฟนแล้วลองใหม่"
+
+msgid "Filled in: check and save."
+msgstr "กรอกแล้ว ตรวจสอบแล้วบันทึก"
+
+msgid "No amount understood: type it in."
+msgstr "ไม่เข้าใจจำนวนเงิน กรุณาพิมพ์"
+
+msgid "Also heard (tap to fill after saving this one):"
+msgstr "ได้ยินรายการอื่นด้วย (แตะเพื่อกรอกหลังบันทึกรายการนี้):"
+
+msgid ""
+"(The AI is not available right now, so it was read with simple rules: one "
+"movement only, the category may be wrong.)"
+msgstr ""
+"(ตอนนี้ AI ใช้งานไม่ได้ จึงอ่านด้วยกฎแบบง่าย: ได้เพียงหนึ่งรายการ "
+"และหมวดหมู่อาจไม่ถูกต้อง)"
+
+msgid "New asset"
+msgstr "ทรัพย์สินใหม่"
+
+msgid "Assets"
+msgstr "ทรัพย์สิน"
+
+msgid "Delete this asset?"
+msgstr "ลบทรัพย์สินนี้ไหม?"
+
+msgid "Things you own that lose value every year."
+msgstr "สิ่งของที่คุณมีซึ่งเสื่อมค่าทุกปี"
+
+msgid "Add"
+msgstr "เพิ่ม"
+
+#, python-format
+msgid "%(p)s %(c)s · bought %(d)s"
+msgstr "%(p)s %(c)s · ซื้อเมื่อ %(d)s"
+
+msgid "gone"
+msgstr "ไม่มีแล้ว"
+
+msgid "No assets yet."
+msgstr "ยังไม่มีทรัพย์สิน"
+
+msgid ""
+"An asset is worth its price from the purchase month; every 1 January it "
+"loses the first-year rate the first time, then the yearly rate."
+msgstr ""
+"สินทรัพย์มีมูลค่าเท่าราคาซื้อตั้งแต่เดือนที่ซื้อ ทุกวันที่ 1 มกราคม "
+"จะลดค่าตามอัตราปีแรกในครั้งแรก จากนั้นตามอัตรารายปี"
+
+msgid "New budget"
+msgstr "งบประมาณใหม่"
+
+msgid "Budgets"
+msgstr "งบประมาณ"
+
+msgid ""
+"Household: every movement of the category on the accounts you can see. A "
+"person: their movements, plus half of the shared ones. Transfers between own"
+" accounts never count."
+msgstr ""
+"ครัวเรือน: ทุกรายการของหมวดหมู่นี้ในบัญชีที่คุณเห็น บุคคล: รายการของคนนั้น "
+"บวกครึ่งหนึ่งของรายการที่ใช้ร่วมกัน การโอนระหว่างบัญชีตัวเองไม่นับ"
+
+msgid "Delete this budget?"
+msgstr "ลบงบประมาณนี้หรือไม่?"
+
+msgid ""
+"A monthly limit per category. Amber: spending is ahead of the month. Red: "
+"over the limit."
+msgstr ""
+"วงเงินต่อเดือนของแต่ละหมวดหมู่ สีเหลือง: ใช้จ่ายเร็วกว่าเดือน สีแดง: "
+"เกินวงเงิน"
+
+msgid ""
+"No budgets yet. Add one for the categories you want to keep an eye on, e.g. "
+"Restaurants 8,000 THB a month."
+msgstr ""
+"ยังไม่มีงบประมาณ เพิ่มสำหรับหมวดหมู่ที่อยากติดตาม เช่น ร้านอาหาร 8,000 "
+"บาทต่อเดือน"
+
+msgid "Categories"
+msgstr "หมวดหมู่"
+
+msgid "Movements get a specific category; the general one follows from it."
+msgstr "รายการใช้หมวดหมู่ย่อย หมวดหมู่หลักจะตามมาเอง"
+
+#, python-format
+msgid "%(n)s movement"
+msgid_plural "%(n)s movements"
+msgstr[0] "%(n)s รายการ"
+
+msgid ""
+"No specific categories: it cannot be chosen for a movement until you add "
+"one."
+msgstr "ยังไม่มีหมวดหมู่ย่อย จะเลือกใช้กับรายการได้เมื่อเพิ่มหมวดหมู่ย่อยแล้ว"
+
+msgid "New specific category"
+msgstr "หมวดหมู่ย่อยใหม่"
+
+msgid "New general category"
+msgstr "หมวดหมู่หลักใหม่"
+
+msgid "How it counts"
+msgstr "วิธีนับ"
+
+msgid "Specific categories"
+msgstr "หมวดหมู่ย่อย"
+
+msgid "Delete this category?"
+msgstr "ลบหมวดหมู่นี้?"
+
+#, python-format
+msgid "Its %(n)s movement goes to"
+msgid_plural "Its %(n)s movements go to"
+msgstr[0] "ย้าย %(n)s รายการไปที่"
+
+msgid "Checklist"
+msgstr "รายการตรวจสอบ"
+
+msgid ""
+"Payments that should happen every month, and the statements to import. "
+"Ticked by themselves when the movement is in the app."
+msgstr ""
+"รายการที่ควรจ่ายทุกเดือน และรายการเดินบัญชีที่ต้องนำเข้า "
+"จะติ๊กเองเมื่อมีรายการในแอป"
+
+msgid "Expected payment"
+msgstr "รายการที่ต้องจ่าย"
+
+msgid "Previous month"
+msgstr "เดือนก่อน"
+
+#, python-format
+msgid "Payments in %(m)s"
+msgstr "รายการใน %(m)s"
+
+msgid "Next month"
+msgstr "เดือนถัดไป"
+
+msgid ""
+"No expected payments for this month. Add the ones you must not forget, e.g. "
+"the rent before the 16th."
+msgstr ""
+"ยังไม่มีรายการสำหรับเดือนนี้ เพิ่มรายการที่ห้ามลืม เช่น ค่าเช่าก่อนวันที่ 16"
+
+msgid "Statements to import"
+msgstr "รายการเดินบัญชีที่ต้องนำเข้า"
+
+msgid "Import"
+msgstr "นำเข้า"
+
+msgid ""
+"No account is in the checklist: set Statement to import on the account's "
+"page."
+msgstr ""
+"ยังไม่มีบัญชีในรายการตรวจสอบ: ตั้งค่า รายการเดินบัญชีที่ต้องนำเข้า "
+"ในหน้าบัญชี"
+
+msgid "Currencies"
+msgstr "สกุลเงิน"
+
+msgid "The currencies you can use for accounts, movements and totals."
+msgstr "สกุลเงินที่ใช้ได้กับบัญชี รายการ และยอดรวม"
+
+msgid "Rates"
+msgstr "อัตรา"
+
+msgid "Last rate"
+msgstr "อัตราล่าสุด"
+
+msgid "base currency"
+msgstr "สกุลเงินหลัก"
+
+msgid "downloaded every day"
+msgstr "ดาวน์โหลดทุกวัน"
+
+msgid "typed by hand"
+msgstr "ใส่เอง"
+
+msgid "no rate yet"
+msgstr "ยังไม่มีอัตรา"
+
+msgid "Turn off"
+msgstr "ปิด"
+
+msgid "Turn on"
+msgstr "เปิด"
+
+msgid "Add a currency"
+msgstr "เพิ่มสกุลเงิน"
+
+msgid "Code"
+msgstr "รหัส"
+
+msgid "Optional"
+msgstr "ไม่บังคับ"
+
+msgid ""
+"About 30 currencies (GBP, SGD, MYR, IDR, JPY…) get their rates from the "
+"European Central Bank every day, history included. For the others (e.g. VND)"
+" type the rates by hand."
+msgstr ""
+"ประมาณ 30 สกุลเงิน (GBP, SGD, MYR, IDR, JPY…) "
+"ได้อัตราจากธนาคารกลางยุโรปทุกวัน รวมย้อนหลัง สกุลอื่น (เช่น VND) ใส่อัตราเอง"
+
+msgid "Type a rate by hand"
+msgstr "ใส่อัตราเอง"
+
+msgid "1 EUR ="
+msgstr "1 EUR ="
+
+msgid "A rate is used from its date until the next one."
+msgstr "อัตราจะใช้ตั้งแต่วันที่นั้นจนถึงอัตราถัดไป"
+
+msgid ""
+"It is ticked when a movement on the account, in that month, goes the same "
+"way with the amount within the tolerance (and the words or category, when "
+"set). After its day it turns red, unless the statement is not imported that "
+"far yet."
+msgstr ""
+"จะติ๊กเมื่อมีรายการในบัญชีในเดือนนั้น ทิศทางเดียวกัน "
+"และจำนวนอยู่ในค่าคลาดเคลื่อน (และตรงกับคำหรือหมวดหมู่ ถ้าตั้งไว้) "
+"หลังพ้นวันกำหนดจะเป็นสีแดง เว้นแต่ยังนำเข้ารายการเดินบัญชีไม่ถึงวันนั้น"
+
+msgid "Delete this expected payment?"
+msgstr "ลบรายการนี้หรือไม่?"
+
+msgid ""
+"Moving house or changing the day? Better set Until on this one and add a new"
+" one: the past months stay right."
+msgstr ""
+"ย้ายบ้านหรือเปลี่ยนวัน? ตั้ง ถึง ในรายการนี้แล้วเพิ่มรายการใหม่ดีกว่า "
+"เดือนที่ผ่านมาจะยังถูกต้อง"
+
+#, python-format
+msgid "Fees of %(n)s"
+msgstr "ค่าธรรมเนียมของ %(n)s"
+
+msgid "Replace the overnight rules of this account with Fineco's?"
+msgstr "แทนที่กฎค่าข้ามคืนของบัญชีนี้ด้วยของ Fineco?"
+
+msgid "Load Fineco rules"
+msgstr "โหลดกฎของ Fineco"
+
+msgid "Commissions and fees"
+msgstr "ค่าคอมมิชชันและค่าธรรมเนียม"
+
+msgid "Overnight financing"
+msgstr "ค่าถือสถานะข้ามคืน"
+
+#, python-format
+msgid ""
+"Per night: value × %% a year / 360. Reference = interest rate of the "
+"instrument's currency. A negative %% is received. The most specific line "
+"wins."
+msgstr ""
+"ต่อคืน: มูลค่า × %% ต่อปี / 360 อัตราอ้างอิง = "
+"อัตราดอกเบี้ยของสกุลเงินของตราสาร %% ติดลบคือได้รับเงิน "
+"บรรทัดที่เจาะจงที่สุดจะถูกใช้"
+
+msgid "new"
+msgstr "ใหม่"
+
+msgid ""
+"The costs of each bank and broker, used to estimate what open positions "
+"cost."
+msgstr ""
+"ค่าใช้จ่ายของแต่ละธนาคารและโบรกเกอร์ ใช้ประมาณต้นทุนของสถานะที่เปิดอยู่"
+
+#, python-format
+msgid "%(n)s overnight rule"
+msgid_plural "%(n)s overnight rules"
+msgstr[0] "กฎค่าข้ามคืน %(n)s ข้อ"
+
+msgid "no overnight rules"
+msgstr "ไม่มีกฎค่าข้ามคืน"
+
+msgid "commission"
+msgstr "ค่าคอมมิชชัน"
+
+msgid "stamp duty"
+msgstr "อากรแสตมป์"
+
+msgid ""
+"Reference rates (for the overnight costs), instruments and their types are "
+"on the Operations page."
+msgstr "อัตราอ้างอิง (สำหรับค่าข้ามคืน) ตราสารและประเภทอยู่ในหน้าการซื้อขาย"
+
+msgid "Operations"
+msgstr "การซื้อขาย"
+
+msgid ""
+"Simulator: trading returns in two phases, bear years, savings per year and "
+"four spending scenarios."
+msgstr ""
+"ตัวจำลอง: ผลตอบแทนการเทรดสองช่วง ปีขาลง เงินออมแต่ละปี "
+"และสี่สถานการณ์การใช้จ่าย"
+
+msgid "Net worth today"
+msgstr "ความมั่งคั่งสุทธิวันนี้"
+
+msgid "Use as starting capital"
+msgstr "ใช้เป็นเงินทุนเริ่มต้น"
+
+msgid "Spending, last 12 months"
+msgstr "ค่าใช้จ่าย 12 เดือนล่าสุด"
+
+msgid "month"
+msgstr "เดือน"
+
+msgid "year"
+msgstr "ปี"
+
+#, python-format
+msgid "%(r)s%% of the net worth"
+msgstr "%(r)s%% ของความมั่งคั่งสุทธิ"
+
+msgid ""
+"Paid in the work tax payment categories (Work taxes settings): paid while "
+"working, so not spending in FIRE. They still come off the monthly savings."
+msgstr ""
+"จ่ายในหมวดหมู่การชำระภาษีจากงาน (การตั้งค่าภาษีจากงาน): จ่ายเมื่อทำงาน "
+"จึงไม่ใช่รายจ่ายใน FIRE แต่ยังหักออกจากเงินออมรายเดือน"
+
+#, python-format
+msgid "Work taxes left out: €%(t)s/month"
+msgstr "ไม่รวมภาษีจากงาน: €%(t)s/เดือน"
+
+msgid "Net worth growth"
+msgstr "การเติบโตของความมั่งคั่ง"
+
+msgid "average of the last 12 months"
+msgstr "เฉลี่ย 12 เดือนล่าสุด"
+
+#, python-format
+msgid "What your money pays today (at %(wr)s%%)"
+msgstr "เงินของคุณจ่ายได้เท่าไหร่วันนี้ (ที่ %(wr)s%%)"
+
+#, python-format
+msgid "%(y)s years of your spending"
+msgstr "พอใช้จ่าย %(y)s ปี"
+
+msgid "Your current spending"
+msgstr "ค่าใช้จ่ายปัจจุบันของคุณ"
+
+#, python-format
+msgid "Scenario %(n)s"
+msgstr "สถานการณ์ %(n)s"
+
+msgid "threshold"
+msgstr "เกณฑ์"
+
+msgid "No threshold (spending or withdrawal rate is 0)."
+msgstr "ไม่มีเกณฑ์ (ค่าใช้จ่ายหรืออัตราการถอนเป็น 0)"
+
+msgid "Not reachable at this pace: the net worth is not growing."
+msgstr "ไปไม่ถึงด้วยอัตรานี้: ความมั่งคั่งไม่เพิ่มขึ้น"
+
+msgid "More than 50 years at this pace."
+msgstr "มากกว่า 50 ปีด้วยอัตรานี้"
+
+#, python-format
+msgid "About %(y)s years and %(m)s months at this pace (%(d)s)."
+msgstr "ประมาณ %(y)s ปี %(m)s เดือนด้วยอัตรานี้ (%(d)s)"
+
+#, python-format
+msgid "Invested at %(r)s%% + €%(s)s/month: more than 50 years."
+msgstr "ลงทุนที่ %(r)s%% + €%(s)s/เดือน: มากกว่า 50 ปี"
+
+#, python-format
+msgid ""
+"Invested at %(r)s%% + €%(s)s/month: about %(y)s years and %(m)s months "
+"(%(d)s)."
+msgstr "ลงทุนที่ %(r)s%% + €%(s)s/เดือน: ประมาณ %(y)s ปี %(m)s เดือน (%(d)s)"
+
+msgid "Yearly return of the money invested"
+msgstr "ผลตอบแทนต่อปีของเงินที่ลงทุน"
+
+msgid "Inflation"
+msgstr "เงินเฟ้อ"
+
+msgid "Recalculate"
+msgstr "คำนวณใหม่"
+
+#, python-format
+msgid ""
+"Own accounts, in EUR. At this pace = the net worth keeps growing as in the "
+"last 12 months (savings and returns together). Invested = all the net worth "
+"earns %(r)s%% a year above inflation, compounded, and every month you add "
+"€%(s)s (income minus spending, average of the last 12 months); the "
+"thresholds stay in today's euros. The projection below uses your trading "
+"assumptions instead."
+msgstr ""
+"บัญชีของตัวเอง เป็น EUR ตามอัตรานี้ = ความมั่งคั่งสุทธิเติบโตต่อเนื่องเหมือน"
+" 12 เดือนที่ผ่านมา (เงินออมและผลตอบแทนรวมกัน) ลงทุน = "
+"ความมั่งคั่งสุทธิทั้งหมดได้ผลตอบแทน %(r)s%% ต่อปีเหนือเงินเฟ้อ แบบทบต้น "
+"และทุกเดือนเพิ่ม €%(s)s (รายได้ลบรายจ่าย เฉลี่ย 12 เดือนที่ผ่านมา) "
+"เกณฑ์คิดเป็นเงินยูโรวันนี้ การคาดการณ์ด้านล่างใช้สมมติฐานการเทรดของคุณแทน"
+
+msgid "Trading"
+msgstr "การเทรด"
+
+msgid "Phase 1 – aggressive (below the threshold)"
+msgstr "ช่วงที่ 1 – เชิงรุก (ต่ำกว่าเกณฑ์)"
+
+msgid "Return in a bull year"
+msgstr "ผลตอบแทนในปีขาขึ้น"
+
+msgid "Loss in a bear year"
+msgstr "ขาดทุนในปีขาลง"
+
+msgid "Extra rebound after a bear year"
+msgstr "ผลตอบแทนเพิ่มหลังปีขาลง"
+
+msgid "Threshold for phase 2"
+msgstr "เกณฑ์เข้าช่วงที่ 2"
+
+msgid "Phase 2 – conservative (above the threshold)"
+msgstr "ช่วงที่ 2 – ระมัดระวัง (สูงกว่าเกณฑ์)"
+
+msgid "A bear year every"
+msgstr "ปีขาลงทุก ๆ"
+
+msgid "years"
+msgstr "ปี"
+
+msgid "Starting capital"
+msgstr "เงินทุนเริ่มต้น"
+
+msgid "First year"
+msgstr "ปีแรก"
+
+msgid "Last year"
+msgstr "ปีสุดท้าย"
+
+msgid "Monthly savings per year"
+msgstr "เงินออมต่อเดือนในแต่ละปี"
+
+msgid ""
+"How much you can put aside every month in each year (raises, extra costs…)."
+msgstr "เก็บเงินได้เดือนละเท่าไหร่ในแต่ละปี (ขึ้นเงินเดือน ค่าใช้จ่ายพิเศษ…)"
+
+msgid "Monthly spending in FIRE"
+msgstr "ค่าใช้จ่ายต่อเดือนเมื่อ FIRE"
+
+msgid "Spending a month"
+msgstr "ค่าใช้จ่ายต่อเดือน"
+
+msgid "Withdrawal rate"
+msgstr "อัตราการถอน"
+
+msgid "Stop working (year)"
+msgstr "หยุดทำงาน (ปี)"
+
+msgid ""
+"Stop working = 0: FIRE as soon as the threshold is reached. A year: you keep"
+" working until then, even if the threshold is reached earlier."
+msgstr ""
+"หยุดทำงาน = 0: FIRE ทันทีที่ถึงเกณฑ์ ใส่ปี: ทำงานต่อจนถึงปีนั้น "
+"แม้จะถึงเกณฑ์ก่อน"
+
+msgid "Reset every setting to the default values?"
+msgstr "รีเซ็ตทุกค่ากลับเป็นค่าเริ่มต้น?"
+
+msgid "Reset"
+msgstr "รีเซ็ต"
+
+msgid "Results per scenario"
+msgstr "ผลลัพธ์แต่ละสถานการณ์"
+
+#, python-format
+msgid "Possible: %(y)s"
+msgstr "เป็นไปได้: %(y)s"
+
+#, python-format
+msgid "Possible: after %(y)s"
+msgstr "เป็นไปได้: หลัง %(y)s"
+
+#, python-format
+msgid "Stop: %(y)s"
+msgstr "หยุด: %(y)s"
+
+msgid "Stop: automatic"
+msgstr "หยุด: อัตโนมัติ"
+
+msgid "Threshold"
+msgstr "เกณฑ์"
+
+#, python-format
+msgid "Capital %(y)s"
+msgstr "เงินทุนปี %(y)s"
+
+msgid "Saving"
+msgstr "ช่วงออมเงิน"
+
+msgid "Ready, still working"
+msgstr "พร้อมแล้ว ยังทำงานอยู่"
+
+msgid "FIRE"
+msgstr "FIRE"
+
+msgid "Capital year by year"
+msgstr "เงินทุนรายปี"
+
+#, python-format
+msgid ""
+"Year by year – %(s)s/month · withdrawal rate %(wr)s%% · threshold %(t)s"
+msgstr "รายปี – %(s)s/เดือน · อัตราการถอน %(wr)s%% · เกณฑ์ %(t)s"
+
+#, python-format
+msgid "stop %(y)s"
+msgstr "หยุด %(y)s"
+
+msgid "Year"
+msgstr "ปี"
+
+msgid "rebound"
+msgstr "ฟื้นตัว"
+
+msgid "ready to stop"
+msgstr "พร้อม"
+
+msgid "saving"
+msgstr "ออม"
+
+#, python-format
+msgid "FIRE threshold = %(y)s/year ÷ %(wr)s%% = %(t)s."
+msgstr "เกณฑ์ FIRE = %(y)s/ปี ÷ %(wr)s%% = %(t)s"
+
+#, python-format
+msgid "Threshold reached in %(y)s."
+msgstr "ถึงเกณฑ์ในปี %(y)s"
+
+msgid "Threshold not reached."
+msgstr "ยังไม่ถึงเกณฑ์"
+
+#, python-format
+msgid "Chosen stop of work: %(y)s."
+msgstr "ปีที่เลือกหยุดทำงาน: %(y)s"
+
+msgid "FIRE as soon as the threshold is reached."
+msgstr "FIRE ทันทีที่ถึงเกณฑ์"
+
+#, python-format
+msgid "Capital at the end of %(y)s: %(c)s"
+msgstr "เงินทุนสิ้นปี %(y)s: %(c)s"
+
+msgid "the plan pays for itself."
+msgstr "แผนนี้เลี้ยงตัวเองได้"
+
+msgid "the capital is shrinking: lower the withdrawal rate or the spending."
+msgstr "เงินทุนลดลง: ลดอัตราการถอนหรือค่าใช้จ่าย"
+
+msgid "Overview"
+msgstr "ภาพรวม"
+
+#, python-format
+msgid "%(n)s transaction this month has no category."
+msgid_plural "%(n)s transactions this month have no category."
+msgstr[0] "เดือนนี้มี %(n)s รายการที่ยังไม่มีหมวดหมู่"
+
+msgid "Self-check"
+msgstr "การตรวจสอบอัตโนมัติ"
+
+#, python-format
+msgid "%(n)s possible transfer between your accounts to check."
+msgid_plural "%(n)s possible transfers between your accounts to check."
+msgstr[0] "มีการโอนระหว่างบัญชีที่อาจเกิดขึ้น %(n)s รายการให้ตรวจสอบ"
+
+#, python-format
+msgid "No exchange rate yet for %(c)s: those amounts are not in the totals."
+msgstr "ยังไม่มีอัตราแลกเปลี่ยนสำหรับ %(c)s: จำนวนเงินเหล่านั้นไม่รวมในยอดรวม"
+
+msgid "Money in this month"
+msgstr "เงินเข้าเดือนนี้"
+
+msgid "Money out this month"
+msgstr "เงินออกเดือนนี้"
+
+#, python-format
+msgid ""
+"In %(c)s. Transfers between your accounts and trading are left out; a refund"
+" is money in."
+msgstr ""
+"เป็น %(c)s ไม่รวมการโอนระหว่างบัญชีตัวเองและการเทรด เงินคืนนับเป็นเงินเข้า"
+
+msgid "read-only"
+msgstr "ดูอย่างเดียว"
+
+msgid "no price yet"
+msgstr "ยังไม่มีราคา"
+
+msgid "Account settings"
+msgstr "ตั้งค่าบัญชี"
+
+msgid "No accounts yet. Ask the admin to create them."
+msgstr "ยังไม่มีบัญชี กรุณาให้ผู้ดูแลสร้างให้"
+
+#, python-format
+msgid "%(y)s so far"
+msgstr "%(y)s ถึงตอนนี้"
+
+#, python-format
+msgid "Spending %(y)s"
+msgstr "รายจ่าย %(y)s"
+
+#, python-format
+msgid "%(p)s%% vs %(y)s"
+msgstr "%(p)s%% เทียบกับ %(y)s"
+
+#, python-format
+msgid "Spending %(y)s, same months"
+msgstr "รายจ่าย %(y)s เดือนเดียวกัน"
+
+#, python-format
+msgid "Whole %(y)s: −%(t)s"
+msgstr "ทั้งปี %(y)s: −%(t)s"
+
+#, python-format
+msgid "Income %(y)s"
+msgstr "รายรับ %(y)s"
+
+#, python-format
+msgid "Income %(y)s, same months"
+msgstr "รายรับ %(y)s เดือนเดียวกัน"
+
+#, python-format
+msgid "In %(c)s, your accounts and the shared ones."
+msgstr "เป็น %(c)s บัญชีของคุณและบัญชีที่ใช้ร่วมกัน"
+
+#, python-format
+msgid "Income and spending per month in %(y)s"
+msgstr "รายรับและรายจ่ายรายเดือนในปี %(y)s"
+
+msgid "Reports"
+msgstr "รายงาน"
+
+msgid "Spending"
+msgstr "รายจ่าย"
+
+msgid "income − spending"
+msgstr "รายรับ − รายจ่าย"
+
+msgid "Planned payments this month"
+msgstr "รายการจ่ายที่วางแผนไว้เดือนนี้"
+
+msgid "Budgets this month"
+msgstr "งบประมาณเดือนนี้"
+
+msgid "Top spending this month"
+msgstr "รายจ่ายสูงสุดเดือนนี้"
+
+msgid "Latest transactions"
+msgstr "รายการล่าสุด"
+
+msgid "See all"
+msgstr "ดูทั้งหมด"
+
+#, python-format
+msgid "Partly imported: %(n)s of %(t)s"
+msgstr "นำเข้าบางส่วน: %(n)s จาก %(t)s"
+
+msgid "Time of day"
+msgstr "เวลาของวัน"
+
+#, python-format
+msgid ""
+"%(n)s movement of this statement has no time yet. The statement prints it: "
+"add it from the file."
+msgid_plural ""
+"%(n)s movements of this statement have no time yet. The statement prints it:"
+" add them from the file."
+msgstr[0] ""
+"รายการ %(n)s รายการของรายการเดินบัญชีนี้ยังไม่มีเวลา "
+"รายการเดินบัญชีมีเวลาอยู่: เพิ่มจากไฟล์"
+
+msgid "PDF password, if the file is locked"
+msgstr "รหัสผ่าน PDF หากไฟล์ถูกล็อก"
+
+msgid "Add the times"
+msgstr "เพิ่มเวลา"
+
+msgid ""
+"Only the time is added; nothing else changes. The password is used only to "
+"open the file now and is never saved."
+msgstr ""
+"เพิ่มเฉพาะเวลา ไม่มีอะไรเปลี่ยนแปลงอื่น "
+"รหัสผ่านใช้เปิดไฟล์ตอนนี้เท่านั้นและไม่ถูกบันทึก"
+
+msgid "The statement adds up: opening + movements = closing."
+msgstr "รายการเดินบัญชีถูกต้อง: ยอดยกมา + รายการ = ยอดปลายงวด"
+
+msgid ""
+"This file has no balances, so the app cannot check it against the bank. "
+"After importing, compare the account balance with your bank app."
+msgstr ""
+"ไฟล์นี้ไม่มียอดคงเหลือ แอปจึงตรวจสอบกับธนาคารไม่ได้ หลังนำเข้า "
+"กรุณาเทียบยอดคงเหลือกับแอปธนาคาร"
+
+#, python-format
+msgid "Account number on the statement: %(ref)s"
+msgstr "เลขที่บัญชีในรายการเดินบัญชี: %(ref)s"
+
+msgid "It continues exactly from the balance already in the app."
+msgstr "ต่อเนื่องพอดีกับยอดคงเหลือที่มีอยู่ในแอป"
+
+#, python-format
+msgid ""
+"Before this statement the app has a balance of %(app)s, but the statement "
+"starts from %(st)s. A previous statement or some entries may be missing."
+msgstr ""
+"ก่อนรายการเดินบัญชีนี้ แอปมียอด %(app)s แต่รายการเดินบัญชีเริ่มที่ %(st)s "
+"อาจขาดรายการเดินบัญชีก่อนหน้าหรือบางรายการ"
+
+msgid ""
+"After the import the app balance equals the statement's closing balance."
+msgstr "หลังนำเข้า ยอดคงเหลือในแอปตรงกับยอดปิดของรายการเดินบัญชี"
+
+#, python-format
+msgid "After the import the app balance at the end of the period is %(app)s."
+msgstr "หลังนำเข้า ยอดคงเหลือในแอปตอนสิ้นงวดคือ %(app)s"
+
+msgid "Matched"
+msgstr "จับคู่แล้ว"
+
+msgid "Imported now"
+msgstr "นำเข้าแล้วตอนนี้"
+
+#, python-format
+msgid ""
+"Set the account's opening balance to %(st)s (first statement for this "
+"account)"
+msgstr "ตั้งยอดยกมาของบัญชีเป็น %(st)s (รายการเดินบัญชีแรกของบัญชีนี้)"
+
+msgid "Select all"
+msgstr "เลือกทั้งหมด"
+
+msgid "Import this row"
+msgstr "นำเข้าแถวนี้"
+
+msgid "Imported"
+msgstr "นำเข้าแล้ว"
+
+msgid "as last time"
+msgstr "เหมือนครั้งก่อน"
+
+msgid "Matches your entry"
+msgstr "ตรงกับรายการที่คุณบันทึก"
+
+msgid "Only this"
+msgstr "เฉพาะแถวนี้"
+
+msgid "Import selected"
+msgstr "นำเข้าที่เลือก"
+
+msgid ""
+"Leave out the rows not imported? You can upload the same file again later."
+msgstr ""
+"เว้นแถวที่ยังไม่ได้นำเข้าไว้ใช่ไหม คุณอัปโหลดไฟล์เดิมได้อีกครั้งภายหลัง"
+
+msgid "Finish, leave the rest"
+msgstr "เสร็จสิ้น เว้นที่เหลือไว้"
+
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+msgid "Bank emails"
+msgstr "อีเมลธนาคาร"
+
+msgid ""
+"Thai statements often say only “PMT. PROMPTPAY mPhone”. The email the bank "
+"sends for each payment says who was paid and at what time: this fills them "
+"in."
+msgstr ""
+"รายการเดินบัญชีของธนาคารไทยมักเขียนเพียง “PMT. PROMPTPAY mPhone” "
+"อีเมลที่ธนาคารส่งสำหรับแต่ละรายการจะบอกว่าจ่ายให้ใครและเวลาใด "
+"หน้านี้จะเติมข้อมูลเหล่านั้นให้"
+
+msgid ""
+"Export your mail from Gmail with Google Takeout (Mail, <em>.mbox</em>)."
+msgstr "ส่งออกอีเมลจาก Gmail ด้วย Google Takeout (Mail, <em>.mbox</em>)"
+
+msgid "On your computer, in the app's folder, run:"
+msgstr "บนคอมพิวเตอร์ของคุณ ในโฟลเดอร์ของแอป ให้รัน:"
+
+msgid ""
+"It keeps only the Bangkok Bank and KBank payment emails and writes "
+"bank_emails.json (about 1 MB). The rest of your mail stays on your computer."
+msgstr ""
+"จะเก็บเฉพาะอีเมลการชำระเงินของธนาคารกรุงเทพและกสิกรไทย แล้วเขียนไฟล์ "
+"bank_emails.json (ประมาณ 1 MB) อีเมลอื่นจะอยู่ในคอมพิวเตอร์ของคุณ"
+
+msgid "Upload bank_emails.json here."
+msgstr "อัปโหลด bank_emails.json ที่นี่"
+
+msgid "Bank emails file"
+msgstr "ไฟล์อีเมลธนาคาร"
+
+msgid ""
+"Each email is matched to its movement by account, day and amount (and the "
+"time, when the statement has it). You see what would change before anything "
+"is saved. Only the payee and the time are filled in, and only where missing:"
+" amounts, dates, categories and confirmations are not touched. Nothing is "
+"added, except the emails of a period with no statement, and only if you tick"
+" it. Uploading the same file again changes nothing."
+msgstr ""
+"อีเมลแต่ละฉบับจะจับคู่กับรายการตามบัญชี วันที่ และจำนวนเงิน (และเวลา "
+"ถ้ารายการเดินบัญชีมี) คุณจะเห็นสิ่งที่จะเปลี่ยนก่อนบันทึก "
+"จะเติมเฉพาะผู้รับเงินและเวลาที่ยังว่างอยู่ ไม่แก้จำนวนเงิน วันที่ หมวดหมู่ "
+"หรือการยืนยัน ไม่เพิ่มรายการใหม่ ยกเว้นอีเมลของช่วงที่ไม่มีรายการเดินบัญชี "
+"และเฉพาะเมื่อคุณติ๊กเลือก อัปโหลดไฟล์เดิมซ้ำจะไม่เปลี่ยนอะไร"
+
+msgid "Check before filling in"
+msgstr "ตรวจสอบก่อนเติมข้อมูล"
+
+#, python-format
+msgid ""
+"%(n)s movements would change: %(p)s get the payee, %(t)s the time. Nothing "
+"is saved until you press Fill in; tick “Leave out” on the ones that look "
+"wrong."
+msgstr ""
+"จะเปลี่ยน %(n)s รายการ: เพิ่มผู้รับเงิน %(p)s รายการ และเวลา %(t)s รายการ "
+"จะยังไม่บันทึกจนกว่าคุณจะกดเติมข้อมูล ติ๊ก “ข้าม” ที่รายการที่ดูไม่ถูกต้อง"
+
+msgid "Accounts not in the app (left out)"
+msgstr "บัญชีที่ไม่มีในแอป (ข้ามไป)"
+
+msgid "Fill in"
+msgstr "เติมข้อมูล"
+
+#, python-format
+msgid ""
+"%(a)s, %(s)s – %(e)s: no statement. Add the %(n)s movements of these emails"
+msgstr ""
+"%(a)s, %(s)s – %(e)s: ไม่มีรายการเดินบัญชี เพิ่ม %(n)s "
+"รายการจากอีเมลเหล่านี้"
+
+msgid ""
+"They come in unconfirmed, with the payee and the time, without a category. "
+"Check them on Review. If the statement of these days is imported later, it "
+"matches them."
+msgstr ""
+"รายการจะเข้ามาแบบยังไม่ยืนยัน มีผู้รับเงินและเวลา แต่ไม่มีหมวดหมู่ "
+"ตรวจได้ในหน้าตรวจสอบ ถ้านำเข้ารายการเดินบัญชีของช่วงนี้ภายหลัง "
+"ระบบจะจับคู่กับรายการเหล่านี้"
+
+#, python-format
+msgid "Balance at the end of %(d)s (the app)"
+msgstr "ยอดคงเหลือ ณ สิ้นวันที่ %(d)s (ในแอป)"
+
+msgid "Money in, in the emails"
+msgstr "เงินเข้า ตามอีเมล"
+
+msgid "Money out, in the emails"
+msgstr "เงินออก ตามอีเมล"
+
+msgid "Already in the app in these days"
+msgstr "มีในแอปแล้วในช่วงวันเหล่านี้"
+
+#, python-format
+msgid "Balance at the start of %(d)s (statement)"
+msgstr "ยอดคงเหลือ ณ ต้นวันที่ %(d)s (รายการเดินบัญชี)"
+
+#, python-format
+msgid ""
+"<strong>Not in the emails</strong>: one more movement on %(d)s, so the "
+"balance matches the statement"
+msgstr ""
+"<strong>Not in the emails</strong>: เพิ่มอีกหนึ่งรายการวันที่ %(d)s "
+"เพื่อให้ยอดคงเหลือตรงกับรายการเดินบัญชี"
+
+msgid ""
+"The next statement prints no opening balance: the difference can't be worked"
+" out, so only the emails are added."
+msgstr ""
+"รายการเดินบัญชีถัดไปไม่มียอดยกมา จึงคำนวณส่วนต่างไม่ได้ "
+"จะเพิ่มเฉพาะรายการจากอีเมล"
+
+#, python-format
+msgid "Show the %(n)s movement"
+msgid_plural "Show the %(n)s movements"
+msgstr[0] "แสดง %(n)s รายการ"
+
+msgid "Leave out"
+msgstr "ข้าม"
+
+msgid "Now"
+msgstr "ตอนนี้"
+
+msgid "From the email"
+msgstr "จากอีเมล"
+
+msgid ""
+"Nothing to fill in: every movement these emails are about already has its "
+"payee and time."
+msgstr "ไม่มีอะไรต้องเติม: ทุกรายการในอีเมลเหล่านี้มีผู้รับเงินและเวลาแล้ว"
+
+#, python-format
+msgid "%(n)s email with no movement"
+msgid_plural "%(n)s emails with no movement"
+msgstr[0] "อีเมล %(n)s ฉบับที่ไม่มีรายการ"
+
+msgid ""
+"Usually a period whose statement is not imported yet. Import the statement "
+"and upload the emails again."
+msgstr ""
+"มักเป็นช่วงที่ยังไม่ได้นำเข้ารายการเดินบัญชี "
+"นำเข้ารายการเดินบัญชีแล้วอัปโหลดอีเมลอีกครั้ง"
+
+msgid "Show them"
+msgstr "แสดง"
+
+#, python-format
+msgid "the first %(n)s"
+msgstr "%(n)s รายการแรก"
+
+msgid "Import a bank statement"
+msgstr "นำเข้ารายการเดินบัญชี"
+
+msgid ""
+"Fineco, Hype, Bangkok Bank and KBank: the bank and the account are "
+"recognised automatically."
+msgstr ""
+"Fineco, Hype, ธนาคารกรุงเทพ และกสิกรไทย: "
+"ระบบจะรู้จักธนาคารและบัญชีให้อัตโนมัติ"
+
+#, python-format
+msgid ""
+"File ready: <b>%(kept)s</b>. Fix the field below and press the button again."
+msgstr "ไฟล์พร้อมแล้ว: <b>%(kept)s</b> แก้ไขช่องด้านล่างแล้วกดปุ่มอีกครั้ง"
+
+msgid "Choose or drop a statement"
+msgstr "เลือกหรือลากไฟล์รายการเดินบัญชีมาวาง"
+
+msgid "Account and format"
+msgstr "บัญชีและรูปแบบไฟล์"
+
+msgid "Choose another file"
+msgstr "เลือกไฟล์อื่น"
+
+msgid "Bank emails: who was paid, and when"
+msgstr "อีเมลธนาคาร: จ่ายให้ใคร และเมื่อไร"
+
+msgid ""
+"fills in the payee of payments the statement does not name (Bangkok Bank, "
+"KBank)"
+msgstr ""
+"เติมชื่อผู้รับเงินของรายการที่รายการเดินบัญชีไม่ได้ระบุ (ธนาคารกรุงเทพ, "
+"กสิกรไทย)"
+
+msgid "What is in the app"
+msgstr "ข้อมูลที่มีในแอป"
+
+msgid ""
+"For each account: the first and last movement, and the periods covered by "
+"the imported statements. A gap is a statement never imported, unless the "
+"balance did not change in it (no movements)."
+msgstr ""
+"สำหรับแต่ละบัญชี: รายการแรกและรายการล่าสุด "
+"และช่วงเวลาที่มีรายการเดินบัญชีที่นำเข้าแล้ว "
+"ช่องว่างคือรายการเดินบัญชีที่ยังไม่เคยนำเข้า เว้นแต่ยอดคงเหลือไม่เปลี่ยน "
+"(ไม่มีรายการ)"
+
+#, python-format
+msgid "Movements: %(first)s – %(last)s (%(n)s movement)"
+msgid_plural "Movements: %(first)s – %(last)s (%(n)s movements)"
+msgstr[0] "รายการ: %(first)s – %(last)s (%(n)s รายการ)"
+
+msgid "No movements yet."
+msgstr "ยังไม่มีรายการ"
+
+msgid "Statements"
+msgstr "รายการเดินบัญชี"
+
+#, python-format
+msgid "%(n)s file"
+msgid_plural "%(n)s files"
+msgstr[0] "%(n)s ไฟล์"
+
+msgid "none imported"
+msgstr "ยังไม่ได้นำเข้า"
+
+#, python-format
+msgid "Complete since the account was opened (%(d)s) until %(e)s"
+msgstr "ครบตั้งแต่เปิดบัญชี (%(d)s) ถึง %(e)s"
+
+#, python-format
+msgid "Complete from %(d)s (balance then %(b)s) until %(e)s"
+msgstr "ครบตั้งแต่ %(d)s (ยอดคงเหลือขณะนั้น %(b)s) ถึง %(e)s"
+
+#, python-format
+msgid "Opening date in Accounts: %(d)s"
+msgstr "วันที่เปิดในบัญชี: %(d)s"
+
+msgid "Missing"
+msgstr "ขาดหายไป"
+
+msgid ""
+"The balance at the end equals the balance at the start, and the app has no "
+"movement in these days."
+msgstr "ยอดคงเหลือตอนท้ายเท่ากับตอนต้น และในแอปไม่มีรายการในวันเหล่านี้"
+
+msgid "No movements (balance unchanged)"
+msgstr "ไม่มีรายการ (ยอดคงเหลือไม่เปลี่ยน)"
+
+#, python-format
+msgid "Statement files of %(name)s"
+msgstr "ไฟล์รายการเดินบัญชีของ %(name)s"
+
+msgid "Previous imports"
+msgstr "การนำเข้าก่อนหน้า"
+
+msgid "All accounts"
+msgstr "ทุกบัญชี"
+
+#, python-format
+msgid "The newest %(n)s of %(total)s."
+msgstr "%(n)s รายการล่าสุดจาก %(total)s"
+
+msgid "Show all"
+msgstr "แสดงทั้งหมด"
+
+msgid "No imports yet."
+msgstr "ยังไม่มีการนำเข้า"
+
+msgid "New instrument"
+msgstr "ตราสารใหม่"
+
+msgid "Delete this instrument?"
+msgstr "ลบตราสารนี้หรือไม่?"
+
+#, python-format
+msgid "%(n)s text still in English"
+msgid_plural "%(n)s texts still in English"
+msgstr[0] "ยังเป็นภาษาอังกฤษ %(n)s ข้อความ"
+
+msgid "Search a text…"
+msgstr "ค้นหาข้อความ…"
+
+msgid "AI suggestions: check before saving"
+msgstr "คำแนะนำจาก AI: ตรวจก่อนบันทึก"
+
+msgid ""
+"Untick what you do not want, or correct the new text. Nothing is saved until"
+" you apply."
+msgstr ""
+"เอาเครื่องหมายออกจากที่ไม่ต้องการ หรือแก้ข้อความใหม่ "
+"ยังไม่มีอะไรถูกบันทึกจนกว่าจะกดใช้"
+
+msgid "Before"
+msgstr "ก่อน"
+
+msgid "(still in English)"
+msgstr "(ยังเป็นภาษาอังกฤษ)"
+
+msgid "After"
+msgstr "หลัง"
+
+msgid "Apply the ticked ones"
+msgstr "ใช้รายการที่เลือก"
+
+msgid "Discard"
+msgstr "ทิ้ง"
+
+msgid "AI: translate the missing ones on this page"
+msgstr "AI: แปลข้อความที่ยังขาดในหน้านี้"
+
+msgid "AI: check every text on this page"
+msgstr "AI: ตรวจทุกข้อความในหน้านี้"
+
+msgid "Ask the AI for this text"
+msgstr "ให้ AI แปลข้อความนี้"
+
+msgid "Nothing matches."
+msgstr "ไม่พบรายการ"
+
+#, python-format
+msgid "Keep the parts like %(ph)s exactly as they are: the app fills them in."
+msgstr "คงส่วนที่เป็น %(ph)s ไว้ตามเดิม แอปจะเติมให้เอง"
+
+msgid ""
+"Each person chooses one in Profile. Movements typed in another language are "
+"translated for them."
+msgstr "แต่ละคนเลือกได้ในโปรไฟล์ รายการที่พิมพ์เป็นภาษาอื่นจะถูกแปลให้"
+
+msgid ""
+"The translator is not running here: descriptions are not translated and new "
+"languages cannot be built."
+msgstr "ตัวแปลไม่ได้ทำงานที่นี่ รายละเอียดจะไม่ถูกแปลและเพิ่มภาษาใหม่ไม่ได้"
+
+msgid "built in"
+msgstr "มีในตัว"
+
+msgid "ready"
+msgstr "พร้อม"
+
+msgid "translating the app…"
+msgstr "กำลังแปลแอป…"
+
+msgid "waiting for the translator (a few minutes)"
+msgstr "รอตัวแปล (ไม่กี่นาที)"
+
+msgid "Correct texts"
+msgstr "แก้ไขข้อความ"
+
+msgid "Remove this language?"
+msgstr "ลบภาษานี้ไหม?"
+
+msgid "Add a language"
+msgstr "เพิ่มภาษา"
+
+msgid "Language"
+msgstr "ภาษา"
+
+msgid ""
+"The app texts and the category names are translated automatically; you can "
+"correct any of them afterwards."
+msgstr "ข้อความในแอปและชื่อหมวดหมู่จะแปลอัตโนมัติ แก้ไขได้ภายหลัง"
+
+msgid "My accounts"
+msgstr "บัญชีของฉัน"
+
+msgid "Show"
+msgstr "แสดง"
+
+#, python-format
+msgid "No price or exchange rate for %(c)s: not included."
+msgstr "ไม่มีราคาหรืออัตราแลกเปลี่ยนสำหรับ %(c)s จึงไม่ได้รวมไว้"
+
+msgid "Since last month"
+msgstr "จากเดือนที่แล้ว"
+
+msgid "In 12 months"
+msgstr "ใน 12 เดือน"
+
+msgid "Set a goal"
+msgstr "ตั้งเป้าหมาย"
+
+msgid "Investments"
+msgstr "การลงทุน"
+
+msgid ""
+"Work taxes still to pay this year and next year, plus the capital gain tax. "
+"Estimates."
+msgstr ""
+"ภาษีจากงานที่ยังต้องจ่ายปีนี้และปีหน้า รวมภาษีกำไรจากการลงทุน เป็นค่าประมาณ"
+
+msgid "Month by month"
+msgstr "รายเดือน"
+
+#, python-format
+msgid "In %(target)s. Tap a month to see what it was made of."
+msgstr "หน่วย %(target)s แตะที่เดือนเพื่อดูว่าประกอบด้วยอะไร"
+
+msgid "Period"
+msgstr "ช่วงเวลา"
+
+msgid "Net worth month by month"
+msgstr "ความมั่งคั่งสุทธิรายเดือน"
+
+msgid "What it is made of today"
+msgstr "วันนี้ประกอบด้วยอะไร"
+
+#, python-format
+msgid "What it was made of at the end of %(d)s"
+msgstr "ประกอบด้วยอะไรเมื่อสิ้น %(d)s"
+
+msgid "No money in the accounts."
+msgstr "ไม่มีเงินในบัญชี"
+
+#, python-format
+msgid "Bought for %(p)s %(c)s in %(y)s"
+msgstr "ซื้อมา %(p)s %(c)s ในปี %(y)s"
+
+msgid "No depreciating assets."
+msgstr "ไม่มีทรัพย์สินที่เสื่อมค่า"
+
+msgid "Manage assets"
+msgstr "จัดการทรัพย์สิน"
+
+msgid "Instrument"
+msgstr "สินทรัพย์ลงทุน"
+
+msgid "Estimated from the fee rules"
+msgstr "ประมาณจากค่าธรรมเนียมที่ตั้งไว้"
+
+msgid "no price"
+msgstr "ไม่มีราคา"
+
+msgid "Capital gain tax"
+msgstr "ภาษีกำไรจากการลงทุน"
+
+#, python-format
+msgid ""
+"CFDs and futures count as margin + profit/loss. Tax: 26%% of the open profit"
+" minus the losses you can still use, plus the tax of the last two months not"
+" yet charged."
+msgstr ""
+"CFD และฟิวเจอร์สคิดเป็นมาร์จิ้น + กำไร/ขาดทุน ภาษี: 26%% "
+"ของกำไรที่ยังเปิดอยู่ หักผลขาดทุนที่ยังใช้ได้ "
+"บวกภาษีสองเดือนล่าสุดที่ยังไม่ถูกหัก"
+
+msgid "No open positions."
+msgstr "ไม่มีสถานะที่เปิดอยู่"
+
+msgid "Net worth goal"
+msgstr "เป้าหมายความมั่งคั่งสุทธิ"
+
+msgid ""
+"Only you see your goal. It counts the same accounts as the Net worth page: "
+"yours, or all of them when you choose All accounts there."
+msgstr ""
+"มีเพียงคุณที่เห็นเป้าหมายของคุณ นับบัญชีเดียวกับหน้าความมั่งคั่งสุทธิ: "
+"บัญชีของคุณ หรือทุกบัญชีเมื่อเลือกทุกบัญชีในหน้านั้น"
+
+msgid "Remove the goal?"
+msgstr "ลบเป้าหมายนี้ไหม"
+
+msgid "Profit and loss"
+msgstr "กำไรและขาดทุน"
+
+#, python-format
+msgid "Investments: trades, dividends, fees and taxes. In %(target)s."
+msgstr "การลงทุน: ซื้อขาย ปันผล ค่าธรรมเนียม และภาษี หน่วย %(target)s"
+
+msgid "Net result (closed)"
+msgstr "ผลสุทธิ (ปิดแล้ว)"
+
+msgid "Open positions"
+msgstr "สถานะที่เปิดอยู่"
+
+msgid "Fees paid"
+msgstr "ค่าธรรมเนียมที่จ่าย"
+
+msgid "Taxes paid"
+msgstr "ภาษีที่จ่าย"
+
+#, python-format
+msgid ""
+"The open positions cost about %(d)s %(c)s a night in overnight financing "
+"(estimate from the fee rules)."
+msgstr ""
+"สถานะที่เปิดอยู่มีค่าข้ามคืนประมาณ %(d)s %(c)s ต่อคืน "
+"(ประมาณจากค่าธรรมเนียมที่ตั้งไว้)"
+
+msgid "Year by year"
+msgstr "รายปี"
+
+msgid "Taxable gains as computed by Fineco (zainetto)"
+msgstr "กำไรที่ต้องเสียภาษีตามที่ Fineco คำนวณ"
+
+msgid ""
+"The net result of the year against the net worth on 1 January of that year"
+msgstr "ผลลัพธ์สุทธิของปีเทียบกับความมั่งคั่งสุทธิ ณ วันที่ 1 มกราคมของปีนั้น"
+
+#, python-format
+msgid "%% of net worth"
+msgstr "%% ของความมั่งคั่งสุทธิ"
+
+#, python-format
+msgid "Net worth on 1 January: %(v)s %(c)s"
+msgstr "ความมั่งคั่งสุทธิ ณ 1 มกราคม: %(v)s %(c)s"
+
+#, python-format
+msgid ""
+"Realised P/L: closing trades matched with the oldest open ones, in the euros"
+" the broker credited for them (otherwise at the exchange rate of the closing"
+" day). Dividends and fees (CFD overnight, commissions) from the bank "
+"movements: those of an instrument go with the closing that ends its "
+"position, in that year, as Fineco counts them. Stamp duty counts with the "
+"taxes. Before taxes is Fineco's P&L of the year; Fineco: the taxable gains "
+"of the broker's report, as a check. %% of net worth: the net result against "
+"the net worth on 1 January of the year."
+msgstr ""
+"กำไร/ขาดทุนที่รับรู้: การปิดสถานะจับคู่กับการเปิดที่เก่าที่สุด "
+"เป็นยูโรที่โบรกเกอร์โอนเข้าให้ (ถ้าไม่มี ใช้อัตราแลกเปลี่ยนของวันที่ปิด) "
+"เงินปันผลและค่าธรรมเนียม (overnight ของ CFD, ค่านายหน้า) จากรายการธนาคาร: "
+"ของตราสารใดจะนับไปกับการปิดที่จบสถานะนั้นในปีนั้น แบบที่ Fineco นับ "
+"อากรแสตมป์นับรวมกับภาษี ก่อนหักภาษีคือ P&L ของ Fineco ในปีนั้น; Fineco: "
+"กำไรที่ต้องเสียภาษีจากรายงานของโบรกเกอร์ ใช้ตรวจสอบ %% ของความมั่งคั่งสุทธิ:"
+" ผลลัพธ์สุทธิเทียบกับความมั่งคั่งสุทธิ ณ วันที่ 1 มกราคมของปีนั้น"
+
+msgid "Capital losses (minusvalenze)"
+msgstr "ขาดทุนจากการลงทุน (minusvalenze)"
+
+#, python-format
+msgid ""
+"A loss can be set against later gains until 31 December of the fourth year "
+"after it was made: the gains it covers pay no tax (%(r)s%%). From the "
+"broker's capital gain report, oldest losses used first."
+msgstr ""
+"ขาดทุนสามารถหักกับกำไรในภายหลังได้จนถึง 31 "
+"ธันวาคมของปีที่สี่หลังจากเกิดขาดทุน กำไรที่ถูกหักไม่ต้องเสียภาษี (%(r)s%%) "
+"ข้อมูลจากรายงานของโบรกเกอร์ ใช้ขาดทุนที่เก่าที่สุดก่อน"
+
+msgid "Losses still to use"
+msgstr "ขาดทุนที่ยังใช้ได้"
+
+#, python-format
+msgid "Broker says %(b)s"
+msgstr "โบรกเกอร์แจ้ง %(b)s"
+
+msgid "Tax they can still save"
+msgstr "ภาษีที่ยังประหยัดได้"
+
+msgid "Tax saved so far"
+msgstr "ภาษีที่ประหยัดไปแล้ว"
+
+msgid "Tax paid so far"
+msgstr "ภาษีที่จ่ายไปแล้ว"
+
+#, python-format
+msgid "%(a)s EUR of losses expire on %(d)s."
+msgstr "ขาดทุน %(a)s EUR จะหมดอายุวันที่ %(d)s"
+
+msgid "Gains made before then pay no tax up to that amount."
+msgstr "กำไรที่เกิดก่อนวันนั้นไม่ต้องเสียภาษีจนถึงจำนวนนี้"
+
+msgid "Losses still to use, by date"
+msgstr "ขาดทุนที่ยังใช้ได้ ตามวันที่"
+
+msgid "Made on"
+msgstr "เกิดวันที่"
+
+msgid "None."
+msgstr "ไม่มี"
+
+msgid "By instrument"
+msgstr "ตามสินทรัพย์"
+
+msgid "Latest closed trades"
+msgstr "รายการที่ปิดล่าสุด"
+
+msgid "No closed trades yet."
+msgstr "ยังไม่มีรายการที่ปิด"
+
+msgid ""
+"Price: the P/L of the price, in the euros the broker credited (otherwise at "
+"the exchange rate of the closing day). P/L: with the overnight costs and "
+"dividends of the position, as in Fineco's P&L detail."
+msgstr ""
+"ราคา: กำไร/ขาดทุนจากราคา เป็นยูโรที่โบรกเกอร์โอนเข้าให้ (ถ้าไม่มี "
+"ใช้อัตราแลกเปลี่ยนของวันที่ปิด) กำไร/ขาดทุน: รวมค่า overnight "
+"และเงินปันผลของสถานะ แบบในรายละเอียด P&L ของ Fineco"
+
+msgid "Profile"
+msgstr "โปรไฟล์"
+
+msgid "Widgets"
+msgstr "วิดเจ็ต"
+
+msgid ""
+"A key lets a home-screen widget read your net worth and this month's "
+"spending (nothing else). iPhone: Scriptable app with the script below. "
+"Android: KWGT or any app that can read a web address."
+msgstr ""
+"คีย์ช่วยให้วิดเจ็ตบนหน้าจอโฮมอ่านความมั่งคั่งสุทธิและรายจ่ายเดือนนี้ได้ "
+"(เท่านั้น) iPhone: แอป Scriptable กับสคริปต์ด้านล่าง Android: KWGT "
+"หรือแอปที่อ่านที่อยู่เว็บได้"
+
+msgid "Copy it now: the key is shown only this time."
+msgstr "คัดลอกตอนนี้ คีย์จะแสดงครั้งนี้ครั้งเดียว"
+
+msgid "iPhone"
+msgstr "iPhone"
+
+msgid "Install Scriptable (free) from the App Store."
+msgstr "ติดตั้ง Scriptable (ฟรี) จาก App Store"
+
+msgid "Tap Copy script below."
+msgstr "แตะ คัดลอกสคริปต์ ด้านล่าง"
+
+msgid ""
+"In Scriptable tap +, paste, and name the script Money (tap the title at the "
+"top). Tap Done."
+msgstr ""
+"ใน Scriptable แตะ + วาง แล้วตั้งชื่อสคริปต์ว่า Money (แตะชื่อด้านบน) แตะ "
+"เสร็จ"
+
+msgid ""
+"On the home screen: long-press an empty spot › + (top left) › Scriptable › "
+"choose the size › Add widget."
+msgstr ""
+"ที่หน้าโฮม: กดค้างที่ว่าง › + (มุมซ้ายบน) › Scriptable › เลือกขนาด › "
+"เพิ่มวิดเจ็ต"
+
+msgid ""
+"Long-press the new widget › Edit Widget › Script: Money. Tapping the widget "
+"opens New transaction."
+msgstr ""
+"กดค้างที่วิดเจ็ตใหม่ › แก้ไขวิดเจ็ต › Script: Money แตะวิดเจ็ตเพื่อเปิด "
+"รายการใหม่"
+
+msgid "Widget script"
+msgstr "สคริปต์วิดเจ็ต"
+
+msgid "Copy script"
+msgstr "คัดลอกสคริปต์"
+
+msgid "Copied: now paste it in Scriptable."
+msgstr "คัดลอกแล้ว วางใน Scriptable ได้เลย"
+
+msgid "Android or other apps"
+msgstr "Android หรือแอปอื่น"
+
+msgid "Address"
+msgstr "ที่อยู่"
+
+msgid "Key"
+msgstr "คีย์"
+
+msgid "Created"
+msgstr "สร้างเมื่อ"
+
+msgid "last used"
+msgstr "ใช้ล่าสุด"
+
+msgid "Revoke"
+msgstr "ยกเลิก"
+
+msgid "Name, e.g. iPhone widget"
+msgstr "ชื่อ เช่น วิดเจ็ต iPhone"
+
+msgid "Key name"
+msgstr "ชื่อคีย์"
+
+msgid "Create key"
+msgstr "สร้างคีย์"
+
+msgid ""
+"Create a key to get the iPhone script already filled in with your address "
+"and key."
+msgstr "สร้างคีย์เพื่อรับสคริปต์ iPhone ที่ใส่ที่อยู่และคีย์ของคุณไว้แล้ว"
+
+msgid "Script without key (to fill in by hand)"
+msgstr "สคริปต์ไม่มีคีย์ (กรอกเอง)"
+
+msgid "Administration"
+msgstr "การจัดการระบบ"
+
+msgid "Log out"
+msgstr "ออกจากระบบ"
+
+msgid "Previous year"
+msgstr "ปีก่อนหน้า"
+
+msgid "Next year"
+msgstr "ปีถัดไป"
+
+#, python-format
+msgid ""
+"%(n)s transaction of this year has no category: give it one to see it in the"
+" right place."
+msgid_plural ""
+"%(n)s transactions of this year have no category: give them one to see them "
+"in the right place."
+msgstr[0] ""
+"ปีนี้มี %(n)s รายการที่ยังไม่มีหมวดหมู่ ใส่หมวดหมู่เพื่อให้รายงานถูกต้อง"
+
+msgid "Saved"
+msgstr "เก็บได้"
+
+msgid "Spending per month"
+msgstr "รายจ่ายต่อเดือน"
+
+msgid "Spending by category"
+msgstr "รายจ่ายตามหมวดหมู่"
+
+#, python-format
+msgid "In %(target)s. Tap a month to see its details."
+msgstr "หน่วย %(target)s แตะที่เดือนเพื่อดูรายละเอียด"
+
+msgid "Spending by category, month by month"
+msgstr "รายจ่ายตามหมวดหมู่ รายเดือน"
+
+msgid "Month"
+msgstr "เดือน"
+
+msgid "By category"
+msgstr "ตามหมวดหมู่"
+
+msgid "Tap a category to see only its movements."
+msgstr "แตะหมวดหมู่เพื่อดูเฉพาะรายการของหมวดนั้น"
+
+#, python-format
+msgid "Average %(a)s per month"
+msgstr "เฉลี่ย %(a)s ต่อเดือน"
+
+msgid "above average"
+msgstr "สูงกว่าค่าเฉลี่ย"
+
+msgid "See its movements"
+msgstr "ดูรายการ"
+
+msgid "No spending this month."
+msgstr "เดือนนี้ไม่มีรายจ่าย"
+
+msgid "Expenses"
+msgstr "รายจ่าย"
+
+#, python-format
+msgid "and %(n)s more"
+msgid_plural "and %(n)s more"
+msgstr[0] "และอีก %(n)s รายการ"
+
+msgid "Nothing this month."
+msgstr "เดือนนี้ไม่มี"
+
+msgid "See the movements"
+msgstr "ดูรายการ"
+
+#, python-format
+msgid "Year %(year)s by category"
+msgstr "ปี %(year)s ตามหมวดหมู่"
+
+msgid ""
+"Transfers between your accounts and trading are not included, as in the "
+"Recap of the Sheets."
+msgstr "ไม่รวมการโอนระหว่างบัญชีของคุณและการลงทุน เหมือนใน Recap ของชีต"
+
+msgid "Review"
+msgstr "ตรวจสอบ"
+
+#, python-format
+msgid "%(d)s of %(n)s confirmed"
+msgstr "ยืนยันแล้ว %(d)s จาก %(n)s"
+
+msgid "Transfers to check"
+msgstr "การโอนที่ต้องตรวจสอบ"
+
+msgid "Money moved between your own accounts is not spending or income."
+msgstr "เงินที่โอนระหว่างบัญชีของตัวเองไม่นับเป็นรายจ่ายหรือรายรับ"
+
+msgid ""
+"Until a pair is linked, its money out counts as spending and its money in as"
+" income."
+msgstr "จนกว่าจะจับคู่ เงินออกจะนับเป็นรายจ่ายและเงินเข้าจะนับเป็นรายรับ"
+
+#, python-format
+msgid "Link the sure one"
+msgid_plural "Link the %(n)s sure ones"
+msgstr[0] "จับคู่ %(n)s รายการที่แน่ใจ"
+
+msgid ""
+"Same amount on the same day, with an account number or transfer words in the"
+" text. The others below one by one."
+msgstr ""
+"จำนวนเงินเท่ากันในวันเดียวกัน และมีเลขบัญชีหรือคำว่าโอนในข้อความ "
+"ส่วนที่เหลือด้านล่างทีละรายการ"
+
+msgid "Same amount"
+msgstr "จำนวนเท่ากัน"
+
+#, python-format
+msgid "Received %(p)s%% of the market rate"
+msgstr "ได้รับ %(p)s%% ของอัตราตลาด"
+
+msgid "Same day"
+msgstr "วันเดียวกัน"
+
+#, python-format
+msgid "%(n)s day apart"
+msgid_plural "%(n)s days apart"
+msgstr[0] "ห่างกัน %(n)s วัน"
+
+msgid "Account number in the description"
+msgstr "มีเลขบัญชีในรายละเอียด"
+
+msgid "Looks like a transfer"
+msgstr "ดูเหมือนเป็นการโอน"
+
+msgid "It is a transfer"
+msgstr "ใช่ เป็นการโอน"
+
+msgid "Not a transfer"
+msgstr "ไม่ใช่การโอน"
+
+#, python-format
+msgid "%(n)s more after these."
+msgstr "ยังมีอีก %(n)s รายการ"
+
+msgid "All movements"
+msgstr "รายการทั้งหมด"
+
+msgid "AI categories"
+msgstr "หมวดหมู่จาก AI"
+
+#, python-format
+msgid "Ask the AI for %(n)s movement without a category"
+msgid_plural "Ask the AI for %(n)s movements without a category"
+msgstr[0] "ถาม AI สำหรับ %(n)s รายการที่ไม่มีหมวดหมู่"
+
+#, python-format
+msgid "Use the AI's category for %(n)s movement of this page?"
+msgid_plural "Use the AI's category for all %(n)s movements of this page?"
+msgstr[0] "ใช้หมวดหมู่จาก AI กับ %(n)s รายการในหน้านี้?"
+
+#, python-format
+msgid "Use the %(n)s AI suggestion of this page"
+msgid_plural "Use the %(n)s AI suggestions of this page"
+msgstr[0] "ใช้คำแนะนำจาก AI %(n)s รายการในหน้านี้"
+
+msgid ""
+"Nothing changes until you press Use. Check them first: the AI can be wrong."
+msgstr "จะไม่มีอะไรเปลี่ยนจนกว่าจะกด ใช้ ตรวจสอบก่อน: AI อาจผิดได้"
+
+msgid "Balance of the account after this movement, counting every movement."
+msgstr "ยอดคงเหลือของบัญชีหลังรายการนี้ นับทุกรายการ"
+
+msgid ""
+"Balance of the account after this movement, counting only the confirmed "
+"movements."
+msgstr "ยอดคงเหลือของบัญชีหลังรายการนี้ นับเฉพาะรายการที่ยืนยันแล้ว"
+
+msgid "In the file"
+msgstr "ในไฟล์"
+
+msgid "From the bank email"
+msgstr "จากอีเมลธนาคาร"
+
+msgid "AI suggestion"
+msgstr "คำแนะนำจาก AI"
+
+msgid "not sure"
+msgstr "ไม่แน่ใจ"
+
+msgid "Select for a new category"
+msgstr "เลือกเพื่อเปลี่ยนหมวดหมู่"
+
+msgid "not in the file"
+msgstr "ไม่มีในไฟล์"
+
+msgid "Nothing matches these filters."
+msgstr "ไม่พบรายการที่ตรงกับตัวกรอง"
+
+msgid "Tick the box next to a category to work on several at once."
+msgstr "ติ๊กช่องข้างหมวดหมู่เพื่อจัดการหลายรายการพร้อมกัน"
+
+#, python-format
+msgid "%(n)s selected"
+msgstr "เลือกแล้ว %(n)s รายการ"
+
+msgid "Unselect all"
+msgstr "ยกเลิกการเลือกทั้งหมด"
+
+msgid "Select all on this page"
+msgstr "เลือกทั้งหมดในหน้านี้"
+
+#, python-format
+msgid "All %(n)s movements matching the filters"
+msgstr "ทั้ง %(n)s รายการที่ตรงกับตัวกรอง"
+
+#, python-format
+msgid "Select all %(n)s matching the filters"
+msgstr "เลือกทั้ง %(n)s รายการที่ตรงกับตัวกรอง"
+
+msgid "Confirm all the movements on this page?"
+msgstr "ยืนยันทุกรายการในหน้านี้ไหม?"
+
+msgid "Confirm all on this page"
+msgstr "ยืนยันทั้งหมดในหน้านี้"
+
+msgid "Confirm"
+msgstr "ยืนยัน"
+
+msgid "Unconfirm"
+msgstr "ยกเลิกการยืนยัน"
+
+msgid "Change"
+msgstr "เปลี่ยน"
+
+msgid "Leave as it is"
+msgstr "คงไว้ตามเดิม"
+
+msgid "Tag…"
+msgstr "แท็ก…"
+
+msgid "No category (remove it)"
+msgstr "ไม่มีหมวดหมู่ (ลบออก)"
+
+msgid "Spent"
+msgstr "ใช้จ่าย"
+
+msgid ""
+"Converted at each day's rate. Transfers between own accounts and trading are"
+" left out."
+msgstr ""
+"แปลงตามอัตราแลกเปลี่ยนของแต่ละวัน ไม่รวมการโอนระหว่างบัญชีตัวเองและการเทรด"
+
+msgid "Tag the movements of a period"
+msgstr "ติดแท็กรายการในช่วงเวลา"
+
+msgid ""
+"For a trip: every movement from the first to the last day gets this tag, "
+"transfers between own accounts left out. Untick the accounts that were not "
+"used there."
+msgstr ""
+"สำหรับทริป: ทุกรายการตั้งแต่วันแรกถึงวันสุดท้ายจะได้แท็กนี้ "
+"ไม่รวมการโอนระหว่างบัญชีตัวเอง เอาเครื่องหมายออกจากบัญชีที่ไม่ได้ใช้ที่นั่น"
+
+msgid "Tag them"
+msgstr "ติดแท็ก"
+
+msgid "The name of another tag merges the two."
+msgstr "ถ้าใช้ชื่อของแท็กอื่น จะรวมทั้งสองเข้าด้วยกัน"
+
+msgid "Rename"
+msgstr "เปลี่ยนชื่อ"
+
+msgid "Delete this tag? The movements stay, only without it."
+msgstr "ลบแท็กนี้หรือไม่? รายการยังอยู่ เพียงแต่ไม่มีแท็กนี้"
+
+msgid ""
+"Labels across categories, e.g. a country or a trip: how much was spent "
+"there, whatever the category."
+msgstr ""
+"ป้ายกำกับข้ามหมวดหมู่ เช่น ประเทศหรือทริป: ใช้จ่ายที่นั่นไปเท่าไร "
+"ไม่ว่าหมวดหมู่ใด"
+
+msgid "New tag"
+msgstr "แท็กใหม่"
+
+msgid "New tag, e.g. Australia 2027"
+msgstr "แท็กใหม่ เช่น ออสเตรเลีย 2027"
+
+msgid "No tags yet. Add one here, or type it on a movement's Edit page."
+msgstr "ยังไม่มีแท็ก เพิ่มที่นี่ หรือพิมพ์ในหน้าแก้ไขรายการ"
+
+msgid ""
+"Open and closed trades can be changed. After saving, the trades of this "
+"instrument and account from this day on are paired again (first in, first "
+"out), and the realised P&L follows."
+msgstr ""
+"แก้ไขได้ทั้งรายการที่เปิดอยู่และปิดแล้ว หลังบันทึก "
+"รายการซื้อขายของสินทรัพย์และบัญชีนี้ตั้งแต่วันนี้เป็นต้นไปจะถูกจับคู่ใหม่ "
+"(เข้าก่อนออกก่อน) และกำไรขาดทุนที่รับรู้แล้วจะปรับตาม"
+
+msgid "Delete this trade?"
+msgstr "ลบรายการซื้อขายนี้ใช่ไหม"
+
+#, python-format
+msgid "%(n)s trade"
+msgid_plural "%(n)s trades"
+msgstr[0] "%(n)s รายการซื้อขาย"
+
+msgid "Sections"
+msgstr "ส่วน"
+
+msgid "New trade"
+msgstr "รายการซื้อขายใหม่"
+
+msgid "Instruments"
+msgstr "ตราสาร"
+
+msgid "Stock splits"
+msgstr "การแตกหุ้น"
+
+msgid "Reference rates"
+msgstr "อัตราอ้างอิง"
+
+msgid ""
+"A trade in the opposite direction closes the oldest open trades of the same "
+"instrument first."
+msgstr ""
+"การซื้อขายในทิศทางตรงข้ามจะปิดรายการที่เปิดไว้เก่าที่สุดของสินทรัพย์เดียวกันก่อน"
+
+msgid "Instrument not in the list? Add it"
+msgstr "ไม่มีตราสารในรายการ? เพิ่มเลย"
+
+msgid "Import from Fineco"
+msgstr "นำเข้าจาก Fineco"
+
+msgid ""
+"Fineco › Ordini e contabili › Lista titoli: export the movements as Excel "
+"and upload the file. Trades already in the app are skipped."
+msgstr ""
+"Fineco › Ordini e contabili › Lista titoli: ส่งออกรายการเป็น Excel "
+"แล้วอัปโหลด รายการที่มีอยู่แล้วจะถูกข้าม"
+
+msgid "open"
+msgstr "เปิดอยู่"
+
+msgid "No trades yet."
+msgstr "ยังไม่มีรายการซื้อขาย"
+
+msgid ""
+"Stocks, ETFs, CFDs, futures and crypto that can be traded. The type (share, "
+"index, forex…) sets the overnight cost of CFDs and futures."
+msgstr ""
+"หุ้น ETF CFD ฟิวเจอร์ส และคริปโตที่ซื้อขายได้ ประเภท (หุ้น ดัชนี ฟอเร็กซ์…) "
+"กำหนดค่าข้ามคืนของ CFD และฟิวเจอร์ส"
+
+msgid "no price symbol"
+msgstr "ไม่มีสัญลักษณ์ราคา"
+
+msgid "No instruments yet."
+msgstr "ยังไม่มีตราสาร"
+
+msgid "Save the types"
+msgstr "บันทึกประเภท"
+
+msgid ""
+"Splits found by the daily price download are added by themselves. Quantities"
+" and prices before a split are multiplied by its ratio in P&L and net worth,"
+" so the history stays right."
+msgstr ""
+"การแตกหุ้นที่พบจากการดาวน์โหลดราคารายวันจะถูกเพิ่มเอง "
+"จำนวนและราคาก่อนแตกหุ้นจะคูณด้วยอัตราส่วนในกำไรขาดทุนและความมั่งคั่งสุทธิ "
+"ประวัติจึงยังถูกต้อง"
+
+msgid "Delete this split?"
+msgstr "ลบการแตกหุ้นนี้หรือไม่?"
+
+msgid "No splits."
+msgstr "ไม่มีการแตกหุ้น"
+
+msgid "Add split"
+msgstr "เพิ่มการแตกหุ้น"
+
+#, python-format
+msgid ""
+"Used only to estimate the overnight cost of open CFDs (e.g. Fineco: SOFR + "
+"2.5%% for a long position in USD). Euribor 1M (EUR) and SOFR (USD) are "
+"downloaded every day; type the others by hand."
+msgstr ""
+"ใช้เพื่อประมาณค่าข้ามคืนของ CFD ที่เปิดอยู่เท่านั้น (เช่น Fineco: SOFR + "
+"2.5%% สำหรับสถานะซื้อใน USD) Euribor 1M (EUR) และ SOFR (USD) ดาวน์โหลดทุกวัน"
+" ส่วนอื่นพิมพ์เอง"
+
+msgid "None yet: they arrive with the daily exchange rate download."
+msgstr "ยังไม่มี จะมาพร้อมการดาวน์โหลดอัตราแลกเปลี่ยนรายวัน"
+
+#, python-format
+msgid "Rate %% a year"
+msgstr "อัตรา %% ต่อปี"
+
+msgid "Back"
+msgstr "กลับ"
+
+msgid "Edit movement"
+msgstr "แก้ไขรายการ"
+
+msgid ""
+"This movement comes from a bank statement or the Sheets. Changing date or "
+"amount makes it differ from the bank: usually only description, category and"
+" note need editing."
+msgstr ""
+"รายการนี้มาจากรายการเดินบัญชีหรือชีต "
+"การเปลี่ยนวันที่หรือจำนวนเงินจะทำให้ไม่ตรงกับธนาคาร ปกติแก้แค่รายละเอียด "
+"หมวดหมู่ และหมายเหตุ"
+
+msgid "time if you want"
+msgstr "ใส่เวลาได้ถ้าต้องการ"
+
+#, python-format
+msgid "See %(n)s earlier one like this"
+msgid_plural "See %(n)s earlier ones like this"
+msgstr[0] "ดูรายการก่อนหน้าที่คล้ายกัน %(n)s รายการ"
+
+msgid "Paid to (from the bank's email)"
+msgstr "จ่ายให้ (จากอีเมลธนาคาร)"
+
+#, python-format
+msgid ""
+"Also give this category to the other unconfirmed movement of this account "
+"with the same bank text (and this description, if it has none of its own)"
+msgid_plural ""
+"Also give this category to the %(n)s other unconfirmed movements of this "
+"account with the same bank text (and this description, to those with none of"
+" their own)"
+msgstr[0] ""
+"ใช้หมวดหมู่นี้กับรายการอื่นที่ยังไม่ยืนยัน %(n)s "
+"รายการของบัญชีนี้ที่มีข้อความธนาคารเดียวกันด้วย "
+"(และใช้คำอธิบายนี้กับรายการที่ยังไม่มีคำอธิบายของตัวเอง)"
+
+#, python-format
+msgid "Change the other movement with this bank text too?"
+msgid_plural "Change all %(n)s other movements with this bank text too?"
+msgstr[0] ""
+"เปลี่ยนรายการอื่นทั้งหมด %(n)s รายการที่มีข้อความธนาคารนี้ด้วยหรือไม่?"
+
+#, python-format
+msgid ""
+"Make the other movement of this account with the same bank text the same as "
+"this one: description, category, who spent it and Confirmed (even if already"
+" confirmed)"
+msgid_plural ""
+"Make all %(n)s other movements of this account with the same bank text the "
+"same as this one: description, category, who spent it and Confirmed (even "
+"those already confirmed)"
+msgstr[0] ""
+"ทำให้รายการอื่นทั้งหมด %(n)s "
+"รายการของบัญชีนี้ที่มีข้อความธนาคารเดียวกันเหมือนรายการนี้: คำอธิบาย "
+"หมวดหมู่ ผู้ใช้จ่าย และการยืนยัน (รวมถึงที่ยืนยันแล้ว)"
+
+#, python-format
+msgid ""
+"Make the other movement of this account with the same bank text the same as "
+"this one: description, category and who spent it"
+msgid_plural ""
+"Make all %(n)s other movements of this account with the same bank text the "
+"same as this one: description, category and who spent it"
+msgstr[0] ""
+"ทำให้รายการอื่นทั้งหมด %(n)s "
+"รายการของบัญชีนี้ที่มีข้อความธนาคารเดียวกันเหมือนรายการนี้: คำอธิบาย "
+"หมวดหมู่ และผู้ใช้จ่าย"
+
+msgid "Earlier with the same bank text"
+msgstr "ก่อนหน้านี้ที่มีข้อความธนาคารเดียวกัน"
+
+msgid "Earlier with the same description"
+msgstr "ก่อนหน้านี้ที่มีคำอธิบายเดียวกัน"
+
+msgid "(no description)"
+msgstr "(ไม่มีคำอธิบาย)"
+
+msgid "The movements"
+msgstr "รายการ"
+
+#, python-format
+msgid "Show all %(n)s"
+msgid_plural "Show all %(n)s"
+msgstr[0] "แสดงทั้งหมด %(n)s รายการ"
+
+msgid ""
+"Use fills in the description and category above; nothing is saved until you "
+"press Save."
+msgstr ""
+"กด \"ใช้\" เพื่อกรอกคำอธิบายและหมวดหมู่ด้านบน จะยังไม่บันทึกจนกว่าจะกด "
+"\"บันทึก\""
+
+msgid "Unlink"
+msgstr "ยกเลิกการจับคู่"
+
+msgid "Moved between own accounts?"
+msgstr "โอนระหว่างบัญชีของตัวเอง?"
+
+#, python-format
+msgid ""
+"If this is money moved between own accounts, choose the other side of it: "
+"movements of the other accounts going the other way, up to %(days)s days "
+"apart, closest amount first."
+msgstr ""
+"ถ้าเป็นการโอนเงินระหว่างบัญชีตัวเอง ให้เลือกอีกฝั่งของรายการ: "
+"รายการของบัญชีอื่นที่เป็นทิศทางตรงข้าม ห่างกันไม่เกิน %(days)s วัน "
+"เรียงตามจำนวนเงินที่ใกล้ที่สุด"
+
+msgid "Link"
+msgstr "จับคู่"
+
+msgid "Moved to another account"
+msgstr "ย้ายไปบัญชีอื่น"
+
+msgid "Came from another account"
+msgstr "มาจากบัญชีอื่น"
+
+msgid "Amount there (optional)"
+msgstr "จำนวนเงินที่บัญชีนั้น (ไม่บังคับ)"
+
+msgid ""
+"For money not in the app yet, e.g. cash taken at an ATM into the cash "
+"wallet: the movement there is created and linked. Leave the amount empty for"
+" the same amount (or that day's exchange rate)."
+msgstr ""
+"สำหรับเงินที่ยังไม่อยู่ในแอป เช่น เงินสดที่กดจากตู้ ATM เข้ากระเป๋าเงินสด: "
+"ระบบจะสร้างรายการที่บัญชีนั้นและเชื่อมให้ "
+"เว้นจำนวนเงินว่างไว้เพื่อใช้จำนวนเดียวกัน (หรืออัตราแลกเปลี่ยนของวันนั้น)"
+
+msgid "Create and link"
+msgstr "สร้างและเชื่อม"
+
+msgid ""
+"Both get the category Banks › Giroconto, unless they already have a transfer"
+" category. Unlink undoes it."
+msgstr ""
+"ทั้งสองรายการจะได้หมวด ธนาคาร › โอนระหว่างบัญชีตัวเอง "
+"เว้นแต่มีหมวดการโอนอยู่แล้ว กด ยกเลิกการจับคู่ เพื่อย้อนกลับ"
+
+msgid "Delete this movement?"
+msgstr "ลบรายการนี้ไหม?"
+
+msgid "Transactions"
+msgstr "รายการ"
+
+#, python-format
+msgid "%(n)s transaction"
+msgid_plural "%(n)s transactions"
+msgstr[0] "%(n)s รายการ"
+
+msgid ""
+"These movements together, converted at each day's rate. Transfers between "
+"own accounts and trading are left out."
+msgstr ""
+"รายการเหล่านี้รวมกัน แปลงตามอัตราแลกเปลี่ยนของแต่ละวัน "
+"ไม่รวมการโอนระหว่างบัญชีตัวเองและการเทรด"
+
+msgid "No transactions yet."
+msgstr "ยังไม่มีรายการ"
+
+msgid "Users"
+msgstr "ผู้ใช้"
+
+msgid "Choose which pages each person can open."
+msgstr "เลือกว่าแต่ละคนเปิดหน้าใดได้บ้าง"
+
+msgid "Admin: sees every page."
+msgstr "ผู้ดูแล: เห็นทุกหน้า"
+
+msgid "last login"
+msgstr "เข้าใช้ล่าสุด"
+
+msgid "Can log in"
+msgstr "เข้าสู่ระบบได้"
+
+msgid ""
+"Profile is always available. Review, Fees and Users are for the admin only."
+msgstr ""
+"หน้าโปรไฟล์ใช้ได้เสมอ หน้าตรวจสอบ ค่าธรรมเนียม และผู้ใช้ "
+"เฉพาะผู้ดูแลเท่านั้น"
+
+msgid "Menu order"
+msgstr "ลำดับเมนู"
+
+msgid ""
+"The menu is split into groups (Everyday, Banks, Investing, Settings): this "
+"order applies inside each group."
+msgstr ""
+"เมนูแบ่งเป็นกลุ่ม (ประจำวัน ธนาคาร การลงทุน การตั้งค่า) "
+"ลำดับนี้ใช้ภายในแต่ละกลุ่ม"
+
+#, python-format
+msgid ""
+"The same order for everyone (each person still sees only their pages). Tick "
+"up to %(n)s entries for the phone's bottom bar; the + button sits in the "
+"middle."
+msgstr ""
+"ลำดับเดียวกันสำหรับทุกคน (แต่ละคนยังเห็นเฉพาะหน้าของตัวเอง) เลือกได้สูงสุด "
+"%(n)s รายการสำหรับแถบล่างในมือถือ ปุ่ม + อยู่ตรงกลาง"
+
+msgid "admin only"
+msgstr "เฉพาะผู้ดูแล"
+
+msgid "the + button"
+msgstr "ปุ่ม +"
+
+msgid "Phone bar"
+msgstr "แถบในมือถือ"
+
+msgid "Up"
+msgstr "ขึ้น"
+
+msgid "Down"
+msgstr "ลง"
+
+msgid "Work taxes"
+msgstr "ภาษีจากงาน"
+
+msgid "off"
+msgstr "ปิด"
+
+msgid ""
+"The estimate is off: Net worth does not show it. Switch it on in the "
+"settings below; the figures here are a preview."
+msgstr ""
+"การประมาณปิดอยู่: หน้าความมั่งคั่งสุทธิจะไม่แสดง เปิดได้ในการตั้งค่าด้านล่าง"
+" ตัวเลขที่นี่เป็นตัวอย่าง"
+
+msgid "No work income categories chosen yet: tick them in the settings below."
+msgstr "ยังไม่ได้เลือกหมวดหมู่รายได้จากงาน: เลือกในการตั้งค่าด้านล่าง"
+
+#, python-format
+msgid "No exchange rate for %(c)s: that income is not counted."
+msgstr "ไม่มีอัตราแลกเปลี่ยนของ %(c)s: รายรับนั้นไม่ถูกนับ"
+
+#, python-format
+msgid "To pay in %(year)s"
+msgstr "ต้องจ่ายในปี %(year)s"
+
+#, python-format
+msgid "usual: −%(v)s from %(y)s"
+msgstr "ปกติ: −%(v)s จากปี %(y)s"
+
+#, python-format
+msgid "Balance %(y)s"
+msgstr "ยอดคงเหลือ %(y)s"
+
+#, python-format
+msgid ""
+"Tax and INPS of %(y)s minus the advances already paid for it · by 30 June"
+msgstr "ภาษีและ INPS ของ %(y)s หักเงินที่จ่ายล่วงหน้าแล้ว · ภายใน 30 มิถุนายน"
+
+#, python-format
+msgid "First advance %(year)s"
+msgstr "จ่ายล่วงหน้างวดแรก %(year)s"
+
+msgid "By 30 June, with the balance"
+msgstr "ภายใน 30 มิถุนายน พร้อมยอดคงเหลือ"
+
+msgid "From the year before, as the accountant asks by default"
+msgstr "จากปีก่อน ตามที่นักบัญชีเรียกเก็บตามปกติ"
+
+#, python-format
+msgid "Second advance %(year)s"
+msgstr "จ่ายล่วงหน้างวดที่สอง %(year)s"
+
+msgid "By 30 November"
+msgstr "ภายใน 30 พฤศจิกายน"
+
+msgid "Paid so far"
+msgstr "จ่ายแล้ว"
+
+#, python-format
+msgid "%(n)s payment under the tax payment categories"
+msgid_plural "%(n)s payments under the tax payment categories"
+msgstr[0] "%(n)s รายการในหมวดหมู่การจ่ายภาษี"
+
+msgid "Choose the tax payment categories in the settings below."
+msgstr "เลือกหมวดหมู่การจ่ายภาษีในการตั้งค่าด้านล่าง"
+
+msgid "Left to pay"
+msgstr "ยังต้องจ่าย"
+
+msgid ""
+"Paid more than the estimate: interest on instalments, or a payment that is "
+"not a tax (e.g. the accountant) under the tax categories."
+msgstr ""
+"จ่ายมากกว่าที่ประมาณ: ดอกเบี้ยการผ่อนชำระ หรือรายการที่ไม่ใช่ภาษี (เช่น "
+"นักบัญชี) อยู่ในหมวดหมู่ภาษี"
+
+msgid "Amounts from your accountant; the empty ones are estimated."
+msgstr "ยอดจากนักบัญชีของคุณ ช่องที่ว่างเป็นการประมาณ"
+
+#, python-format
+msgid ""
+"Estimate as your accountant counts it: the balance of %(y)s and the advances"
+" for this year, both from %(y)s (tax: 100%%, half in June and half in "
+"November; INPS: 80%%, half and half). The first year of the activity has no "
+"advances."
+msgstr ""
+"ประมาณแบบนักบัญชี: ยอดคงเหลือของ %(y)s และเงินจ่ายล่วงหน้าของปีนี้ "
+"ทั้งสองจาก %(y)s (ภาษี: 100%% ครึ่งหนึ่งในเดือนมิถุนายน "
+"อีกครึ่งในเดือนพฤศจิกายน; INPS: 80%% ครึ่งต่อครึ่ง) "
+"ปีแรกของกิจการไม่มีการจ่ายล่วงหน้า"
+
+#, python-format
+msgid "%(y)s is not over: an estimate from the income so far."
+msgstr "ปี %(y)s ยังไม่จบ: เป็นการประมาณจากรายได้จนถึงตอนนี้"
+
+#, python-format
+msgid "The advances of %(year)s follow the income of %(year)s so far"
+msgstr "เงินจ่ายล่วงหน้าของปี %(year)s ตามรายได้ของปี %(year)s จนถึงตอนนี้"
+
+#, python-format
+msgid ""
+"(the \"previsionale\" way): no work, no advances; they grow with each "
+"payment received. After 30 November they are the ones from %(y)s, what the "
+"accountant asks by default."
+msgstr ""
+"(วิธี \"previsionale\"): ไม่ทำงานก็ไม่ต้องจ่ายล่วงหน้า "
+"และจะเพิ่มขึ้นทุกครั้งที่ได้รับเงิน หลัง 30 พฤศจิกายน จะเป็นยอดจากปี %(y)s "
+"ตามที่นักบัญชีเรียกเก็บตามปกติ"
+
+msgid "Type the amounts from your accountant"
+msgstr "ใส่ยอดจากนักบัญชีของคุณ"
+
+msgid ""
+"E.g. the F24s Fiscozen shows for the year. Leave a box empty to use the "
+"estimate; all empty goes back to the estimate."
+msgstr ""
+"เช่น F24 ที่ Fiscozen แสดงสำหรับปีนั้น เว้นช่องว่างไว้เพื่อใช้ค่าประมาณ "
+"ถ้าว่างทั้งหมดจะกลับไปใช้ค่าประมาณ"
+
+#, python-format
+msgid "Income of %(year)s and its taxes"
+msgstr "รายได้ปี %(year)s และภาษี"
+
+msgid "Work income so far"
+msgstr "รายได้จากงานถึงตอนนี้"
+
+msgid "Work income"
+msgstr "รายได้จากงาน"
+
+#, python-format
+msgid "Taxable (%(p)s%%)"
+msgstr "เงินได้ที่ต้องเสียภาษี (%(p)s%%)"
+
+#, python-format
+msgid "INPS (%(p)s%%)"
+msgstr "INPS (%(p)s%%)"
+
+#, python-format
+msgid "Substitute tax (%(p)s%%)"
+msgstr "ภาษีแทน (%(p)s%%)"
+
+#, python-format
+msgid "Due on it (paid mostly in %(n)s)"
+msgstr "ภาษีที่ต้องจ่าย (จ่ายส่วนใหญ่ในปี %(n)s)"
+
+msgid "Left after taxes"
+msgstr "เหลือหลังหักภาษี"
+
+#, python-format
+msgid ""
+"How it is computed: taxable = income received × coefficient; INPS = taxable "
+"× INPS %%; tax = (taxable − INPS paid in the year) × substitute tax %%. INPS"
+" paid in %(year)s: %(d)s (the balance of the year before and this year's "
+"advances; none in the first year). In EUR at each day's rate."
+msgstr ""
+"วิธีคำนวณ: เงินได้ที่ต้องเสียภาษี = รายได้ที่ได้รับ × ค่าสัมประสิทธิ์; INPS "
+"= เงินได้ที่ต้องเสียภาษี × INPS %%; ภาษี = (เงินได้ที่ต้องเสียภาษี − INPS "
+"ที่จ่ายในปี) × ภาษีแทน %%. INPS ที่จ่ายในปี %(year)s: %(d)s "
+"(ยอดคงเหลือของปีก่อนและเงินจ่ายล่วงหน้าของปีนี้; ปีแรกไม่มี) เป็น EUR "
+"ตามอัตราแลกเปลี่ยนของแต่ละวัน"
+
+msgid "Work income per month"
+msgstr "รายได้จากงานต่อเดือน"
+
+msgid "Income counted"
+msgstr "รายรับที่นับ"
+
+msgid "No work income in this year."
+msgstr "ไม่มีรายได้จากงานในปีนี้"
+
+msgid ""
+"Switch on to see on Net worth an estimate of the tax and INPS to pay on your"
+" work income. Leave it off if your salary is already taxed."
+msgstr ""
+"เปิดเพื่อดูประมาณการภาษีและ INPS "
+"ที่ต้องจ่ายจากรายได้งานในหน้าความมั่งคั่งสุทธิ "
+"ปิดไว้ถ้าเงินเดือนถูกหักภาษีแล้ว"
+
+msgid "Wrong username or password."
+msgstr "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"
+
+msgid "Username"
+msgstr "ชื่อผู้ใช้"
+
+msgid "Password"
+msgstr "รหัสผ่าน"
+
+msgid "Log in"
+msgstr "เข้าสู่ระบบ"

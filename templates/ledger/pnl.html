@@ -1,0 +1,187 @@
+{% extends "base.html" %}{% load i18n %}{% load columns %}
+{% block main_class %}wide{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Profit and loss" %}</h1>
+    <div class="sub">{% blocktranslate %}Investments: trades, dividends, fees and taxes. In {{ target }}.{% endblocktranslate %}</div>
+  </div>
+  <form method="get" class="report-options">
+    <select name="currency" aria-label="{% translate 'Currency' %}" onchange="this.form.submit()">
+      {% for c in currencies %}<option {% if c == target %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+    {% if show_scope %}
+    <select name="scope" aria-label="{% translate 'Accounts' %}" onchange="this.form.submit()">
+      <option value="mine" {% if scope == "mine" %}selected{% endif %}>{% translate "My accounts" %}</option>
+      <option value="all" {% if scope == "all" %}selected{% endif %}>{% translate "All accounts" %}</option>
+    </select>
+    {% endif %}
+  </form>
+</div>
+
+<div class="stats" style="margin-bottom:var(--gap)">
+  <div class="stat"><div class="k">{% translate "Net result (closed)" %}</div><div class="v amount {% if total.net < 0 %}neg{% else %}pos{% endif %}">{{ total.net|floatformat:"0g" }}</div></div>
+  <div class="stat"><div class="k">{% translate "Open positions" %}</div><div class="v amount {% if s.open_pl < 0 %}neg{% else %}pos{% endif %}">{{ s.open_pl|floatformat:"0g" }}</div></div>
+  <div class="stat"><div class="k">{% translate "Fees paid" %}</div><div class="v amount neg">{{ total.fees|floatformat:"0g" }}</div></div>
+  <div class="stat"><div class="k">{% translate "Taxes paid" %}</div><div class="v amount neg">{{ total.tax|floatformat:"0g" }}</div></div>
+</div>
+{% if s.holding_cost_day %}
+<div class="alert info"><svg class="icon"><use href="#i-info"/></svg>
+  <div>{% blocktranslate with d=s.holding_cost_day|floatformat:"2g" c=target %}The open positions cost about {{ d }} {{ c }} a night in overnight financing (estimate from the fee rules).{% endblocktranslate %}</div></div>
+{% endif %}
+
+<h2>{% translate "Year by year" %}</h2>
+{% column_picker "pnl_years" %}{% columns_of "pnl_years" as cols %}
+<div class="card flat table-card">
+  <div class="table-scroll">
+    <table class="recap">
+      <thead><tr>
+        <th class="sticky">{% translate "Year" %}</th>
+        {% if cols.trades %}<th>{% translate "Trades" %}</th>{% endif %}
+        {% if cols.realised %}<th>{% translate "Realised P/L" %}</th>{% endif %}
+        {% if cols.dividends %}<th>{% translate "Dividends" %}</th>{% endif %}
+        {% if cols.fees %}<th>{% translate "Fees" %}</th>{% endif %}
+        {% if cols.before_tax %}<th>{% translate "Before taxes" %}</th>{% endif %}
+        {% if cols.fineco %}<th title="{% translate 'Taxable gains as computed by Fineco (zainetto)' %}">Fineco</th>{% endif %}
+        {% if cols.taxes %}<th>{% translate "Taxes" %}</th>{% endif %}
+        {% if cols.net %}<th>{% translate "Net" %}</th>{% endif %}
+        {% if cols.of_nw %}<th title="{% translate 'The net result of the year against the net worth on 1 January of that year' %}">{% translate "% of net worth" %}</th>{% endif %}
+        {% if cols.bar %}<th class="left bar-col"></th>{% endif %}
+      </tr></thead>
+      <tbody>
+      {% for b in bars %}{% with y=b.y %}
+        <tr>
+          <th class="sticky">{{ y.year }}</th>
+          {% if cols.trades %}<td class="amount">{{ y.trades }}</td>{% endif %}
+          {% if cols.realised %}<td class="amount {% if y.realised < 0 %}neg{% elif y.realised > 0 %}pos{% endif %}">{{ y.realised|floatformat:"2g" }}</td>{% endif %}
+          {% if cols.dividends %}<td class="amount {% if y.dividends < 0 %}neg{% elif y.dividends > 0 %}pos{% endif %}">{{ y.dividends|floatformat:"2g" }}</td>{% endif %}
+          {% if cols.fees %}<td class="amount {% if y.fees < 0 %}neg{% endif %}">{{ y.fees|floatformat:"2g" }}</td>{% endif %}
+          {% if cols.before_tax %}<td class="amount total {% if y.before_tax < 0 %}neg{% else %}pos{% endif %}">{{ y.before_tax|floatformat:"2g" }}</td>{% endif %}
+          {% if cols.fineco %}<td class="amount muted">{% if y.taxable %}{{ y.taxable|floatformat:"2g" }}{% else %}–{% endif %}</td>{% endif %}
+          {% if cols.taxes %}<td class="amount {% if y.tax < 0 %}neg{% endif %}">{{ y.tax|floatformat:"2g" }}</td>{% endif %}
+          {% if cols.net %}<td class="amount total {% if y.net < 0 %}neg{% else %}pos{% endif %}">{{ y.net|floatformat:"2g" }}</td>{% endif %}
+          {% if cols.of_nw %}<td class="amount {% if b.of_nw is None %}muted{% elif b.of_nw < 0 %}neg{% else %}pos{% endif %}" title="{% blocktranslate with v=b.nw_start|floatformat:'0g' c=target %}Net worth on 1 January: {{ v }} {{ c }}{% endblocktranslate %}">{% if b.of_nw is None %}–{% else %}{% if b.of_nw > 0 %}+{% endif %}{{ b.of_nw|floatformat:1 }}%{% endif %}</td>{% endif %}
+          {% if cols.bar %}<td class="left bar-col"><span class="pl-bar {% if y.net < 0 %}neg{% else %}pos{% endif %}" style="width:{{ b.pct }}%"></span></td>{% endif %}
+        </tr>
+      {% endwith %}{% endfor %}
+      </tbody>
+      <tfoot><tr>
+        <th class="sticky">{% translate "Total" %}</th>
+        {% if cols.trades %}<td class="amount">{{ total.trades }}</td>{% endif %}
+        {% if cols.realised %}<td class="amount">{{ total.realised|floatformat:"2g" }}</td>{% endif %}
+        {% if cols.dividends %}<td class="amount">{{ total.dividends|floatformat:"2g" }}</td>{% endif %}
+        {% if cols.fees %}<td class="amount">{{ total.fees|floatformat:"2g" }}</td>{% endif %}
+        {% if cols.before_tax %}<td class="amount">{{ total.before_tax|floatformat:"2g" }}</td>{% endif %}
+        {% if cols.fineco %}<td class="amount muted">{{ total.taxable|floatformat:"2g" }}</td>{% endif %}
+        {% if cols.taxes %}<td class="amount">{{ total.tax|floatformat:"2g" }}</td>{% endif %}
+        {% if cols.net %}<td class="amount {% if total.net < 0 %}neg{% else %}pos{% endif %}">{{ total.net|floatformat:"2g" }}</td>{% endif %}
+        {% if cols.of_nw %}<td></td>{% endif %}
+        {% if cols.bar %}<td></td>{% endif %}
+      </tr></tfoot>
+    </table>
+  </div>
+  <p class="muted small table-note">{% translate "Realised P/L: closing trades matched with the oldest open ones, in the euros the broker credited for them (otherwise at the exchange rate of the closing day). Dividends and fees (CFD overnight, commissions) from the bank movements: those of an instrument go with the closing that ends its position, in that year, as Fineco counts them. Stamp duty counts with the taxes. Before taxes is Fineco's P&L of the year; Fineco: the taxable gains of the broker's report, as a check. % of net worth: the net result against the net worth on 1 January of the year." %}</p>
+</div>
+
+{% if losses.years %}
+<h2>{% translate "Capital losses (minusvalenze)" %}</h2>
+<p class="muted small">{% blocktranslate with r=losses.tax_rate|floatformat:"-2" %}A loss can be set against later gains until 31 December of the fourth year after it was made: the gains it covers pay no tax ({{ r }}%). From the broker's capital gain report, oldest losses used first.{% endblocktranslate %}</p>
+<div class="stats">
+  <div class="stat"><div class="k">{% translate "Losses still to use" %}</div><div class="v amount">{{ losses.available|floatformat:"2g" }} EUR</div>
+    {% if losses.broker_left is not None and losses.broker_left != losses.available %}<div class="meta">{% blocktranslate with b=losses.broker_left|floatformat:"2g" %}Broker says {{ b }}{% endblocktranslate %}</div>{% endif %}</div>
+  <div class="stat"><div class="k">{% translate "Tax they can still save" %}</div><div class="v amount pos">{{ losses.tax_value|floatformat:"2g" }} EUR</div></div>
+  <div class="stat"><div class="k">{% translate "Tax saved so far" %}</div><div class="v amount pos">{{ losses.total.tax_saved|floatformat:"2g" }} EUR</div></div>
+  <div class="stat"><div class="k">{% translate "Tax paid so far" %}</div><div class="v amount {% if losses.total.tax_paid %}neg{% endif %}">{{ losses.total.tax_paid|floatformat:"2g" }} EUR</div></div>
+</div>
+{% if losses.expiring %}
+<div class="alert warning"><svg class="icon"><use href="#i-alert"/></svg><div>
+  {% for lot in losses.expiring %}{% blocktranslate with a=lot.left|floatformat:"2g" d=lot.expires_on|date:"SHORT_DATE_FORMAT" %}{{ a }} EUR of losses expire on {{ d }}.{% endblocktranslate %} {% endfor %}
+  {% translate "Gains made before then pay no tax up to that amount." %}</div></div>
+{% endif %}
+<div class="grid two">
+  <div>
+    <div class="label">{% translate "Losses still to use, by date" %}</div>
+    {% column_picker "pnl_losses" %}{% columns_of "pnl_losses" as cols %}
+<div class="card flat table-card"><div class="table-scroll"><table class="recap">
+      <thead><tr><th class="left">{% translate "Made on" %}</th>{% if cols.loss %}<th>{% translate "Loss" %}</th>{% endif %}{% if cols.used %}<th>{% translate "Used" %}</th>{% endif %}{% if cols.left %}<th>{% translate "Left" %}</th>{% endif %}{% if cols.expires %}<th>{% translate "Expires" %}</th>{% endif %}</tr></thead>
+      <tbody>{% for lot in losses.lots %}<tr>
+        <td class="left">{{ lot.made_on|date:"SHORT_DATE_FORMAT" }}</td>
+        {% if cols.loss %}<td class="amount">{{ lot.amount|floatformat:"2g" }}</td>{% endif %}
+        {% if cols.used %}<td class="amount">{% if lot.used %}{{ lot.used|floatformat:"2g" }}{% else %}–{% endif %}</td>{% endif %}
+        {% if cols.left %}<td class="amount pos">{{ lot.left|floatformat:"2g" }}</td>{% endif %}
+        {% if cols.expires %}<td>{{ lot.expires_on|date:"Y" }}</td>{% endif %}</tr>
+      {% empty %}<tr><td colspan="5" class="muted">{% translate "None." %}</td></tr>{% endfor %}</tbody>
+    </table></div></div>
+  </div>
+  <div>
+    <div class="label">{% translate "Year by year" %}</div>
+    {% column_picker "pnl_loss_years" %}{% columns_of "pnl_loss_years" as cols %}
+<div class="card flat table-card"><div class="table-scroll"><table class="recap">
+      <thead><tr><th class="left">{% translate "Year" %}</th>{% if cols.made %}<th>{% translate "New losses" %}</th>{% endif %}{% if cols.used %}<th>{% translate "Used against gains" %}</th>{% endif %}{% if cols.expired %}<th>{% translate "Expired" %}</th>{% endif %}{% if cols.saved %}<th>{% translate "Tax saved" %}</th>{% endif %}</tr></thead>
+      <tbody>{% for y in losses.years %}<tr>
+        <td class="left">{{ y.year }}</td>
+        {% if cols.made %}<td class="amount">{{ y.made|floatformat:"2g" }}</td>{% endif %}
+        {% if cols.used %}<td class="amount">{{ y.used|floatformat:"2g" }}</td>{% endif %}
+        {% if cols.expired %}<td class="amount {% if y.expired %}neg{% endif %}">{% if y.expired %}{{ y.expired|floatformat:"2g" }}{% else %}–{% endif %}</td>{% endif %}
+        {% if cols.saved %}<td class="amount pos">{{ y.tax_saved|floatformat:"2g" }}</td>{% endif %}</tr>{% endfor %}</tbody>
+    </table></div></div>
+  </div>
+</div>
+{% endif %}
+
+<div class="grid two" style="margin-top:var(--gap)">
+  <div>
+    <h2>{% translate "By instrument" %}</h2>
+    <nav class="chips" id="by-instrument" aria-label="{% translate 'Year' %}" style="margin:0 0 8px">
+      <a class="chip{% if not iyear %} selected{% endif %}" href="?currency={{ target }}&scope={{ scope }}#by-instrument">{% translate "All" %}</a>
+      {% for y in iyears %}<a class="chip{% if iyear == y %} selected{% endif %}" href="?iyear={{ y }}&currency={{ target }}&scope={{ scope }}#by-instrument">{{ y }}</a>{% endfor %}
+    </nav>
+    {% column_picker "pnl_instruments" %}{% columns_of "pnl_instruments" as cols %}
+<div class="card flat table-card">
+      <div class="table-scroll">
+        <table class="recap">
+          <thead><tr><th class="sticky">{% translate "Instrument" %}</th>{% if cols.trades %}<th>{% translate "Trades" %}</th>{% endif %}{% if cols.realised %}<th>{% translate "Realised" %}</th>{% endif %}{% if cols.costs %}<th>{% translate "Fees and dividends" %}</th>{% endif %}{% if cols.open %}<th>{% translate "Open" %}</th>{% endif %}{% if cols.total %}<th>{% translate "Total" %}</th>{% endif %}</tr></thead>
+          <tbody>
+          {% for r in s.instruments %}
+            <tr>
+              <th class="sticky">{{ r.instrument.name }}</th>
+              {% if cols.trades %}<td class="amount">{{ r.trades }}</td>{% endif %}
+              {% if cols.realised %}<td class="amount {% if r.realised < 0 %}neg{% elif r.realised > 0 %}pos{% endif %}">{{ r.realised|floatformat:"2g" }}</td>{% endif %}
+              {% if cols.costs %}<td class="amount {% if r.costs < 0 %}neg{% elif r.costs > 0 %}pos{% endif %}">{% if r.costs %}{{ r.costs|floatformat:"2g" }}{% else %}–{% endif %}</td>{% endif %}
+              {% if cols.open %}<td class="amount {% if r.open_pl < 0 %}neg{% elif r.open_pl > 0 %}pos{% endif %}">{% if r.open_pl %}{{ r.open_pl|floatformat:"2g" }}{% else %}–{% endif %}</td>{% endif %}
+              {% if cols.total %}<td class="amount total">{{ r.total|floatformat:"2g" }}</td>{% endif %}
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div>
+    <h2>{% translate "Latest closed trades" %}</h2>
+    {% column_picker "pnl_closed" %}{% columns_of "pnl_closed" as cols %}
+<div class="card flat table-card">
+      <div class="table-scroll" style="max-height:520px">
+        <table class="recap">
+          <thead><tr>{% if cols.closed %}<th class="left">{% translate "Closed" %}</th>{% endif %}<th class="left">{% translate "Instrument" %}</th>{% if cols.lots %}<th>{% translate "Lots" %}</th>{% endif %}{% if cols.prices %}<th>{% translate "Open → close" %}</th>{% endif %}{% if cols.price %}<th>{% translate "Price" %}</th>{% endif %}{% if cols.costs %}<th>{% translate "Fees and dividends" %}</th>{% endif %}{% if cols.pl %}<th>P/L</th>{% endif %}</tr></thead>
+          <tbody>
+          {% for r in realised %}
+            <tr>
+              {% if cols.closed %}<td class="left">{{ r.close_date|date:"SHORT_DATE_FORMAT" }}</td>{% endif %}
+              <td class="left">{{ r.instrument.name }} <span class="muted small">{% if r.side == "buy" %}long{% else %}short{% endif %}</span></td>
+              {% if cols.lots %}<td class="amount">{{ r.quantity|floatformat:"-4" }}</td>{% endif %}
+              {% if cols.prices %}<td class="amount">{{ r.open_price|floatformat:"2g" }} → {{ r.close_price|floatformat:"2g" }}</td>{% endif %}
+              {% if cols.price %}<td class="amount muted">{{ r.pl|floatformat:"2g" }}</td>{% endif %}
+              {% if cols.costs %}<td class="amount muted">{% if r.costs %}{{ r.costs|floatformat:"2g" }}{% else %}–{% endif %}</td>{% endif %}
+              {% if cols.pl %}<td class="amount {% if r.net < 0 %}neg{% else %}pos{% endif %}">{{ r.net|floatformat:"2g" }}</td>{% endif %}
+            </tr>
+          {% empty %}<tr><td colspan="7" class="left muted">{% translate "No closed trades yet." %}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="muted small">{% translate "Price: the P/L of the price, in the euros the broker credited (otherwise at the exchange rate of the closing day). P/L: with the overnight costs and dividends of the position, as in Fineco's P&L detail." %}</p>
+  </div>
+</div>
+{% endblock %}

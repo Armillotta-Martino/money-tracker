@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Fees" %}</h1>
+    <div class="sub">{% translate "The costs of each bank and broker, used to estimate what open positions cost." %}</div>
+  </div>
+</div>
+
+<div class="card flat">
+  <ul class="list">
+    {% for a, f, n in rows %}
+    <li class="row clickable">
+      {% include "ledger/_account_logo.html" with a=a icon="bank" %}
+      <div class="main">
+        <a class="title stretched" href="{% url 'fee_edit' a.pk %}">{{ a.name }}</a>
+        <div class="meta">
+          {% if n %}{% blocktranslate count n=n %}{{ n }} overnight rule{% plural %}{{ n }} overnight rules{% endblocktranslate %}{% else %}{% translate "no overnight rules" %}{% endif %}
+          {% if f %} · {% translate "commission" %} {{ f.commission_fixed|floatformat:"2g" }} € + {{ f.commission_pct|floatformat:"-3" }}%
+          {% if f.stamp_duty_pct %} · {% translate "stamp duty" %} {{ f.stamp_duty_pct|floatformat:"-3" }}%{% endif %}{% endif %}
+        </div>
+      </div>
+      <span class="end muted">›</span>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+
+<p class="muted small" style="margin-top:var(--gap)">{% translate "Reference rates (for the overnight costs), instruments and their types are on the Operations page." %} <a href="{% url 'trades' %}#rates">{% translate "Operations" %} ›</a></p>
+{% endblock %}

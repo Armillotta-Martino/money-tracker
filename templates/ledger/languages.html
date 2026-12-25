@@ -1,0 +1,54 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Languages" %}</h1>
+    <div class="sub">{% translate "Each person chooses one in Profile. Movements typed in another language are translated for them." %}</div>
+  </div>
+</div>
+
+{% if not translator %}
+<div class="alert warning"><svg class="icon"><use href="#i-alert"/></svg>
+  <div>{% translate "The translator is not running here: descriptions are not translated and new languages cannot be built." %}</div></div>
+{% endif %}
+
+<div class="card flat">
+  <ul class="list">
+    {% for r in rows %}
+    <li class="row">
+      <span class="avatar sm"><svg class="icon"><use href="#i-globe"/></svg></span>
+      <div class="main">
+        <div class="title">{{ r.name }} <span class="muted small">{{ r.code }}</span></div>
+        <div class="meta">
+          {% if r.built_in %}{% translate "built in" %}
+          {% elif r.status == "ready" %}<span class="badge accent">{% translate "ready" %}</span>
+          {% elif r.status == "building" %}<span class="badge warn">{% translate "translating the app…" %}</span>
+          {% else %}<span class="badge warn">{% translate "waiting for the translator (a few minutes)" %}</span>{% endif %}
+        </div>
+      </div>
+      <div class="end" style="display:flex;gap:6px">
+        {% if r.code != "en" and r.status == "ready" %}<a class="btn ghost small" href="{% url 'language_texts' r.code %}">{% translate "Correct texts" %}</a>{% endif %}
+        {% if not r.built_in %}
+        <form method="post" onsubmit="return confirm('{% translate "Remove this language?" as q %}{{ q|escapejs }}')">{% csrf_token %}
+          <input type="hidden" name="code" value="{{ r.code }}">
+          <button class="btn danger small" name="action" value="remove">{% translate "Remove" %}</button>
+        </form>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+
+<form method="post" class="card" style="margin-top:var(--gap)">
+  {% csrf_token %}
+  <div class="label">{% translate "Add a language" %}</div>
+  <div class="say">
+    <select name="code" aria-label="{% translate 'Language' %}">
+      {% for code, name in offered %}<option value="{{ code }}">{{ name }} ({{ code }})</option>{% endfor %}
+    </select>
+    <button class="btn" name="action" value="add" {% if not translator %}disabled{% endif %}><svg class="icon"><use href="#i-plus"/></svg>{% translate "Add" %}</button>
+  </div>
+  <p class="muted small">{% translate "The app texts and the category names are translated automatically; you can correct any of them afterwards." %}</p>
+</form>
+{% endblock %}

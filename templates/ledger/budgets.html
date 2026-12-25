@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Budgets" %}</h1>
+    <div class="sub">{% translate "A monthly limit per category. Amber: spending is ahead of the month. Red: over the limit." %}</div>
+  </div>
+  <a class="btn small" href="{% url 'budget_new' %}"><svg class="icon"><use href="#i-plus"/></svg>{% translate "New budget" %}</a>
+</div>
+
+{% if statuses %}
+<div class="card flat">
+  <div class="label" style="padding:12px 14px 0">{{ today|date:"F Y" }}</div>
+  <ul class="list">{% for s in statuses %}{% include "ledger/_budget_row.html" %}{% endfor %}</ul>
+</div>
+{% else %}
+<div class="card">
+  <p class="muted">{% translate "No budgets yet. Add one for the categories you want to keep an eye on, e.g. Restaurants 8,000 THB a month." %}</p>
+</div>
+{% endif %}
+{% endblock %}

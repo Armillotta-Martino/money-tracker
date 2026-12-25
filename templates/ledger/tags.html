@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load i18n money %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Tags" %}</h1>
+    <div class="sub">{% translate "Labels across categories, e.g. a country or a trip: how much was spent there, whatever the category." %}</div>
+  </div>
+</div>
+
+<form method="post" class="card tag-new">
+  {% csrf_token %}
+  <label for="tag-name" class="sr-only">{% translate "New tag" %}</label>
+  <input id="tag-name" name="name" maxlength="40" placeholder="{% translate 'New tag, e.g. Australia 2027' %}" required>
+  <button class="btn small" type="submit"><svg class="icon"><use href="#i-plus"/></svg>{% translate "Add" %}</button>
+</form>
+
+{% if rows %}
+<div class="card flat">
+  <ul class="list">
+    {% for r in rows %}
+    <li class="row clickable">
+      <span class="avatar sm">#</span>
+      <div class="main">
+        <a class="title stretched" href="{% url 'tag_edit' r.tag.pk %}">{{ r.tag.name }}</a>
+        <div class="meta">{% blocktranslate count n=r.total.count %}{{ n }} movement{% plural %}{{ n }} movements{% endblocktranslate %}{% if r.total.first %} · {{ r.total.first|date:"j M Y" }} – {{ r.total.last|date:"j M Y" }}{% endif %}</div>
+      </div>
+      <span class="end amount">{% if r.total.spending %}{{ r.total.spending|spent }} {{ target }}{% else %}–{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% else %}
+<div class="card"><p class="muted">{% translate "No tags yet. Add one here, or type it on a movement's Edit page." %}</p></div>
+{% endif %}
+{% endblock %}

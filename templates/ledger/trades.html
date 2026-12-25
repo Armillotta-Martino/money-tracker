@@ -1,0 +1,171 @@
+{% extends "base.html" %}{% load i18n %}{% load money %}
+{% block main_class %}wide{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Operations" %}</h1>
+    <div class="sub">{% blocktranslate count n=page.paginator.count %}{{ n }} trade{% plural %}{{ n }} trades{% endblocktranslate %}</div>
+  </div>
+</div>
+
+<nav class="chips" aria-label="{% translate 'Sections' %}">
+  <a class="chip" href="#new">{% translate "New trade" %}</a>
+  <a class="chip" href="#import">{% translate "Import" %}</a>
+  <a class="chip" href="#list">{% translate "Trades" %}</a>
+  {% if user.is_staff %}
+  <a class="chip" href="#instruments">{% translate "Instruments" %}</a>
+  <a class="chip" href="#splits">{% translate "Stock splits" %}</a>
+  <a class="chip" href="#rates">{% translate "Reference rates" %}</a>
+  {% endif %}
+</nav>
+
+<div class="grid two">
+  <form method="post" class="card" id="new">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="trade">
+    <details class="fold" {% if form.errors %}open{% endif %} data-open-wide>
+    <summary class="label">{% translate "New trade" %}</summary>
+    {{ form.non_field_errors }}
+    <div class="grid two">
+    {% for field in form %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label|capfirst }}</label>
+        {{ field }}
+        {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+    </div>
+    <button type="submit" class="btn block">{% translate "Save" %}</button>
+    <p class="muted small">{% translate "A trade in the opposite direction closes the oldest open trades of the same instrument first." %}
+      {% if user.is_staff %}<a href="{% url 'instrument_new' %}">{% translate "Instrument not in the list? Add it" %} ›</a>{% endif %}</p>
+    </details>
+  </form>
+
+  <form method="post" enctype="multipart/form-data" class="card" id="import">
+    {% csrf_token %}
+    <div class="label">{% translate "Import from Fineco" %}</div>
+    <p class="muted small">{% translate "Fineco › Ordini e contabili › Lista titoli: export the movements as Excel and upload the file. Trades already in the app are skipped." %}</p>
+    {% for field in upload %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label|capfirst }}</label>
+        {{ field }}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+    <button type="submit" name="import" value="1" class="btn"><svg class="icon"><use href="#i-upload"/></svg>{% translate "Import" %}</button>
+  </form>
+</div>
+
+<h2 id="list">{% translate "Trades" %}</h2>
+<form method="get" class="card filter-box">
+  <div class="filters">
+    <div>
+      <label for="f-inst">{% translate "Instrument" %}</label>
+      <select id="f-inst" name="instrument" onchange="this.form.submit()">
+        <option value="">{% translate "All" %}</option>
+        {% for i in instruments %}<option value="{{ i.pk }}" {% if filters.instrument == i.pk|stringformat:"s" %}selected{% endif %}>{{ i.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="f-status">{% translate "Status" %}</label>
+      <select id="f-status" name="status" onchange="this.form.submit()">
+        <option value="">{% translate "All" %}</option>
+        <option value="open" {% if filters.status == "open" %}selected{% endif %}>{% translate "open" %}</option>
+        <option value="closed" {% if filters.status == "closed" %}selected{% endif %}>{% translate "closed" %}</option>
+      </select>
+    </div>
+  </div>
+  {% include "ledger/_list_options.html" %}
+</form>
+
+<div class="card flat">
+  <ul class="list">
+    {% for t in page %}
+    <li class="row">
+      <span class="avatar">{% if t.side == "buy" %}↗{% else %}↘{% endif %}</span>
+      <div class="main">
+        <div class="title">{% if t.editable %}<a href="{% url 'trade_edit' t.pk %}">{{ t.get_side_display }} {{ t.quantity|exact }} {{ t.instrument.name }}</a>{% else %}{{ t.get_side_display }} {{ t.quantity|exact }} {{ t.instrument.name }}{% endif %}</div>
+        <div class="meta">{{ t.date|date:"SHORT_DATE_FORMAT" }} · {{ t.account.name }} · {{ t.instrument.get_kind_display }} · {{ t.price|floatformat:"2g" }} {{ t.instrument.currency }}
+          {% if t.paired and t.closed_on %} · {% translate "closed" %} {{ t.closed_on|date:"SHORT_DATE_FORMAT" }}{% elif not t.paired %} · <span class="badge accent">{% translate "open" %}</span>{% endif %}</div>
+      </div>
+      <span class="end amount">{{ t.counter_value_eur|floatformat:"2g" }} EUR</span>
+    </li>
+    {% empty %}
+    <li class="muted">{% translate "No trades yet." %}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% include "ledger/_pager.html" %}
+
+{% if user.is_staff %}
+<h2 id="instruments">{% translate "Instruments" %}</h2>
+<form method="post" class="card">
+  {% csrf_token %}
+  <div class="card-title"><p class="muted small">{% translate "Stocks, ETFs, CFDs, futures and crypto that can be traded. The type (share, index, forex…) sets the overnight cost of CFDs and futures." %}</p>
+    <a class="btn small" href="{% url 'instrument_new' %}"><svg class="icon"><use href="#i-plus"/></svg>{% translate "Add" %}</a></div>
+  <ul class="list">
+    {% for i in instruments %}
+    <li class="row">
+      <div class="main">
+        <a class="title" href="{% url 'instrument_edit' i.pk %}">{{ i.name }}</a>
+        <div class="meta">{{ i.get_kind_display }} · {{ i.currency }}{% if i.price_symbol %} · {{ i.price_symbol }}{% else %} · <span class="badge warn">{% translate "no price symbol" %}</span>{% endif %}{% if i.multiplier != 1 %} · ×{{ i.multiplier|floatformat:"-4" }}{% endif %}</div>
+      </div>
+      {% if i.is_leveraged %}
+      <select name="type_{{ i.pk }}" aria-label="{{ i.name }}" style="width:auto">
+        {% for v, l in types %}<option value="{{ v }}" {% if i.asset_class == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+      </select>
+      {% endif %}
+    </li>
+    {% empty %}<li class="muted">{% translate "No instruments yet." %}</li>
+    {% endfor %}
+  </ul>
+  <button class="btn ghost" name="action" value="types">{% translate "Save the types" %}</button>
+</form>
+
+<div class="grid two">
+  <div class="card" id="splits">
+    <div class="label">{% translate "Stock splits" %}</div>
+    <p class="muted small">{% translate "Splits found by the daily price download are added by themselves. Quantities and prices before a split are multiplied by its ratio in P&L and net worth, so the history stays right." %}</p>
+    <ul class="list">
+      {% for sp in splits %}
+      <li class="row"><div class="main"><div class="title">{{ sp.instrument.name }}</div>
+        <div class="meta">{{ sp.date|date:"SHORT_DATE_FORMAT" }}</div></div>
+        <span class="end amount">1 → {{ sp.ratio|floatformat:"-4" }}</span>
+        <form method="post">{% csrf_token %}<input type="hidden" name="pk" value="{{ sp.pk }}">
+          <button class="btn ghost small" name="action" value="split_delete" aria-label="{% translate 'Delete' %}" onclick="return confirm('{% translate "Delete this split?" as q %}{{ q|escapejs }}')">✕</button></form>
+      </li>
+      {% empty %}<li class="muted">{% translate "No splits." %}</li>
+      {% endfor %}
+    </ul>
+    <form method="post" class="grid two" style="margin-top:10px">
+      {% csrf_token %}
+      {% for field in split_form %}
+      <div class="field"><label for="{{ field.id_for_label }}">{{ field.label|capfirst }}</label>{{ field }}{% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}{{ field.errors }}</div>
+      {% endfor %}
+      <div class="field" style="align-self:end"><button class="btn ghost" name="action" value="split">{% translate "Add split" %}</button></div>
+    </form>
+  </div>
+
+  <div class="card" id="rates">
+    <div class="label">{% translate "Reference rates" %}</div>
+    <p class="muted small">{% translate "Used only to estimate the overnight cost of open CFDs (e.g. Fineco: SOFR + 2.5% for a long position in USD). Euribor 1M (EUR) and SOFR (USD) are downloaded every day; type the others by hand." %}</p>
+    <ul class="list">
+      {% for r in rates %}
+      <li class="row"><div class="main"><div class="title">{{ r.currency }}</div>
+        <div class="meta">{{ r.source }} · {{ r.date|date:"SHORT_DATE_FORMAT" }}</div></div>
+        <span class="end amount">{{ r.rate_pct|floatformat:"-3" }}%</span></li>
+      {% empty %}<li class="muted">{% translate "None yet: they arrive with the daily exchange rate download." %}</li>
+      {% endfor %}
+    </ul>
+    <form method="post" class="grid two" style="margin-top:10px">
+      {% csrf_token %}
+      <div class="field"><label for="rr-cur">{% translate "Currency" %}</label><input id="rr-cur" name="currency" maxlength="3" placeholder="GBP" style="text-transform:uppercase"></div>
+      <div class="field"><label for="rr-date">{% translate "Date" %}</label><input id="rr-date" name="date" type="date" value="{{ today|date:'Y-m-d' }}"></div>
+      <div class="field"><label for="rr-rate">{% translate "Rate % a year" %}</label><input id="rr-rate" name="rate" inputmode="decimal" placeholder="4.70"></div>
+      <div class="field" style="align-self:end"><button class="btn ghost" name="action" value="rate">{% translate "Save" %}</button></div>
+    </form>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

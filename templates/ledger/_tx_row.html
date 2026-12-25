@@ -1,0 +1,16 @@
+{% load money %}{% load i18n %}<li class="row clickable tx-row">
+  <span class="avatar">{% if t.category %}{{ t.category.display_icon }}{% else %}<svg class="icon"><use href="#i-coin"/></svg>{% endif %}</span>
+  <div class="main">
+    <div class="title"><a class="stretched tx-open" href="{% url 'transaction_detail' t.pk %}?next={{ here|urlencode }}">{{ t.shown_description|default:_("No description") }}</a>{% if t.translated %} <span class="tr-mark" title="{{ t.description|default:t.bank_description }}">🌐</span>{% endif %}</div>
+    <div class="meta">{% if t.category %}{{ t.category.name }}{% else %}<span class="badge warn">{% translate "Uncategorised" %}</span>{% endif %} · {{ t.account.name }}{% if t.transfer_peer_id and t.transfer_peer.account_id in visible_ids %} {% if t.amount < 0 %}→{% else %}←{% endif %} {{ t.transfer_peer.account.name }}{% endif %}{% if t.shared_expense %} · <span class="badge">{% translate "Shared" %}</span>{% elif t.spent_by_id %} · <span class="badge">{{ t.spent_by.first_name|default:t.spent_by.username|capfirst }}</span>{% endif %}{% if t.confirmed and user.is_staff %} · <span class="badge accent">✓</span>{% endif %}{% for g in t.tags.all %} <span class="tag-badge">#{{ g.name }}</span>{% endfor %}</div>
+  </div>
+  <div class="end">
+    {% if t.original_currency != t.account.currency %}
+      <div class="amount {% if t.is_transfer %}transfer{% elif t.amount < 0 %}neg{% else %}pos{% endif %}"><b>{{ t.original_amount|exact }}</b> {{ t.original_currency }}</div>
+      <div class="meta amount">{% if t.amount_is_estimated %}≈ {% endif %}{{ t.amount|exact }} {{ t.account.currency }}</div>
+    {% else %}
+      <div class="amount {% if t.is_transfer %}transfer{% elif t.amount < 0 %}neg{% else %}pos{% endif %}"><b>{% if t.is_transfer %}⇄ {% endif %}{{ t.amount|exact }}</b> {{ t.account.currency }}</div>
+      {% if show_date %}<div class="meta">{{ t.date|date:"SHORT_DATE_FORMAT" }}</div>{% endif %}
+    {% endif %}
+  </div>
+</li>

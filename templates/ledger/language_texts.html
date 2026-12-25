@@ -1,0 +1,73 @@
+{% extends "base.html" %}{% load i18n %}
+{% block main_class %}wide{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ name }}</h1>
+    <div class="sub"><a href="{% url 'languages' %}">‹ {% translate "Languages" %}</a>
+      {% if missing %} · {% blocktranslate count n=missing %}{{ n }} text still in English{% plural %}{{ n }} texts still in English{% endblocktranslate %}{% endif %}</div>
+  </div>
+</div>
+
+<form method="get" class="card filters" style="grid-template-columns:1fr auto">
+  <input name="q" value="{{ q }}" type="search" placeholder="{% translate 'Search a text…' %}" aria-label="{% translate 'Search' %}">
+  <button class="btn" type="submit"><svg class="icon"><use href="#i-search"/></svg><span class="sr-only">{% translate "Search" %}</span></button>
+</form>
+
+{% if proposals %}
+<form method="post" class="card" id="ai-review">
+  {% csrf_token %}
+  <div class="label">{% translate "AI suggestions: check before saving" %}</div>
+  <p class="muted small">{% translate "Untick what you do not want, or correct the new text. Nothing is saved until you apply." %}</p>
+  <ul class="list text-list">
+    {% for msgid, pair in proposals %}
+    <li class="ai-pair">
+      <label class="check"><input type="checkbox" name="ok_{{ forloop.counter }}" checked> <span class="muted small">{{ msgid }}</span></label>
+      <input type="hidden" name="pm_{{ forloop.counter }}" value="{{ msgid }}">
+      <div class="before"><span class="badge">{% translate "Before" %}</span> {{ pair.0|default:_("(still in English)") }}</div>
+      <div class="after"><span class="badge accent">{% translate "After" %}</span>
+        <textarea name="pa_{{ forloop.counter }}" rows="1" aria-label="{{ msgid }}">{{ pair.1 }}</textarea></div>
+    </li>
+    {% endfor %}
+  </ul>
+  <div class="review-actions">
+    <button class="btn" name="apply_ai" value="1"><svg class="icon"><use href="#i-check"/></svg>{% translate "Apply the ticked ones" %}</button>
+    <button class="btn ghost" name="discard_ai" value="1">{% translate "Discard" %}</button>
+  </div>
+</form>
+{% endif %}
+
+<form method="post">
+  {% csrf_token %}
+  {% if ai_ready %}
+  <div class="list-options">
+    <button class="btn ghost small" name="ai_page" value="missing">{% translate "AI: translate the missing ones on this page" %}</button>
+    <button class="btn ghost small" name="ai_page" value="all">{% translate "AI: check every text on this page" %}</button>
+  </div>
+  {% endif %}
+  <div class="card flat">
+    <ul class="list text-list">
+      {% for msgid, text in page %}
+      <li>
+        <div class="muted small">{{ msgid }}</div>
+        <input type="hidden" name="m_{{ forloop.counter }}" value="{{ msgid }}">
+        <div class="text-row"><textarea name="t_{{ forloop.counter }}" rows="1" aria-label="{{ msgid }}">{{ text }}</textarea>
+        {% if ai_ready %}<button class="btn ghost small" name="ai_one" value="{{ forloop.counter }}" title="{% translate 'Ask the AI for this text' %}">AI</button>{% endif %}</div>
+      </li>
+      {% empty %}<li class="muted">{% translate "Nothing matches." %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="review-actions">
+    <button class="btn"><svg class="icon"><use href="#i-check"/></svg>{% translate "Save" %}</button>
+    {% if page.has_other_pages %}
+    <div class="pager">
+      {% if page.has_previous %}<a class="btn ghost small" href="?q={{ q|urlencode }}&page={{ page.previous_page_number }}">‹</a>{% endif %}
+      <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+      {% if page.has_next %}<a class="btn ghost small" href="?q={{ q|urlencode }}&page={{ page.next_page_number }}">›</a>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+  <p class="muted small">{% blocktranslate with ph="%(n)s" %}Keep the parts like {{ ph }} exactly as they are: the app fills them in.{% endblocktranslate %}</p>
+</form>
+{% endblock %}

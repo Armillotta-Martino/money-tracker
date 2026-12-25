@@ -1,0 +1,80 @@
+{% load i18n %}{# The goal card of the Net worth page. goal: NetWorthGoal, g: goal.Progress (None without an exchange rate) #}
+<div class="card goal-card" id="goal">
+  <div class="card-title">
+    <div>
+      <div class="label">{% translate "Goal" %}{% if not is_today %} <span class="muted small">· {% translate "today" %}</span>{% endif %}</div>
+      <div class="goal-amount"><b class="amount">{{ goal.amount|floatformat:"-2g" }} {{ goal.currency }}</b>
+        {% if g and goal.currency != target %}<span class="muted small amount">≈ {{ g.amount|floatformat:"0g" }} {{ target }}</span>{% endif %}
+        {% if g.status == "reached" %}<span class="badge accent">{% translate "Reached!" %}</span>
+        {% elif g.status == "ontrack" %}<span class="badge accent">{% translate "On track" %}</span>
+        {% elif g.status == "behind" %}<span class="badge warn">{% translate "Behind" %}</span>
+        {% elif g.status == "late" %}<span class="badge neg">{% translate "The date has passed" %}</span>{% endif %}
+      </div>
+      {% if goal.spend %}<div class="muted small amount">{% blocktranslate with s=goal.spend|floatformat:"-2g" c=goal.currency w=g.plan.withdrawal_pct|floatformat:"-2" %}{{ s }} {{ c }} a month × 12 ÷ {{ w }}%{% endblocktranslate %}</div>{% endif %}
+    </div>
+    <a class="btn ghost small" href="{% url 'net_worth_goal' %}">{% translate "Edit" %}</a>
+  </div>
+  {% if g %}
+  <div class="goal-track">
+    <div class="progress" role="progressbar" aria-label="{% translate 'Goal' %}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ g.bar }}"><span style="width:{{ g.bar }}%"></span></div>
+    <b class="amount">{{ g.percent }}%</b>
+  </div>
+  <div class="stats">
+    {% if g.relax is not None %}
+    <div class="stat relax"><div class="k">{% translate "Relax a bit, line of today" %}</div><div class="v amount">{{ g.relax|floatformat:"0g" }}</div>
+      <div class="k">{% if g.relaxed %}{% translate "You are above it" %}{% else %}{% blocktranslate with p=g.relax_percent %}You have {{ p }}% of it{% endblocktranslate %}{% endif %}</div></div>
+    {% if not g.relaxed %}<div class="stat relax"><div class="k">{% translate "You can relax from" %}</div><div class="v">{% if g.relax_on %}{{ g.relax_on|date:"F Y" }}{% else %}{% translate "not by that date" %}{% endif %}</div>
+      {% if g.relax_on %}<div class="k amount">{% blocktranslate with a=g.relax_at|floatformat:"0g" %}with {{ a }}{% endblocktranslate %}</div>{% endif %}</div>{% endif %}
+    {% endif %}
+    {% if g.status != "reached" %}
+    <div class="stat"><div class="k">{% translate "Financial freedom" %}</div><div class="v">{% if g.expected %}{{ g.expected|date:"F Y" }}{% elif g.too_far %}{% translate "over 50 years" %}{% else %}{% translate "not reached" %}{% endif %}</div>
+      <div class="k amount">{% blocktranslate with a=g.saving|floatformat:"0g" %}saving {{ a }} a month{% endblocktranslate %}</div></div>
+    {% if g.needed is not None %}
+    <div class="stat"><div class="k">{% blocktranslate with d=g.by|date:"F Y" %}Savings needed a month, for {{ d }}{% endblocktranslate %}</div><div class="v amount">{{ g.needed|floatformat:"0g" }}</div></div>
+    {% endif %}
+    {% endif %}
+    <div class="stat"><div class="k">{% translate "What your money pays now, a month" %}</div><div class="v amount">{{ g.pays|floatformat:"0g" }}</div>
+      <div class="k amount">{% blocktranslate with a=g.pays_goal|floatformat:"0g" %}the goal: {{ a }}{% endblocktranslate %}</div></div>
+    {% if g.pace is not None %}
+    <div class="stat"><div class="k">{% blocktranslate with n=g.pace_months %}Growth so far a month (last {{ n }} months){% endblocktranslate %}</div><div class="v amount {% if g.pace < 0 %}neg{% endif %}">{% if g.pace >= 0 %}+{% endif %}{{ g.pace|floatformat:"0g" }}</div></div>
+    {% endif %}
+  </div>
+
+  {% if road %}
+  <ul class="legend road-legend">
+    <li><i class="lg"></i>{% translate "Net worth" %}</li>
+    <li><i class="lg plan"></i>{% translate "Your plan" %}</li>
+    {% if road.relax %}<li><i class="lg relax"></i>{% translate "Relax a bit" %}</li>{% endif %}
+    <li><i class="lg goal"></i>{% translate "Financial freedom" %}</li>
+  </ul>
+  <div class="chart-wrap">
+    <svg class="chart road-chart" viewBox="0 0 {{ road.w }} {{ road.h }}" role="img" aria-label="{% translate 'The way to the goal' %}">
+      {% for t in road.ticks %}
+        <line class="grid{% if t.zero %} base{% endif %}" x1="{{ road.left }}" x2="{{ road.right }}" y1="{{ t.y }}" y2="{{ t.y }}"/>
+        <text class="tick" x="{{ road.left|add:-8 }}" y="{{ t.y }}" text-anchor="end" dominant-baseline="middle">{{ t.value|floatformat:"0g" }}</text>
+      {% endfor %}
+      {% for l in road.labels %}<text class="month-label" x="{{ l.x }}" y="{{ road.label_y }}" text-anchor="middle">{{ l.year }}</text>{% endfor %}
+      <line class="now" x1="{{ road.today_x }}" x2="{{ road.today_x }}" y1="{{ road.top }}" y2="{{ road.bottom }}"/>
+      <text class="month-label" x="{{ road.today_x }}" y="{{ road.top|add:-6 }}" text-anchor="middle">{% translate "today" %}</text>
+      <line class="goal" x1="{{ road.left }}" x2="{{ road.right }}" y1="{{ road.goal_y }}" y2="{{ road.goal_y }}"/>
+      {% if road.relax %}<path class="relax" d="{{ road.relax }}"/>{% endif %}
+      <path class="past" d="{{ road.past }}"/>
+      <path class="plan" d="{{ road.plan }}"/>
+      {% if road.relax_mark %}<circle class="relax-dot" cx="{{ road.relax_mark.x }}" cy="{{ road.relax_mark.y }}" r="5"/>
+      <text class="mark relax-name" x="{{ road.relax_mark.text_x }}" y="{{ road.relax_mark.y }}" dy="-8" text-anchor="{{ road.relax_mark.anchor }}">{% translate "Relax" %} · {{ g.relax_on|date:"Y" }}</text>{% endif %}
+      {% if road.goal_mark %}<circle class="goal-dot" cx="{{ road.goal_mark.x }}" cy="{{ road.goal_mark.y }}" r="5"/>
+      <text class="mark goal-name" x="{{ road.goal_mark.text_x }}" y="{{ road.goal_mark.y }}" dy="-8" text-anchor="{{ road.goal_mark.anchor }}">{% translate "Financial freedom" %} · {{ g.expected|date:"Y" }}</text>{% endif %}
+      {% for h in road.hits %}<g class="road-hit"><rect x="{{ h.x }}" y="{{ road.top }}" width="{{ h.w }}" height="{{ road.plot_h }}"/>
+        <circle cx="{{ h.cx }}" cy="{{ h.cy }}" r="3.5"/><title>{{ h.date|date:"F Y" }}: {{ h.value|floatformat:"0g" }} {{ target }}{% if h.relax %} · {% translate "Relax a bit" %}: {{ h.relax|floatformat:"0g" }}{% endif %}</title></g>
+      {% endfor %}
+    </svg>
+  </div>
+  {% endif %}
+  {% if g.relax is not None %}<p class="small goal-note">{% blocktranslate with d=g.by|date:"F Y" %}Relax a bit: above this line you can stop saving. What you have grows to the goal by {{ d }} on its own, as long as your work pays your spending until then.{% endblocktranslate %}</p>
+  {% elif not g.by %}<p class="small goal-note"><a href="{% url 'net_worth_goal' %}">{% translate "Choose the month you want to live on it" %}</a> {% translate "to see the line where you can relax a bit." %}</p>{% endif %}
+  <p class="muted small goal-note">{% blocktranslate with r=g.plan.nominal_pct|floatformat:"-1" i=g.plan.inflation_pct|floatformat:"-1" n=g.plan.real_pct|floatformat:"-1" w=g.plan.withdrawal_pct|floatformat:"-2" %}In today's money: return {{ r }}% − inflation {{ i }}% = {{ n }}% a year; you take out {{ w }}% a year. All your net worth is counted as invested, every year the same: real years go up and down.{% endblocktranslate %}
+    {% if g.future %}{% blocktranslate with d=g.future_on|date:"F Y" a=g.future|floatformat:"0g" %}In the prices of {{ d }} the goal is {{ a }}.{% endblocktranslate %}{% endif %}</p>
+  {% else %}
+  <p class="muted small goal-note">{% blocktranslate with a=goal.currency b=target %}No exchange rate from {{ a }} to {{ b }}: the progress cannot be shown.{% endblocktranslate %}</p>
+  {% endif %}
+</div>

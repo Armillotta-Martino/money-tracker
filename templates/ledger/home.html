@@ -1,0 +1,152 @@
+{% extends "base.html" %}{% load i18n %}{% load money %}
+{% block main_class %}wide{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Overview" %}</h1>
+    <div class="sub">{{ month_start|date:"F Y" }}</div>
+  </div>
+</div>
+
+<div class="overview">
+  <section class="ov-main">
+    {% if month.uncategorised %}
+      <a class="alert warning" href="{% url 'transactions' %}?category=none">
+        <svg class="icon"><use href="#i-alert"/></svg>
+        <div>{% blocktranslate count n=month.uncategorised %}{{ n }} transaction this month has no category.{% plural %}{{ n }} transactions this month have no category.{% endblocktranslate %}</div>
+      </a>
+    {% endif %}
+    {% if health_lines %}
+      <div class="alert warning" role="status"><svg class="icon"><use href="#i-alert"/></svg>
+        <div><strong>{% translate "Self-check" %}</strong>
+          <ul class="health-list">{% for line in health_lines %}<li>{{ line }}</li>{% endfor %}</ul></div></div>
+    {% endif %}
+    {% if possible_transfers %}
+      <a class="alert info" href="{% url 'review' %}#transfers">
+        <svg class="icon"><use href="#i-arrows"/></svg>
+        <div>{% blocktranslate count n=possible_transfers %}{{ n }} possible transfer between your accounts to check.{% plural %}{{ n }} possible transfers between your accounts to check.{% endblocktranslate %}</div>
+      </a>
+    {% endif %}
+    {% if missing %}
+      <div class="alert warning"><svg class="icon"><use href="#i-alert"/></svg>
+        <div>{% blocktranslate with c=missing|join:", " %}No exchange rate yet for {{ c }}: those amounts are not in the totals.{% endblocktranslate %}</div></div>
+    {% endif %}
+
+    <div class="card hero">
+      <div class="split">
+        <div><div class="k">{% translate "Money in this month" %}</div><div class="v amount">{% if month.money_in %}+{{ month.money_in|floatformat:"2g" }}{% else %}0{% endif %}</div></div>
+        <div><div class="k">{% translate "Money out this month" %}</div><div class="v amount">{% if month.money_out %}−{{ month.money_out|floatformat:"2g" }}{% else %}0{% endif %}</div></div>
+      </div>
+      <div class="hero-note small">{% blocktranslate with c=target %}In {{ c }}. Transfers between your accounts and trading are left out; a refund is money in.{% endblocktranslate %}</div>
+    </div>
+
+    {% for kind, rows in groups.items %}
+    <div class="account-grid">
+      {% for r in rows %}
+      <div class="card account-tile"{% if r.account.color %} style="--acc:{{ r.account.color }}"{% endif %}>
+        {% include "ledger/_account_logo.html" with a=r.account icon=r.icon %}
+        <div class="main">
+          <a class="title stretched" href="{% url 'transactions' %}?account={{ r.account.pk }}">{{ r.account.name }}</a>
+          <div class="meta">
+            {% if r.account.visibility == "hidden" %}<svg class="icon xs"><use href="#i-eye-off"/></svg>{% elif r.account.visibility == "shared" %}<svg class="icon xs"><use href="#i-users"/></svg>{% endif %}
+            {{ r.account.visibility_short }}{% if not r.mine %} · {{ r.account.owner.get_username }}{% endif %}{% if r.read_only %} · {% translate "read-only" %}{% endif %}
+          </div>
+        </div>
+        <div class="end">
+          {% if r.holdings %}
+          {% for qty, name in r.holdings %}<div class="amount"><b>{{ qty|exact }}</b> {{ name }}</div>{% endfor %}
+          {% if r.in_target is not None %}<div class="meta amount">≈ {{ r.in_target|floatformat:"2g" }} {{ target }}</div>{% else %}<div class="meta">{% translate "no price yet" %}</div>{% endif %}
+          {% else %}
+          <div class="amount {% if r.balance < 0 %}neg{% endif %}"><b>{{ r.balance|floatformat:"2g" }}</b> {{ r.account.currency }}</div>
+          {% if r.account.currency != target and r.in_target is not None %}<div class="meta amount">≈ {{ r.in_target|floatformat:"2g" }} {{ target }}</div>{% endif %}
+          {% endif %}
+        </div>
+        {% if r.editable %}<a class="tile-gear" href="{% url 'account_edit' r.account.pk %}" aria-label="{% translate 'Account settings' %}" title="{% translate 'Account settings' %}"><svg class="icon"><use href="#i-settings"/></svg></a>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% empty %}
+    <div class="card"><p class="muted">{% translate "No accounts yet. Ask the admin to create them." %}</p></div>
+    {% endfor %}
+
+    <h2>{% blocktranslate with y=year.year %}{{ y }} so far{% endblocktranslate %}</h2>
+    <div class="stats">
+      <div class="stat"><div class="k">{% blocktranslate with y=year.year %}Spending {{ y }}{% endblocktranslate %}</div>
+        <div class="v amount">{% if year.spent %}−{{ year.spent|floatformat:"0g" }}{% else %}0{% endif %}</div>
+        {% if year.spent_change is not None %}<div class="meta">{% if year.spent_change > 0 %}+{% endif %}{% blocktranslate with p=year.spent_change y=year.last_year %}{{ p }}% vs {{ y }}{% endblocktranslate %}</div>{% endif %}</div>
+      <div class="stat"><div class="k">{% blocktranslate with y=year.last_year %}Spending {{ y }}, same months{% endblocktranslate %}</div>
+        <div class="v amount">{% if year.spent_before %}−{{ year.spent_before|floatformat:"0g" }}{% else %}0{% endif %}</div>
+        <div class="meta">{% blocktranslate with y=year.last_year t=year.last_year_total|floatformat:"0g" %}Whole {{ y }}: −{{ t }}{% endblocktranslate %}</div></div>
+      <div class="stat"><div class="k">{% blocktranslate with y=year.year %}Income {{ y }}{% endblocktranslate %}</div>
+        <div class="v amount{% if year.earned %} pos{% endif %}">{% if year.earned %}+{{ year.earned|floatformat:"0g" }}{% else %}0{% endif %}</div>
+        {% if year.earned_change is not None %}<div class="meta">{% if year.earned_change > 0 %}+{% endif %}{% blocktranslate with p=year.earned_change y=year.last_year %}{{ p }}% vs {{ y }}{% endblocktranslate %}</div>{% endif %}</div>
+      <div class="stat"><div class="k">{% blocktranslate with y=year.last_year %}Income {{ y }}, same months{% endblocktranslate %}</div>
+        <div class="v amount{% if year.earned_before %} pos{% endif %}">{% if year.earned_before %}+{{ year.earned_before|floatformat:"0g" }}{% else %}0{% endif %}</div></div>
+    </div>
+    <p class="muted small">{% blocktranslate with c=target %}In {{ c }}, your accounts and the shared ones.{% endblocktranslate %}</p>
+
+    <div class="card">
+      <div class="card-title"><div class="label">{% blocktranslate with y=year.year %}Income and spending per month in {{ y }}{% endblocktranslate %}</div>
+        <a class="small" href="{% url 'reports' %}">{% translate "Reports" %} ›</a></div>
+      <div class="month-legend small muted"><span class="dot in"></span>{% translate "Income" %} <span class="dot out"></span>{% translate "Spending" %} · {% translate "Left" %} = {% translate "income − spending" %}</div>
+      <ul class="list month-bars">
+        {% for m in year.months %}
+        <li class="row">
+          <a class="main title" href="{% url 'reports' %}?year={{ year.year }}&amp;month={{ m.date|date:'n' }}#month">{{ m.date|date:"F" }}</a>
+          <span class="bars">
+            <span class="track in" title="{% translate 'Income' %}"><span class="fill" style="width:{{ m.income_pct }}%"></span></span>
+            <span class="track out" title="{% translate 'Spending' %}"><span class="fill" style="width:{{ m.pct }}%"></span></span>
+          </span>
+          <span class="end month-nums">
+            <span class="amount pos">{% if m.income %}+{{ m.income|floatformat:"0g" }}{% else %}–{% endif %}</span>
+            <span class="amount neg">{{ m.value|spent:0 }}</span>
+            {# Same colours as the bars and the legend; what is left: bold, its sign says which way. #}
+            <b class="amount month-left">{{ m.net|signed:0 }}</b>
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <aside class="ov-side">
+    {% if payments %}
+    <div class="card">
+      <div class="card-title"><div class="label">{% translate "Planned payments this month" %}</div>
+        <a class="small" href="{% url 'checklist' %}">{% translate "Checklist" %} ›</a></div>
+      <ul class="list">{% for p in payments %}{% include "ledger/_checklist_item.html" with f=None %}{% endfor %}</ul>
+    </div>
+    {% endif %}
+    {% if budgets %}
+    <div class="card">
+      <div class="card-title"><div class="label">{% translate "Budgets this month" %}</div>
+        <a class="small" href="{% url 'budgets' %}">{% translate "Budgets" %} ›</a></div>
+      <ul class="list">{% for s in budgets %}{% include "ledger/_budget_row.html" %}{% endfor %}</ul>
+    </div>
+    {% endif %}
+    {% if top_categories %}
+    <div class="card">
+      <div class="card-title"><div class="label">{% translate "Top spending this month" %}</div>
+        <a class="small" href="{% url 'reports' %}">{% translate "Reports" %} ›</a></div>
+      <ul class="list">
+        {% for cat, amount in top_categories %}
+        <li class="row">
+          <span class="avatar sm">{{ cat.display_icon }}</span>
+          <a class="main title" href="{% url 'transactions' %}?category={{ cat.pk }}">{{ cat.name }}</a>
+          <span class="end amount">{{ amount|floatformat:"2g" }} {{ target }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if recent %}
+    <div class="card">
+      <div class="card-title"><div class="label">{% translate "Latest transactions" %}</div>
+        <a class="small" href="{% url 'transactions' %}">{% translate "See all" %} ›</a></div>
+      <ul class="list">{% for t in recent %}{% include "ledger/_tx_row.html" %}{% endfor %}</ul>
+    </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

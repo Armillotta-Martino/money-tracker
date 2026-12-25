@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/
+staticfiles/
+.claude/
+.coverage
+.env.test
+# Made by scripts/read_bank_emails.py: your payments, never committed or deployed.
+bank_emails*.json

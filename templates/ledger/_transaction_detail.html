@@ -1,0 +1,60 @@
+{% load money %}{% load i18n %}{# Everything about one movement: in the panel (app.js) and on its own page. #}
+<div class="txd">
+  <div class="txd-head">
+    <span class="avatar lg">{% if tx.category %}{{ tx.category.display_icon }}{% else %}<svg class="icon"><use href="#i-coin"/></svg>{% endif %}</span>
+    <div class="txd-title">
+      <h2>{{ tx.shown_description|default:_("No description") }}</h2>
+      {% if tx.translated %}<div class="muted small">🌐 {% translate "Original" %}: {{ tx.description|default:tx.bank_description }}</div>{% endif %}
+      <div class="muted small">{{ tx.date|date:"DATE_FORMAT" }}</div>
+    </div>
+  </div>
+
+  <div class="txd-amount amount {% if tx.is_transfer %}transfer{% elif tx.amount < 0 %}neg{% else %}pos{% endif %}">
+    {% if tx.is_transfer %}⇄ {% endif %}{{ tx.amount|exact }} <span>{{ tx.account.currency }}</span>
+  </div>
+  {% if tx.original_currency != tx.account.currency %}
+  <div class="muted txd-sub">{% if tx.amount_is_estimated %}≈ {% endif %}{% blocktranslate with a=tx.original_amount|exact c=tx.original_currency %}Paid {{ a }} {{ c }}{% endblocktranslate %}{% if tx.amount_is_estimated %} · {% translate "estimated: the bank's amount will replace it" %}{% endif %}</div>
+  {% endif %}
+
+  <dl class="txd-list">
+    <dt>{% translate "Type" %}</dt>
+    <dd>{% if tx.is_transfer %}{% translate "Transfer between own accounts" %}{% elif tx.amount < 0 %}{% translate "Expense" %}{% else %}{% translate "Income" %}{% endif %}</dd>
+
+    <dt>{% translate "Category" %}</dt>
+    <dd>{% if tx.category %}{{ tx.category.display_icon }} {{ tx.category }}{% else %}<span class="badge warn">{% translate "Uncategorised" %}</span>{% endif %}</dd>
+
+    <dt>{% translate "Account" %}</dt>
+    <dd>{{ tx.account.name }} <span class="muted small">· {{ owner }}</span></dd>
+
+    <dt>{% translate "Who spent it" %}</dt>
+    <dd>{% if spender %}{{ spender }}{% else %}{% translate "Shared" %}{% endif %}{% if not spender_set %} <span class="muted small">({% translate "account owner" %})</span>{% endif %}</dd>
+
+    {% if peer_visible %}
+    <dt>{% if tx.amount < 0 %}{% translate "To" %}{% else %}{% translate "From" %}{% endif %}</dt>
+    <dd>{{ tx.transfer_peer.account.name }} <span class="muted small">· {{ tx.transfer_peer.date|date:"SHORT_DATE_FORMAT" }}</span></dd>
+    {% endif %}
+
+    {% if tx.value_date and tx.value_date != tx.date %}
+    <dt>{% translate "Value date" %}</dt><dd>{{ tx.value_date|date:"SHORT_DATE_FORMAT" }}</dd>
+    {% endif %}
+
+    {% with tx_tags=tx.tags.all %}{% if tx_tags %}<dt>{% translate "Tags" %}</dt><dd>{% for g in tx_tags %}<a class="tag-badge" href="{% url 'transactions' %}?tag={{ g.pk }}">#{{ g.name }}</a> {% endfor %}</dd>{% endif %}{% endwith %}
+
+    {% if tx.note %}<dt>{% translate "Note" %}</dt><dd class="txd-note">{{ tx.shown_note|default:tx.note|linebreaksbr }}</dd>{% endif %}
+
+    {% if tx.bank_description %}<dt>{% translate "Bank description" %}</dt><dd class="txd-bank">{{ tx.shown_bank|default:tx.bank_description }}{% if tx.bank_translated %}<div class="muted small">🌐 {% translate "Original" %}: {{ tx.bank_description }}</div>{% endif %}</dd>{% endif %}
+
+    <dt>{% translate "Added" %}</dt>
+    <dd>{% if tx.import_batch %}{% blocktranslate with f=tx.import_batch.filename %}Imported from {{ f }}{% endblocktranslate %}{% elif tx.source %}{% translate "Imported from the Sheets history" %}{% else %}{% blocktranslate with n=creator %}By {{ n }}{% endblocktranslate %}{% endif %} · {{ tx.created_at|date:"SHORT_DATE_FORMAT" }}</dd>
+
+    {% if user.is_staff %}
+    <dt>{% translate "Checked" %}</dt>
+    <dd>{% if tx.confirmed %}<span class="badge accent">✓</span> {{ tx.confirmed_at|date:"SHORT_DATE_FORMAT" }}{% else %}–{% endif %}</dd>
+    {% endif %}
+  </dl>
+
+  <div class="txd-actions">
+    {% if can_edit %}<a class="btn tx-edit" href="{% url 'transaction_edit' tx.pk %}?next={{ back|urlencode }}"><svg class="icon"><use href="#i-settings"/></svg>{% translate "Edit" %}</a>
+    {% else %}<span class="muted small">{% translate "Read-only: the account belongs to the other person." %}</span>{% endif %}
+  </div>
+</div>

@@ -1,0 +1,4 @@
+-r requirements.txt
+polib>=1.2
+pypdf>=5
+tblib>=3          # readable failures when the tests run in parallel (deploy.sh)

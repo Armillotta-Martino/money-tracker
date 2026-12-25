@@ -1,0 +1,2 @@
+{% load i18n %}{# A bank text given more than MAX_ANSWERS answers (ledger/suggest.py, LikeBefore.mixed): all of them, and why none is sure. #}
+<p class="like-warn small">⚠️ {% blocktranslate count n=like.choices|length %}This bank text was given {{ n }} different answer before: check which one is right. Writing the same description the same way makes it a sure suggestion again.{% plural %}This bank text was given {{ n }} different answers before: check which one is right. Writing the same description the same way makes it a sure suggestion again.{% endblocktranslate %}</p>

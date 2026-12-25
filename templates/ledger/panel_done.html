@@ -1,0 +1,13 @@
+{% load i18n %}<!doctype html>
+{# Shown in the frame of the edit panel after Save or Delete: tells the list. #}
+<html><body>
+<p>{% if deleted %}{% translate "Deleted." %}{% else %}{% translate "Saved." %}{% endif %}</p>
+{{ pk|json_script:"done-pk" }}
+<script>
+  const pk = JSON.parse(document.getElementById("done-pk").textContent);
+  if (window.parent !== window) {
+    window.parent.postMessage({ txDone: pk, deleted: {{ deleted|yesno:"true,false" }},
+                                others: {{ others|default:0 }} }, location.origin);
+  }
+</script>
+</body></html>

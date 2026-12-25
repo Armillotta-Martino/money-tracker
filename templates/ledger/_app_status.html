@@ -1,0 +1,70 @@
+{% load i18n %}{# The admin's view of the app: AI use, translations, health, storage. #}
+<div class="card app-status" id="app-status">
+  <div class="label">{% translate "App status" %}</div>
+
+  {% with a=status.ai %}
+  <div class="status-block">
+    <div class="status-head"><b>{% translate "AI" %}</b>
+      <span class="muted small">{% if a.enabled %}{{ a.provider }} · {{ a.model }}{% else %}{% translate "not set up (AI_PROVIDER / AI_API_KEY in .env)" %}{% endif %}</span></div>
+    {% if a.enabled or a.has_data %}
+      <div class="meter-row">
+        <span>{% translate "Tokens, last 24 hours" %}</span>
+        <b>{{ a.today.tokens|floatformat:"0g" }}{% if a.today.token_limit %} / {{ a.today.token_limit|floatformat:"0g" }}{% endif %}</b>
+      </div>
+      {% if a.today.token_pct is not None %}<div class="meter{% if a.today.token_pct >= 90 %} high{% endif %}"><span style="width:{{ a.today.token_pct }}%"></span></div>{% endif %}
+      <div class="meter-row">
+        <span>{% translate "Requests, last 24 hours" %}</span>
+        <b>{{ a.today.requests|floatformat:"0g" }}{% if a.today.request_limit %} / {{ a.today.request_limit|floatformat:"0g" }}{% endif %}</b>
+      </div>
+      {% if a.today.request_pct is not None %}<div class="meter{% if a.today.request_pct >= 90 %} high{% endif %}"><span style="width:{{ a.today.request_pct }}%"></span></div>{% endif %}
+      {% if a.today.groq_said %}<p class="muted small">{% blocktranslate with n=a.today.groq_said.tokens|floatformat:"0g" t=a.today.groq_said.at|date:"SHORT_DATETIME_FORMAT" %}Groq itself said {{ n }} tokens were used in the 24 hours before {{ t }}.{% endblocktranslate %}</p>{% endif %}
+      {% if a.today.reserved %}<p class="muted small">{% blocktranslate with n=a.today.reserved|floatformat:"0g" %}The background translations stop when only {{ n }} tokens are left, so voice entry keeps working.{% endblocktranslate %}</p>{% endif %}
+      {% if a.last_limit %}<p class="muted small">{% if a.last_limit.last_limit_daily %}{% blocktranslate with t=a.last_limit.last_limit_at|date:"SHORT_DATETIME_FORMAT" %}24-hour limit reached on {{ t }}: tokens free up as those 24 hours move on.{% endblocktranslate %}{% else %}{% blocktranslate with t=a.last_limit.last_limit_at|date:"SHORT_DATETIME_FORMAT" %}Limit of the minute reached on {{ t }}: the next run continues.{% endblocktranslate %}{% endif %}</p>{% endif %}
+      <table class="mini-table">
+        <thead><tr><th class="left">{% translate "Day (UTC)" %}</th><th>{% translate "Requests" %}</th><th>{% translate "Tokens" %}</th><th>{% translate "Limits hit" %}</th></tr></thead>
+        <tbody>{% for d in a.days %}<tr><td class="left">{{ d.day|date:"D d/m" }}</td><td>{{ d.requests|floatformat:"0g" }}</td><td>{{ d.tokens|floatformat:"0g" }}</td><td>{% if d.limited %}{{ d.limited }}{% else %}–{% endif %}</td></tr>{% endfor %}</tbody>
+      </table>
+      <p class="muted small">{% translate "Groq's free limits count the last 24 hours, not the calendar day: a token used at 15:00 is free again at 15:00 the next day. The meters count the same way; the table shows each day (UTC). Counted by the app since 1 December 2026." %}</p>
+    {% endif %}
+  </div>
+  {% endwith %}
+
+  <div class="status-block">
+    <div class="status-head"><b>{% translate "Translations" %}</b>
+      <a class="small" href="{% url 'languages' %}">{% translate "Languages" %} ›</a></div>
+    {% if status.check %}
+      {% if status.check.translations_off %}<p class="muted small">{% translate "Translation of movements is off (no AI or translator set up)." %}</p>
+      {% elif status.check.translations_waiting is not None %}
+      <div class="meter-row"><span>{% translate "Movement texts waiting" %}</span><b>{{ status.check.translations_waiting|floatformat:"0g" }}</b></div>
+      <p class="muted small">{% blocktranslate with t=status.check.checked_at|date:"SHORT_DATETIME_FORMAT" %}Counted by the self-check of {{ t }}; the nightly job translates them a few at a time.{% endblocktranslate %}</p>
+      {% endif %}
+    {% endif %}
+    <ul class="list compact">
+      {% for l in status.languages %}
+      <li class="row"><div class="main"><div class="title">{{ l.name }} <span class="muted small">{{ l.code }}</span></div></div>
+        <div class="end">{% if l.missing %}<span class="badge warn">{% blocktranslate count n=l.missing %}{{ n }} app text missing{% plural %}{{ n }} app texts missing{% endblocktranslate %}</span>{% else %}<span class="badge accent">✓ {% blocktranslate with n=l.total %}all {{ n }} texts{% endblocktranslate %}</span>{% endif %}</div></li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="status-block">
+    <div class="status-head"><b>{% translate "Health" %}</b></div>
+    {% if status.check %}
+      <div class="meter-row"><span>{% translate "Last self-check" %}</span><b>{{ status.check.checked_at|date:"SHORT_DATETIME_FORMAT" }}</b></div>
+      {% for p in status.check.problems %}<div class="alert warning small"><svg class="icon"><use href="#i-alert"/></svg><div>{{ p }}</div></div>
+      {% empty %}<p class="muted small">✓ {% translate "Everything was fine." %}</p>{% endfor %}
+    {% else %}<p class="muted small">{% translate "The self-check has not run yet." %}</p>{% endif %}
+    <div class="meter-row"><span>{% translate "Errors in the last 24 hours" %}</span><b>{{ status.errors.n }}</b></div>
+    {% if status.errors.n %}<p class="muted small">{% translate "Last" %}: {{ status.errors.last }}</p>{% endif %}
+  </div>
+
+  <div class="status-block">
+    <div class="status-head"><b>{% translate "Storage" %}</b></div>
+    {% with s=status.storage %}
+    <div class="meter-row"><span>{% translate "Database" %}</span><b>{{ s.db_bytes|filesizeformat }}</b></div>
+    <div class="meter-row"><span>{% translate "Bank documents" %}</span><b>{{ s.documents }} · {{ s.documents_bytes|filesizeformat }}</b></div>
+    <div class="meter-row"><span>{% translate "Last backup" %}</span><b>{% if s.last_backup %}{{ s.last_backup|date:"SHORT_DATETIME_FORMAT" }} ({{ s.backups }}){% else %}–{% endif %}</b></div>
+    <div class="meter-row"><span>{% translate "Free disk" %}</span><b>{{ s.free_gb }} GB</b></div>
+    {% endwith %}
+  </div>
+</div>

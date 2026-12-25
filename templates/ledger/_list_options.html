@@ -1,0 +1,13 @@
+{% load i18n %}{# Sort order and rows per page, inside a list's GET filter form. #}
+<div class="list-options">
+  <label>{% translate "Order" %}
+    <select name="sort" onchange="this.form.submit()">
+      {% for key, label in paging.sorts %}<option value="{{ key }}"{% if paging.sort == key %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>{% translate "Per page" %}
+    <select name="size" onchange="this.form.submit()">
+      {% for n in paging.sizes %}<option value="{{ n }}"{% if paging.size == n %} selected{% endif %}>{{ n }}</option>{% endfor %}
+    </select>
+  </label>
+</div>

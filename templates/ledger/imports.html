@@ -1,0 +1,118 @@
+{% extends "base.html" %}{% load i18n %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Import a bank statement" %}</h1>
+    <div class="sub">{% translate "Fineco, Hype, Bangkok Bank and KBank: the bank and the account are recognised automatically." %}</div>
+  </div>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="card" id="import-form">
+  {% csrf_token %}
+
+  {% if kept %}
+    <div class="alert info"><svg class="icon"><use href="#i-file"/></svg>
+      <div>{% blocktranslate %}File ready: <b>{{ kept }}</b>. Fix the field below and press the button again.{% endblocktranslate %}</div>
+    </div>
+  {% else %}
+    <label class="dropzone" id="dropzone" for="{{ form.file.id_for_label }}">
+      <svg class="icon lg"><use href="#i-upload"/></svg>
+      <span class="file" id="file-name">{% translate "Choose or drop a statement" %}</span>
+      <span class="small">{{ form.file.help_text }}</span>
+      {{ form.file }}
+    </label>
+  {% endif %}
+  {{ form.file.errors }}
+
+  <div class="field" style="margin-top:16px" id="password-field">
+    <label for="{{ form.password.id_for_label }}"><svg class="icon" style="width:14px;height:14px;vertical-align:-2px"><use href="#i-lock"/></svg> {{ form.password.label }}</label>
+    {{ form.password }}
+    <div class="help">{{ form.password.help_text }}</div>
+    {{ form.password.errors }}
+  </div>
+
+  <details class="more" {% if form.account.errors or form.parser.errors %}open{% endif %}>
+    <summary>{% translate "Account and format" %}</summary>
+    <div class="field"><label for="{{ form.account.id_for_label }}">{{ form.account.label }}</label>{{ form.account }}{{ form.account.errors }}</div>
+    <div class="field"><label for="{{ form.parser.id_for_label }}">{{ form.parser.label }}</label>{{ form.parser }}{{ form.parser.errors }}</div>
+  </details>
+
+  <div class="grid two">
+    <button type="submit" class="btn block"><svg class="icon"><use href="#i-check"/></svg>{% translate "Preview" %}</button>
+    {% if kept %}<button type="submit" name="start_over" class="btn ghost block" formnovalidate>{% translate "Choose another file" %}</button>{% endif %}
+  </div>
+</form>
+
+<p class="small"><a href="{% url 'import_emails' %}"><svg class="icon"><use href="#i-file"/></svg> {% translate "Bank emails: who was paid, and when" %}</a> · <span class="muted">{% translate "fills in the payee of payments the statement does not name (Bangkok Bank, KBank)" %}</span></p>
+
+<h2>{% translate "What is in the app" %}</h2>
+<p class="muted small">{% translate "For each account: the first and last movement, and the periods covered by the imported statements. A gap is a statement never imported, unless the balance did not change in it (no movements)." %}</p>
+<div class="card flat" style="padding:4px 14px">
+  <ul class="list coverage">
+    {% for c in coverage %}
+    <li class="row">
+      <div class="main">
+        <div class="title">{{ c.account.name }} <span class="muted small">{{ c.account.currency }}</span></div>
+        <div class="meta">
+          {% if c.count %}{% blocktranslate count n=c.count with first=c.first|date:"SHORT_DATE_FORMAT" last=c.last|date:"SHORT_DATE_FORMAT" %}Movements: {{ first }} – {{ last }} ({{ n }} movement){% plural %}Movements: {{ first }} – {{ last }} ({{ n }} movements){% endblocktranslate %}{% else %}{% translate "No movements yet." %}{% endif %}
+        </div>
+        <div class="meta">{% translate "Statements" %}{% if c.files %} (<a href="?account={{ c.account.pk }}#previous">{% blocktranslate count n=c.files %}{{ n }} file{% plural %}{{ n }} files{% endblocktranslate %}</a>, {% blocktranslate count n=c.imported %}{{ n }} movement{% plural %}{{ n }} movements{% endblocktranslate %}){% endif %}:
+          {% for s, e in c.statements %}<span class="badge accent">{{ s|date:"SHORT_DATE_FORMAT" }} – {{ e|date:"SHORT_DATE_FORMAT" }}</span> {% empty %}<span class="muted">{% translate "none imported" %}</span>{% endfor %}
+        </div>
+        {% if c.complete %}<div class="meta cov-complete">✓ {% if c.from_zero %}{% blocktranslate with d=c.account.opening_date|date:"SHORT_DATE_FORMAT" e=c.statements|last|last|date:"SHORT_DATE_FORMAT" %}Complete since the account was opened ({{ d }}) until {{ e }}{% endblocktranslate %}{% else %}{% blocktranslate with d=c.account.opening_date|date:"SHORT_DATE_FORMAT" e=c.statements|last|last|date:"SHORT_DATE_FORMAT" b=c.account.opening_balance|floatformat:"2g" %}Complete from {{ d }} (balance then {{ b }}) until {{ e }}{% endblocktranslate %}{% endif %}</div>
+        {% elif c.files %}<div class="meta muted small">{% blocktranslate with d=c.account.opening_date|date:"SHORT_DATE_FORMAT" %}Opening date in Accounts: {{ d }}{% endblocktranslate %}</div>{% endif %}
+        {% if c.holes %}<div class="meta">{% translate "Missing" %}:
+          {% for s, e in c.holes %}<span class="badge warn">{{ s|date:"SHORT_DATE_FORMAT" }} – {{ e|date:"SHORT_DATE_FORMAT" }}</span> {% endfor %}
+        </div>{% endif %}
+        {% if c.quiet %}<div class="meta" title="{% translate 'The balance at the end equals the balance at the start, and the app has no movement in these days.' %}">{% translate "No movements (balance unchanged)" %}:
+          {% for s, e in c.quiet %}<span class="badge">{{ s|date:"SHORT_DATE_FORMAT" }} – {{ e|date:"SHORT_DATE_FORMAT" }}</span> {% endfor %}
+        </div>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+
+<h2 id="previous">{% if batches_account %}{% blocktranslate with name=batches_account.name %}Statement files of {{ name }}{% endblocktranslate %}{% else %}{% translate "Previous imports" %}{% endif %}</h2>
+{% if batches_account %}<p class="small"><a href="?#previous">‹ {% translate "All accounts" %}</a></p>
+{% elif batches|length < batches_total %}<p class="muted small">{% blocktranslate with n=batches|length total=batches_total %}The newest {{ n }} of {{ total }}.{% endblocktranslate %} <a href="?all=1#previous">{% translate "Show all" %}</a></p>{% endif %}
+<div class="card flat" style="padding:4px 14px">
+  <ul class="list">
+    {% for b in batches %}
+    <li class="row">
+      <span class="avatar"><svg class="icon"><use href="#i-file"/></svg></span>
+      <a class="main" href="{% url 'import_detail' b.pk %}">
+        <div class="title">{{ b.account.name }}</div>
+        <div class="meta">{{ b.period_start|date:"SHORT_DATE_FORMAT" }} – {{ b.period_end|date:"SHORT_DATE_FORMAT" }} · {{ b.filename }}</div>
+      </a>
+      <span class="badge {% if b.status == 'confirmed' %}accent{% else %}warn{% endif %}">{{ b.get_status_display }}</span>
+    </li>
+    {% empty %}
+    <li class="row muted">{% translate "No imports yet." %}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const zone = document.getElementById("dropzone");
+  if (!zone) return;
+  const input = zone.querySelector("input[type=file]");
+  const name = document.getElementById("file-name");
+  const show = () => { if (input.files.length) name.textContent = input.files[0].name; };
+  input.addEventListener("change", show);
+  ["dragenter", "dragover"].forEach((ev) => zone.addEventListener(ev, (e) => {
+    e.preventDefault(); zone.classList.add("over");
+  }));
+  ["dragleave", "drop"].forEach((ev) => zone.addEventListener(ev, (e) => {
+    e.preventDefault(); zone.classList.remove("over");
+  }));
+  zone.addEventListener("drop", (e) => {
+    if (e.dataTransfer.files.length) { input.files = e.dataTransfer.files; show(); }
+  });
+})();
+</script>
+{% endblock %}

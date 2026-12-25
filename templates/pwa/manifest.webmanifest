@@ -1,0 +1,21 @@
+{% load static %}{
+  "name": "Money",
+  "short_name": "Money",
+  "start_url": "/add/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3f5f4",
+  "theme_color": "#157a63",
+  "icons": [
+    {"src": "{% static 'icons/icon-192.png' %}", "sizes": "192x192", "type": "image/png"},
+    {"src": "{% static 'icons/icon-512.png' %}", "sizes": "512x512", "type": "image/png"},
+    {"src": "{% static 'icons/icon-512.png' %}", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "New expense", "url": "/add/?type=out",
+     "icons": [{"src": "{% static 'icons/icon-192.png' %}", "sizes": "192x192"}]},
+    {"name": "New income", "url": "/add/?type=in",
+     "icons": [{"src": "{% static 'icons/icon-192.png' %}", "sizes": "192x192"}]},
+    {"name": "Accounts", "url": "/"}
+  ]
+}

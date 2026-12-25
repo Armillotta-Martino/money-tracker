@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="page-head">
+  <div><div class="sub"><a href="{{ back }}">‹ {% translate "Back" %}</a></div></div>
+</div>
+<div class="card">{% include "ledger/_transaction_detail.html" %}</div>
+{% endblock %}

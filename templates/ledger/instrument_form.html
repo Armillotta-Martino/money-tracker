@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% if inst %}{{ inst.name }}{% else %}{% translate "New instrument" %}{% endif %}</h1>
+    <div class="sub"><a href="{% url 'trades' %}#instruments">‹ {% translate "Operations" %}</a></div>
+  </div>
+</div>
+<form method="post" class="card">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="grid two">
+  {% for field in form %}
+    <div class="field">
+      <label for="{{ field.id_for_label }}">{{ field.label|capfirst }}</label>
+      {{ field }}
+      {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+      {{ field.errors }}
+    </div>
+  {% endfor %}
+  </div>
+  <button type="submit" class="btn">{% translate "Save" %}</button>
+  {% if inst %}<button type="submit" name="delete" value="1" class="btn ghost danger" onclick="return confirm('{% translate "Delete this instrument?" as q %}{{ q|escapejs }}')">{% translate "Delete" %}</button>{% endif %}
+</form>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% load i18n %}{# Two-row category picker: general categories, then the specific ones. #}
+<div class="cat-picker" data-select="{{ field.id_for_label }}" hidden>
+  <div class="cp-top">
+    <div class="cp-selected" aria-live="polite"></div>
+    <input type="search" class="cp-search" autocomplete="off"
+           placeholder="{% translate 'Search a category…' %}" aria-label="{% translate 'Search a category' %}">
+  </div>
+  <div class="chips cp-results" hidden></div>
+  <div class="cp-block cp-recent-block">
+    <div class="cp-label">{% translate "Recent" %}</div>
+    <div class="chips cp-recent"></div>
+  </div>
+  <div class="cp-block">
+    <div class="cp-label">{% translate "General" %}</div>
+    <div class="chips cp-primary"></div>
+  </div>
+  <div class="cp-block cp-sub" hidden>
+    <div class="cp-label">{% translate "Specific" %}</div>
+    <div class="chips cp-secondary"></div>
+  </div>
+</div>
+<div class="cp-fallback">{{ field }}</div>
+{{ picker_categories|json_script:"picker-categories" }}
+{{ picker_recent|json_script:"picker-recent" }}
+{% translate "No category" as no_category %}
+<script>window.CP_TEXT = {none: "{{ no_category|escapejs }}"};</script>

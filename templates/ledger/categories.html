@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Categories" %}</h1>
+    <div class="sub">{% translate "Movements get a specific category; the general one follows from it." %}</div>
+  </div>
+  <a class="btn small" href="{% url 'category_new' %}"><svg class="icon"><use href="#i-plus"/></svg>{% translate "General category" %}</a>
+</div>
+
+<div class="cat-admin">
+  {% for g in generals %}
+  <section class="card flat">
+    <div class="cat-head">
+      <a class="title" href="{% url 'category_edit' g.pk %}">{{ g.display_icon }} {{ g.name }}</a>
+      <span class="muted small">{% blocktranslate count n=g.total %}{{ n }} movement{% plural %}{{ n }} movements{% endblocktranslate %}</span>
+      <a class="btn ghost small" href="{% url 'category_new' %}?parent={{ g.pk }}"><svg class="icon"><use href="#i-plus"/></svg>{% translate "Specific" %}</a>
+    </div>
+    {% if g.specific %}
+    <ul class="list">
+      {% for c in g.specific %}
+      <li class="row clickable">
+        <span class="cat-icon">{{ c.display_icon }}</span>
+        <div class="main">
+          <a class="title stretched" href="{% url 'category_edit' c.pk %}">{{ c.name }}</a>
+          <div class="meta">{% if c.name != c.name_en %}{{ c.name_en }} · {% endif %}{% blocktranslate count n=c.used %}{{ n }} movement{% plural %}{{ n }} movements{% endblocktranslate %}</div>
+        </div>
+        <span class="end muted">›</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted small">{% translate "No specific categories: it cannot be chosen for a movement until you add one." %}</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

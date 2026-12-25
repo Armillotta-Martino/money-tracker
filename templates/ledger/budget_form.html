@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% if budget %}{{ budget.category.display_icon }} {{ budget.category.name }}{% else %}{% translate "New budget" %}{% endif %}</h1>
+    <div class="sub"><a href="{% url 'budgets' %}">‹ {% translate "Budgets" %}</a></div>
+  </div>
+</div>
+
+<form method="post" class="card">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="grid two">
+    {% for field in form %}
+      {% if field.field.widget.input_type != "checkbox" %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label|capfirst }}</label>{{ field }}
+        {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+        {{ field.errors }}
+      </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <div class="field">
+    <label class="switch">{{ form.carry_over }} {{ form.carry_over.label|capfirst }}</label>
+    <div class="help">{{ form.carry_over.help_text }}</div>
+  </div>
+  <p class="muted small">{% translate "Household: every movement of the category on the accounts you can see. A person: their movements, plus half of the shared ones. Transfers between own accounts never count." %}</p>
+  <button type="submit" class="btn"><svg class="icon"><use href="#i-check"/></svg>{% translate "Save" %}</button>
+</form>
+
+{% if budget %}
+<form method="post" class="card danger-zone" style="margin-top:var(--gap)"
+      onsubmit="return confirm('{% translate "Delete this budget?" as q %}{{ q|escapejs }}')">
+  {% csrf_token %}
+  <button class="btn ghost danger" name="delete" value="1">{% translate "Delete" %}</button>
+</form>
+{% endif %}
+{% endblock %}

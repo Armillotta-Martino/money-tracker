@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Assets" %}</h1>
+    <div class="sub">{% translate "Things you own that lose value every year." %}</div>
+  </div>
+  <a class="btn small" href="{% url 'asset_new' %}"><svg class="icon"><use href="#i-plus"/></svg>{% translate "Add" %}</a>
+</div>
+
+<div class="card flat">
+  <ul class="list">
+    {% for r in rows %}
+    <li class="row">
+      <span class="avatar">{% if r.asset.sold_on %}✓{% else %}📦{% endif %}</span>
+      {% if r.mine %}<a class="main" href="{% url 'asset_edit' r.asset.pk %}">{% else %}<div class="main">{% endif %}
+        <div class="title">{{ r.asset.name }}</div>
+        <div class="meta">
+          {% blocktranslate with p=r.asset.price|floatformat:"0g" c=r.asset.currency d=r.asset.purchase_date|date:"M Y" %}{{ p }} {{ c }} · bought {{ d }}{% endblocktranslate %}
+          · −{{ r.asset.first_year_rate|floatformat:"-2" }}% / −{{ r.asset.yearly_rate|floatformat:"-2" }}%
+          {% if r.asset.sold_on %} · {% translate "gone" %} {{ r.asset.sold_on|date:"M Y" }}{% endif %}
+          {% if not r.mine %} · {{ r.asset.owner.get_username }}{% endif %}
+        </div>
+      {% if r.mine %}</a>{% else %}</div>{% endif %}
+      <span class="end amount"><b>{{ r.value|floatformat:"2g" }}</b> {{ r.asset.currency }}</span>
+    </li>
+    {% empty %}
+    <li class="muted">{% translate "No assets yet." %}</li>
+    {% endfor %}
+  </ul>
+</div>
+<p class="muted small">{% translate "An asset is worth its price from the purchase month; every 1 January it loses the first-year rate the first time, then the yearly rate." %}</p>
+{% endblock %}

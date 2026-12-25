@@ -1,0 +1,242 @@
+{% extends "base.html" %}{% load i18n %}{% load columns %}
+{% block main_class %}wide{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>FIRE</h1>
+    <div class="sub">{% translate "Simulator: trading returns in two phases, bear years, savings per year and four spending scenarios." %}</div>
+  </div>
+</div>
+
+<div class="label fire-section">{% translate "Today" %}</div>
+<div class="fire-today">
+  <div class="card stat"><div class="muted small">{% translate "Net worth today" %}</div>
+    <div class="fire-big">€{{ now.net_worth|floatformat:"0g" }}</div>
+    <button type="button" class="btn ghost small" id="use-nw" data-value="{{ now.net_worth|floatformat:'0' }}">{% translate "Use as starting capital" %}</button></div>
+  <div class="card stat"><div class="muted small">{% translate "Spending, last 12 months" %}</div>
+    <div class="fire-big">€{{ now.monthly_spending|floatformat:"0g" }}<span class="muted small">/{% translate "month" %}</span></div>
+    <div class="muted small">€{{ now.yearly_spending|floatformat:"0g" }}/{% translate "year" %}{% if now.real_wr %} · {% blocktranslate with r=now.real_wr|floatformat:1 %}{{ r }}% of the net worth{% endblocktranslate %}{% endif %}</div>
+    {% if now.yearly_work_taxes %}<div class="muted small" title="{% translate 'Paid in the work tax payment categories (Work taxes settings): paid while working, so not spending in FIRE. They still come off the monthly savings.' %}">{% blocktranslate with t=now.monthly_work_taxes|floatformat:"0g" %}Work taxes left out: €{{ t }}/month{% endblocktranslate %}</div>{% endif %}</div>
+  <div class="card stat"><div class="muted small">{% translate "Net worth growth" %}</div>
+    <div class="fire-big {% if now.monthly_growth < 0 %}neg{% else %}pos{% endif %}">{% if now.monthly_growth >= 0 %}+{% endif %}€{{ now.monthly_growth|floatformat:"0g" }}<span class="muted small">/{% translate "month" %}</span></div>
+    <div class="muted small">{% translate "average of the last 12 months" %}</div></div>
+  <div class="card stat"><div class="muted small">{% blocktranslate with wr=now.wr_pct|floatformat:"-2" %}What your money pays today (at {{ wr }}%){% endblocktranslate %}</div>
+    <div class="fire-big">€{{ now.monthly_allowance|floatformat:"0g" }}<span class="muted small">/{% translate "month" %}</span></div>
+    {% if now.years_of_spending %}<div class="muted small">{% blocktranslate with y=now.years_of_spending|floatformat:1 %}{{ y }} years of your spending{% endblocktranslate %}</div>{% endif %}</div>
+</div>
+
+<div class="card flat fire-progress">
+  {% for pl in now.plans %}
+  <div class="fire-prog-row" {% if pl.color %}style="--sc:{{ pl.color }}"{% endif %}>
+    <div class="fire-prog-head">
+      <strong>{% if pl.label == "current" %}{% translate "Your current spending" %}{% else %}{% blocktranslate with n=forloop.counter0 %}Scenario {{ n }}{% endblocktranslate %}{% endif %}</strong>
+      <span class="muted small">€{{ pl.monthly_spend|floatformat:"0g" }}/{% translate "month" %} · {% translate "threshold" %} {% if pl.progress is None %}–{% else %}€{{ pl.threshold|floatformat:"0g" }}{% endif %}</span>
+      <span class="fire-prog-pct">{% if pl.percent is None %}–{% else %}{{ pl.percent|floatformat:1 }}%{% endif %}</span>
+    </div>
+    <div class="fire-prog-bar"><span style="width:{{ pl.bar }}%"></span></div>
+    <div class="muted small">
+      {% if pl.progress is None %}{% translate "No threshold (spending or withdrawal rate is 0)." %}
+      {% elif pl.months_left == 0 %}{% translate "Reached!" %}
+      {% elif pl.months_left is None %}{% translate "Not reachable at this pace: the net worth is not growing." %}
+      {% elif pl.months_left > 600 %}{% translate "More than 50 years at this pace." %}
+      {% else %}{% with yl=pl.years_left %}{% blocktranslate with y=yl.0 m=yl.1 d=pl.fire_date|date:"F Y" %}About {{ y }} years and {{ m }} months at this pace ({{ d }}).{% endblocktranslate %}{% endwith %}{% endif %}
+    </div>
+    {% if pl.progress is not None and pl.months_left != 0 %}
+    <div class="small fire-invested">
+      {% if pl.invested_months is None %}{% blocktranslate with r=now.real_return_pct|floatformat:1 s=now.monthly_savings|floatformat:"0g" %}Invested at {{ r }}% + €{{ s }}/month: more than 50 years.{% endblocktranslate %}
+      {% else %}{% with yl=pl.invested_years %}{% blocktranslate with r=now.real_return_pct|floatformat:1 s=now.monthly_savings|floatformat:"0g" y=yl.0 m=yl.1 d=pl.invested_date|date:"F Y" %}Invested at {{ r }}% + €{{ s }}/month: about {{ y }} years and {{ m }} months ({{ d }}).{% endblocktranslate %}{% endwith %}{% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+  <div class="fire-invest-set">
+    <label class="fire-row"><span class="fire-lbl">{% translate "Yearly return of the money invested" %}</span><input name="ret" form="fire-form" value="{{ v.ret }}" inputmode="decimal"><span class="u">%</span></label>
+    <label class="fire-row"><span class="fire-lbl">{% translate "Inflation" %}</span><input name="infl" form="fire-form" value="{{ v.infl }}" inputmode="decimal"><span class="u">%</span></label>
+    <button class="btn ghost small" form="fire-form" name="action" value="save">{% translate "Recalculate" %}</button>
+  </div>
+  <p class="muted small">{% blocktranslate with r=now.real_return_pct|floatformat:1 s=now.monthly_savings|floatformat:"0g" %}Own accounts, in EUR. At this pace = the net worth keeps growing as in the last 12 months (savings and returns together). Invested = all the net worth earns {{ r }}% a year above inflation, compounded, and every month you add €{{ s }} (income minus spending, average of the last 12 months); the thresholds stay in today's euros. The projection below uses your trading assumptions instead.{% endblocktranslate %}</p>
+</div>
+
+<form method="post" id="fire-form">
+  {% csrf_token %}
+  <input type="hidden" name="s" value="{{ active }}" id="fire-active">
+
+  <div class="label fire-section">{% translate "Trading" %}</div>
+  <div class="grid two">
+    <div class="card fire-group">
+      <div class="fire-group-title">{% translate "Phase 1 – aggressive (below the threshold)" %}</div>
+      <label class="fire-row"><span class="fire-lbl">{% translate "Return in a bull year" %}</span><input name="p1bull" value="{{ v.p1bull }}" inputmode="decimal"><span class="u">%</span></label>
+      <label class="fire-row"><span class="fire-lbl">{% translate "Loss in a bear year" %}</span><input name="bear" value="{{ v.bear }}" inputmode="decimal"><span class="u">%</span></label>
+      <label class="fire-row"><span class="fire-lbl">{% translate "Extra rebound after a bear year" %}</span><input name="rebound" value="{{ v.rebound }}" inputmode="decimal"><span class="u">%</span></label>
+      <label class="fire-row"><span class="fire-lbl">{% translate "Threshold for phase 2" %}</span><input name="thresh" value="{{ v.thresh }}" inputmode="decimal"><span class="u">€</span></label>
+    </div>
+    <div class="card fire-group">
+      <div class="fire-group-title">{% translate "Phase 2 – conservative (above the threshold)" %}</div>
+      <label class="fire-row"><span class="fire-lbl">{% translate "Return in a bull year" %}</span><input name="p2bull" value="{{ v.p2bull }}" inputmode="decimal"><span class="u">%</span></label>
+      <label class="fire-row"><span class="fire-lbl">{% translate "A bear year every" %}</span><input name="bearfreq" value="{{ v.bearfreq }}" inputmode="numeric"><span class="u">{% translate "years" %}</span></label>
+      <label class="fire-row"><span class="fire-lbl">{% translate "Starting capital" %}</span><input name="startcap" value="{{ v.startcap }}" inputmode="decimal"><span class="u">€</span></label>
+      <label class="fire-row"><span class="fire-lbl">{% translate "First year" %}</span><input name="startyear" value="{{ v.startyear }}" inputmode="numeric" class="fire-year"><span class="u"></span></label>
+      <label class="fire-row"><span class="fire-lbl">{% translate "Last year" %}</span><input name="endyear" value="{{ v.endyear }}" inputmode="numeric" class="fire-year"><span class="u"></span></label>
+    </div>
+  </div>
+
+  <div class="label fire-section">{% translate "Monthly savings per year" %}</div>
+  <p class="muted small">{% translate "How much you can put aside every month in each year (raises, extra costs…)." %}</p>
+  <div class="fire-savings">
+    {% for s in savings %}
+    <label class="fire-sav">
+      <span class="fire-sav-year">{{ s.year }}</span>
+      <input name="sav_{{ s.year }}" value="{{ s.value }}" inputmode="decimal" aria-label="{{ s.year }}">
+      <span class="fire-sav-bar"><span style="width:{{ s.bar }}%"></span></span>
+    </label>
+    {% endfor %}
+  </div>
+
+  <div class="label fire-section">{% translate "Monthly spending in FIRE" %}</div>
+  <div class="fire-scenarios">
+    {% for pn in panels %}
+    <div class="card fire-group" style="--sc:{{ pn.sc.color }}">
+      <div class="fire-group-title fire-sc-title">{% blocktranslate with n=forloop.counter %}Scenario {{ n }}{% endblocktranslate %}</div>
+      {% with n=forloop.counter %}
+      <label class="fire-row"><span class="fire-lbl">{% translate "Spending a month" %}</span><input name="s{{ n }}spend" value="{% cycle v.s1spend v.s2spend v.s3spend v.s4spend %}" inputmode="decimal"><span class="u">€</span></label>
+      <label class="fire-row"><span class="fire-lbl">{% translate "Withdrawal rate" %}</span><input name="s{{ n }}wr" value="{% cycle v.s1wr v.s2wr v.s3wr v.s4wr %}" inputmode="decimal"><span class="u">%</span></label>
+      <label class="fire-row"><span class="fire-lbl">{% translate "Stop working (year)" %}</span><input name="s{{ n }}stop" value="{% cycle v.s1stop v.s2stop v.s3stop v.s4stop %}" inputmode="numeric"><span class="u"></span></label>
+      {% endwith %}
+    </div>
+    {% endfor %}
+  </div>
+  <p class="muted small">{% translate "Stop working = 0: FIRE as soon as the threshold is reached. A year: you keep working until then, even if the threshold is reached earlier." %}</p>
+
+  <div class="fire-actions">
+    <button class="btn" name="action" value="save"><svg class="icon"><use href="#i-check"/></svg>{% translate "Recalculate" %}</button>
+    <button class="btn ghost" name="action" value="reset" formnovalidate
+            onclick="return confirm('{% translate "Reset every setting to the default values?" as q %}{{ q|escapejs }}')">{% translate "Reset" %}</button>
+  </div>
+</form>
+
+<div class="label fire-section">{% translate "Results per scenario" %}</div>
+<div class="fire-cards">
+  {% for pn in panels %}
+  <button type="button" class="card fire-card{% if pn.active %} active{% endif %}" data-sc="{{ pn.i }}" style="--sc:{{ pn.sc.color }}">
+    <span class="fire-card-title">{{ pn.spend }}/{% translate "month" %}</span>
+    <span class="fire-card-year">{{ pn.fire_year|default:"–" }}</span>
+    <span class="muted small">{% if pn.can_start %}{% blocktranslate with y=pn.can_start %}Possible: {{ y }}{% endblocktranslate %}{% else %}{% blocktranslate with y=end_year %}Possible: after {{ y }}{% endblocktranslate %}{% endif %}</span>
+    <span class="muted small">{% if pn.sc.stop_year %}{% blocktranslate with y=pn.sc.stop_year %}Stop: {{ y }}{% endblocktranslate %}{% else %}{% translate "Stop: automatic" %}{% endif %}</span>
+    <span class="small">{% translate "Threshold" %}: <strong>{{ pn.fire_cap }}</strong></span>
+    <span class="small">{% blocktranslate with y=end_year %}Capital {{ y }}{% endblocktranslate %}: <strong>{{ pn.final_cap }}</strong></span>
+  </button>
+  {% endfor %}
+</div>
+
+{% for pn in panels %}
+<section class="fire-panel" data-sc="{{ pn.i }}" style="--sc:{{ pn.sc.color }}"{% if not pn.active %} hidden{% endif %}>
+  <div class="card">
+    <div class="legend">
+      <span><i class="lg acc"></i>{% translate "Saving" %}</span>
+      {% if pn.chart.has_extra %}<span><i class="lg extra"></i>{% translate "Ready, still working" %}</span>{% endif %}
+      <span><i class="lg fire"></i>{% translate "FIRE" %}</span>
+      <span><i class="lg thr"></i>{% translate "Threshold" %} {{ pn.fire_cap }}</span>
+    </div>
+    <div class="chart-wrap">
+      <svg class="chart fire-chart" viewBox="0 0 {{ pn.chart.w }} {{ pn.chart.h }}" role="img" aria-label="{% translate 'Capital year by year' %}">
+        {% for t in pn.chart.ticks %}
+          <line class="grid{% if t.zero %} base{% endif %}" x1="{{ pn.chart.left }}" x2="{{ pn.chart.right }}" y1="{{ t.y }}" y2="{{ t.y }}"/>
+          <text class="tick" x="{{ pn.chart.left|add:-8 }}" y="{{ t.y }}" text-anchor="end" dominant-baseline="middle">{{ t.label }}</text>
+        {% endfor %}
+        {% if pn.chart.threshold %}<line class="fire-thr" x1="{{ pn.chart.left }}" x2="{{ pn.chart.right }}" y1="{{ pn.chart.threshold }}" y2="{{ pn.chart.threshold }}"/>{% endif %}
+        {% for d in pn.chart.acc %}<path class="fire-acc" d="{{ d }}"/>{% endfor %}
+        {% for d in pn.chart.extra %}<path class="fire-extra" d="{{ d }}"/>{% endfor %}
+        {% for d in pn.chart.fire %}<path class="fire-line" d="{{ d }}"/>{% endfor %}
+        {% for l in pn.chart.labels %}
+          <text class="month-label" x="{{ l.x }}" y="{{ pn.chart.label_y }}" text-anchor="middle">{{ l.year }}</text>
+        {% endfor %}
+        {% for h in pn.chart.hits %}
+          <g class="fire-hit"><rect x="{{ h.x }}" y="{{ pn.chart.top }}" width="{{ h.w }}" height="{{ pn.chart.bottom|add:-12 }}"/>
+            <circle cx="{{ h.cx }}" cy="{{ h.cy }}" r="3.5"/><title>{{ h.year }}: {{ h.value }}</title></g>
+        {% endfor %}
+      </svg>
+    </div>
+  </div>
+
+  <div class="label fire-section">{% blocktranslate with s=pn.spend wr=pn.wr t=pn.fire_cap %}Year by year – {{ s }}/month · withdrawal rate {{ wr }}% · threshold {{ t }}{% endblocktranslate %}{% if pn.sc.stop_year %} · {% blocktranslate with y=pn.sc.stop_year %}stop {{ y }}{% endblocktranslate %}{% endif %}</div>
+  {% with nr=pn.i|stringformat:"d" %}{% column_picker "fire" query="s="|add:nr nr=nr %}{% endwith %}{% columns_of "fire" as cols %}
+<div class="card flat table-card">
+    <div class="table-scroll">
+      <table class="recap fire-table">
+        <thead><tr>
+          <th class="sticky">{% translate "Year" %}</th>
+          {% if cols.phase %}<th>{% translate "Phase" %}</th>{% endif %}
+          {% if cols.cycle %}<th>{% translate "Cycle" %}</th>{% endif %}
+          {% if cols.saving %}<th>{% translate "Saving/m" %}</th>{% endif %}
+          {% if cols.start %}<th>{% translate "Start capital" %}</th>{% endif %}
+          {% if cols.pnl %}<th>{% translate "P&L" %}</th>{% endif %}
+          {% if cols.pnl_pct %}<th>% {% translate "P&L" %}</th>{% endif %}
+          {% if cols.flow %}<th>{% translate "Flow" %}</th>{% endif %}
+          {% if cols.end %}<th>{% translate "End capital" %}</th>{% endif %}
+          {% if cols.withdrawal %}<th>{% translate "Withdrawal/m" %}</th>{% endif %}
+          {% if cols.state %}<th>{% translate "State" %}</th>{% endif %}
+        </tr></thead>
+        <tbody>
+        {% for row in pn.rows %}{% with r=row.r %}
+          <tr class="{% if r.in_fire %}fire-in{% elif r.is_phase2 %}fire-p2{% endif %}{% if row.alt %} alt{% endif %}{% if r.is_stop_row %} fire-stop{% endif %}">
+            <th class="sticky">{{ r.year }}{% if r.is_fire_start %} <span class="fire-badge">▶ FIRE</span>{% endif %}{% if r.is_stop_row and not r.in_fire %} <span class="fire-badge stop">✋</span>{% endif %}{% if row.can_badge %} <span class="fire-badge can">✓</span>{% endif %}</th>
+            {% if cols.phase %}<td><span class="badge {% if r.is_phase2 %}ph2{% else %}ph1{% endif %}">{% if r.is_phase2 %}F2{% else %}F1{% endif %}</span></td>{% endif %}
+            {% if cols.cycle %}<td><span class="badge cyc-{{ row.cycle }}">{% if row.cycle == "bear" %}bear{% elif row.cycle == "rebound" %}{% translate "rebound" %}{% else %}bull{% endif %}</span></td>{% endif %}
+            {% if cols.saving %}<td class="amount {% if r.in_fire %}muted{% else %}pos{% endif %}" title="{{ row.saving_year }}/{% translate 'year' %}">{% if r.in_fire %}–{% else %}€{{ row.monthly }}/m{% endif %}</td>{% endif %}
+            {% if cols.start %}<td class="amount" title="{{ row.cap_exact }}">{{ row.cap }}</td>{% endif %}
+            {% if cols.pnl %}<td class="amount {% if r.pct_pnl >= 0 %}pos{% else %}neg{% endif %}" title="{{ row.pnl_exact }}">{{ row.pnl }}</td>{% endif %}
+            {% if cols.pnl_pct %}<td class="amount {% if r.pct_pnl >= 0 %}pos{% else %}neg{% endif %}">{% if r.pct_pnl >= 0 %}+{% endif %}{{ r.pct_pnl }}%</td>{% endif %}
+            {% if cols.flow %}<td class="amount {% if r.flow < 0 %}neg{% else %}pos{% endif %}" title="{{ row.flow_exact }} ({{ row.flow_month }}/m)">{{ row.flow }}</td>{% endif %}
+            {% if cols.end %}<td class="amount strong" title="{{ row.cap_end_exact }}">{{ row.cap_end }}</td>{% endif %}
+            {% if cols.withdrawal %}<td class="amount {% if r.in_fire %}fire-sc{% else %}muted{% endif %}" title="{{ row.withdraw_exact }}/m · {{ row.withdraw_year }}/{% translate 'year' %}">{{ row.withdraw }}</td>{% endif %}
+            {% if cols.state %}<td>{% if row.state == "fire" %}<strong class="fire-sc">FIRE</strong>{% elif row.state == "ready" %}<span class="muted small">{% translate "ready to stop" %}</span>{% else %}<span class="muted small">{% translate "saving" %}</span>{% endif %}</td>{% endif %}
+          </tr>
+        {% endwith %}{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="muted small fire-note">
+    {% blocktranslate with y=pn.yearly_spend wr=pn.wr t=pn.fire_cap %}FIRE threshold = {{ y }}/year ÷ {{ wr }}% = {{ t }}.{% endblocktranslate %}
+    {% if pn.can_start %}{% blocktranslate with y=pn.can_start %}Threshold reached in {{ y }}.{% endblocktranslate %}{% else %}{% translate "Threshold not reached." %}{% endif %}
+    {% if pn.sc.stop_year %}{% blocktranslate with y=pn.sc.stop_year %}Chosen stop of work: {{ y }}.{% endblocktranslate %}{% else %}{% translate "FIRE as soon as the threshold is reached." %}{% endif %}
+    {% blocktranslate with y=pn.last_year c=pn.final_cap %}Capital at the end of {{ y }}: {{ c }}{% endblocktranslate %} –
+    {% if pn.self_sufficient %}{% translate "the plan pays for itself." %}{% else %}{% translate "the capital is shrinking: lower the withdrawal rate or the spending." %}{% endif %}
+  </p>
+</section>
+{% endfor %}
+
+<script>
+(function () {
+  var form = document.getElementById("fire-form");
+  var activeInput = document.getElementById("fire-active");
+  // A new first / last year rebuilds the savings grid: save and recalculate.
+  form.querySelectorAll(".fire-year").forEach(function (el) {
+    el.addEventListener("change", function () { form.requestSubmit(form.querySelector("[value=save]")); });
+  });
+  // Savings bar follows the typed value.
+  form.querySelectorAll(".fire-sav input").forEach(function (el) {
+    el.addEventListener("input", function () {
+      var v = parseFloat(el.value.replace(",", ".")) || 0;
+      el.parentNode.querySelector(".fire-sav-bar span").style.width = Math.min(v / 2000 * 100, 100) + "%";
+    });
+  });
+  // Today's net worth as the starting capital of the projection.
+  var useNw = document.getElementById("use-nw");
+  if (useNw) useNw.addEventListener("click", function () {
+    form.querySelector("[name=startcap]").value = useNw.dataset.value;
+    form.requestSubmit(form.querySelector("[value=save]"));
+  });
+  // Scenario cards switch the chart and table without reloading.
+  document.querySelectorAll(".fire-card").forEach(function (card) {
+    card.addEventListener("click", function () {
+      var i = card.dataset.sc;
+      document.querySelectorAll(".fire-card").forEach(function (c) { c.classList.toggle("active", c === card); });
+      document.querySelectorAll(".fire-panel").forEach(function (p) { p.hidden = p.dataset.sc !== i; });
+      activeInput.value = i;
+      try { history.replaceState(null, "", "?s=" + i); } catch (e) {}
+    });
+  });
+})();
+</script>
+{% endblock %}

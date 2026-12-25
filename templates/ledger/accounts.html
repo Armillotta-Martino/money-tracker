@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load i18n %}{% load money %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Accounts" %}</h1>
+    <div class="sub">{% translate "Logo, colour, order and what shows on the overview." %}</div>
+  </div>
+  {% if user.is_staff %}<a class="btn small" href="{% url 'account_new' %}"><svg class="icon"><use href="#i-plus"/></svg>{% translate "New account" %}</a>{% endif %}
+</div>
+
+<div class="card flat">
+  <ul class="list">
+    {% for r in rows %}
+    <li class="row{% if r.edit %} clickable{% endif %}{% if r.a.color %} colored{% endif %}"{% if r.a.color %} style="--acc:{{ r.a.color }}"{% endif %}>
+      {% include "ledger/_account_logo.html" with a=r.a icon="bank" %}
+      <div class="main">
+        <div class="title">{% if r.edit %}<a class="stretched" href="{% url 'account_edit' r.a.pk %}">{{ r.a.name }}</a>{% else %}{{ r.a.name }}{% endif %}</div>
+        <div class="meta">{{ r.a.get_kind_display }} · {{ r.a.currency }} · {{ r.a.visibility_short }} · {{ r.a.owner.get_username }}
+          {% if not r.a.show_on_overview %} · <span class="badge">{% translate "not on the overview" %}</span>{% endif %}
+          {% if not r.a.is_active %} · <span class="badge">{% translate "closed" %}</span>{% endif %}</div>
+      </div>
+      <span class="end amount">{{ r.balance|exact }} {{ r.a.currency }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

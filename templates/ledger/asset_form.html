@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load i18n %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% if asset %}{{ asset.name }}{% else %}{% translate "New asset" %}{% endif %}</h1>
+    <div class="sub"><a href="{% url 'assets' %}">‹ {% translate "Assets" %}</a></div>
+  </div>
+</div>
+
+<form method="post" class="card">
+  {% csrf_token %}
+  {% for field in form %}
+    <div class="field">
+      <label for="{{ field.id_for_label }}">{{ field.label|capfirst }}</label>
+      {{ field }}
+      {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+      {{ field.errors }}
+    </div>
+  {% endfor %}
+  <button type="submit" class="btn block">{% translate "Save" %}</button>
+</form>
+{% if asset %}
+<form method="post" onsubmit="return confirm('{% translate "Delete this asset?" as q %}{{ q|escapejs }}')">
+  {% csrf_token %}
+  <button type="submit" name="delete" value="1" class="btn danger block">{% translate "Delete" %}</button>
+</form>
+{% endif %}
+{% endblock %}

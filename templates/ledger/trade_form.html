@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n %}{% load money %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ trade.get_side_display }} {{ trade.quantity|exact }} {{ trade.instrument.name }}</h1>
+    <div class="sub"><a href="{% url 'trades' %}">‹ {% translate "Operations" %}</a> · {{ trade.date|date:"SHORT_DATE_FORMAT" }} · {{ trade.account.name }}</div>
+  </div>
+</div>
+<form method="post" class="card">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="grid two">
+  {% for field in form %}
+    <div class="field">
+      <label for="{{ field.id_for_label }}">{{ field.label|capfirst }}</label>
+      {{ field }}
+      {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+      {{ field.errors }}
+    </div>
+  {% endfor %}
+  </div>
+  <p class="muted small">{% translate "Open and closed trades can be changed. After saving, the trades of this instrument and account from this day on are paired again (first in, first out), and the realised P&L follows." %}</p>
+  <button type="submit" class="btn">{% translate "Save" %}</button>
+  <button type="submit" name="delete" value="1" class="btn ghost danger" formnovalidate onclick="return confirm(this.dataset.q)" data-q="{% translate 'Delete this trade?' %}">{% translate "Delete" %}</button>
+</form>
+{% endblock %}

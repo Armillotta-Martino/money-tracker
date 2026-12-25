@@ -1,0 +1,53 @@
+{% load i18n %}
+<section id="documents" class="docs-section">
+  <h2>{% translate "Bank documents" %}</h2>
+  <p class="muted small">{% translate "Statements and movements lists as the bank gave them, kept here to open from any device. They are not imported: to add the movements use Import." %}</p>
+
+  <form method="post" action="{% url 'document_upload' %}" enctype="multipart/form-data" class="card" id="doc-form">
+    {% csrf_token %}
+    <label class="dropzone" id="doc-drop" for="doc-files">
+      <svg class="icon lg"><use href="#i-upload"/></svg>
+      <span class="file" id="doc-names">{% translate "Choose or drop one or more files" %}</span>
+      <span class="small">{% translate "PDF, CSV, Excel, OFX, QIF, text or images, up to 20 MB each. Type and period are read from the file name." %}</span>
+      <input type="file" id="doc-files" name="files" multiple accept=".pdf,.csv,.xlsx,.xls,.ofx,.qif,.txt,.png,.jpg,.jpeg">
+    </label>
+    <div class="grid two" style="margin-top:16px">
+      <div class="field"><label for="doc-account">{% translate "Account" %}</label>
+        <select id="doc-account" name="account" required>
+          {% for a in accounts %}<option value="{{ a.pk }}">{{ a.name }}</option>{% endfor %}
+        </select></div>
+      <div class="field"><label for="doc-kind">{% translate "Type" %}</label>
+        <select id="doc-kind" name="kind">
+          <option value="">{% translate "From the file name" %}</option>
+          {% for value, label in doc_kinds %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+        </select></div>
+    </div>
+    <button type="submit" class="btn block"><svg class="icon"><use href="#i-upload"/></svg>{% translate "Add documents" %}</button>
+  </form>
+
+  {% for account, docs in doc_groups %}
+  <details class="card docs-group"{% if forloop.first %} open{% endif %}>
+    <summary><span class="title">{{ account.name }}</span> <span class="badge">{{ docs|length }}</span></summary>
+    <ul class="list">
+      {% for d in docs %}
+      <li class="row">
+        <svg class="icon muted"><use href="#i-file"/></svg>
+        <a class="main" href="{% url 'document_open' d.pk %}" target="_blank" rel="noopener">
+          <div class="title">{{ d.filename }}</div>
+          <div class="meta">{% if d.rows_total %}{% if d.reviewed %}<span class="badge reviewed">☑ {% translate "reviewed" %}</span>{% else %}<span class="badge">{% blocktranslate with n=d.rows_confirmed t=d.rows_total %}{{ n }}/{{ t }} confirmed{% endblocktranslate %}</span>{% endif %} {% endif %}{% with c=d.check_result %}{% if c %}{% if not c.ok %}<span class="badge">{% translate "not checkable" %}</span>{% elif c.other_account %}<span class="badge warn">{% translate "other account" %}</span>{% elif c.good %}<span class="badge accent">✓ {% translate "matches" %}</span>{% else %}<span class="badge warn">{% blocktranslate with m=c.missing e=c.extra %}{{ m }} missing · {{ e }} extra{% endblocktranslate %}</span>{% endif %} {% endif %}{% endwith %}{{ d.get_kind_display }}{% if d.period_start %} · {{ d.period_start|date:"SHORT_DATE_FORMAT" }} – {{ d.period_end|date:"SHORT_DATE_FORMAT" }}{% endif %} · {{ d.size|filesizeformat }}</div>
+        </a>
+        <div class="end doc-actions">
+          {% if d.kind != "other" %}<a class="btn small" href="{% url 'review' %}?doc={{ d.pk }}">{% translate "Review rows" %}</a>{% endif %}
+          {% if d.movements_url %}<a class="btn ghost small" href="{{ d.movements_url }}">{% translate "Movements" %}</a>{% endif %}
+          <form method="post" action="{% url 'document_delete' d.pk %}" data-q="{% blocktranslate with n=d.filename %}Delete {{ n }}?{% endblocktranslate %}" onsubmit="return confirm(this.dataset.q)">
+            {% csrf_token %}<button class="btn ghost small danger" type="submit">{% translate "Delete" %}</button>
+          </form>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% empty %}
+  <p class="muted">{% translate "No documents yet." %}</p>
+  {% endfor %}
+</section>

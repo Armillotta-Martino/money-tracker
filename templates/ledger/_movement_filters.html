@@ -1,0 +1,139 @@
+{% load i18n %}{# The filter form of Transactions and Review (ledger/movement_filters.py). Needs filters, fo, advanced, paging; with review=True: Status. #}
+{% url filters_page as list_url %}
+{% if recent_filters or saved_filters or filters_query %}
+{# Filters used last and filters saved with a name (movement_filters.shortcuts): one tap applies them. #}
+<div class="filter-shortcuts">
+  {% if saved_filters %}<div class="fs-row"><span class="fs-label">⭐ {% translate "Saved filters" %}</span>
+    {% for label, q, row in saved_filters %}<span class="chip{% if q == filters_query %} selected{% endif %}"><a href="{{ list_url }}?{{ q }}">{{ label }}</a><form method="post" action="{% url 'saved_filter' %}" class="inline">{% csrf_token %}<input type="hidden" name="page" value="{{ filters_page }}"><input type="hidden" name="id" value="{{ row.pk }}"><input type="hidden" name="query" value="{{ filters_query }}"><button class="x" name="action" value="delete" aria-label="{% translate 'Remove' %}" title="{% translate 'Remove' %}">×</button></form></span>{% endfor %}
+  </div>{% endif %}
+  {% if recent_filters %}<div class="fs-row"><span class="fs-label">🕘 {% translate "Recent" %}</span>
+    {% for label, q, row in recent_filters %}<a class="chip" href="{{ list_url }}?{{ q }}">{{ label }}</a>{% endfor %}
+  </div>{% endif %}
+  {% if filters_query and not filters_saved %}
+  <details class="fs-save">
+    <summary>⭐ {% translate "Save these filters" %}</summary>
+    <form method="post" action="{% url 'saved_filter' %}" class="fs-save-form">{% csrf_token %}
+      <input type="hidden" name="page" value="{{ filters_page }}"><input type="hidden" name="query" value="{{ filters_query }}">
+      <input type="text" name="name" maxlength="60" required placeholder="{% translate 'Name, e.g. Food this month' %}" aria-label="{% translate 'Name' %}">
+      <button class="btn small" name="action" value="save">{% translate "Save" %}</button>
+    </form>
+  </details>
+  {% endif %}
+</div>
+{% endif %}
+<form method="get" class="card filter-box" id="movement-filters">
+  {% if doc %}<input type="hidden" name="doc" value="{{ doc.pk }}">{% endif %}
+  {% if filters.month %}<input type="hidden" name="month" value="{{ filters.month }}">{% endif %}
+  <div class="search-row">
+    <input id="q" aria-label="{% translate 'Search' %}" name="q" value="{{ filters.q }}" placeholder="{% translate 'Description, shop, note…' %}" type="search">
+    <button class="btn" type="submit"><svg class="icon"><use href="#i-search"/></svg><span class="sr-only">{% translate "Search" %}</span></button>
+  </div>
+  {% include "ledger/_list_options.html" %}
+  <details class="more-filters"{% if advanced %} open{% endif %}>
+    <summary>{% translate "Filters" %}{% if advanced %} <span class="badge accent">{% translate "on" %}</span>{% endif %}</summary>
+    <div class="filter-grid">
+
+      <div class="multi-pick wide" data-name="account">
+        <div class="label">{% translate "Accounts" %}</div>
+        <div class="picked">{% for a in fo.accounts %}{% if a.pk in filters.account %}<span class="chip selected">{{ a.name }}<input type="hidden" name="account" value="{{ a.pk }}"><button type="button" class="x" aria-label="{% translate 'Remove' %}">×</button></span>{% endif %}{% endfor %}</div>
+        <select class="adder" aria-label="{% translate 'Add an account' %}">
+          <option value="">{% translate "+ Add an account (all when none)" %}</option>
+          {% for a in fo.accounts %}<option value="{{ a.pk }}">{{ a.name }} · {{ a.currency }}</option>{% endfor %}
+        </select>
+      </div>
+
+      <div class="multi-pick wide" data-name="category">
+        <div class="label">{% translate "Only these categories" %}</div>
+        <div class="picked">{% if "none" in filters.category %}<span class="chip selected">{% translate "Uncategorised" %}<input type="hidden" name="category" value="none"><button type="button" class="x" aria-label="{% translate 'Remove' %}">×</button></span>{% endif %}{% for g, children in fo.category_groups %}{% if g.pk in filters.category %}<span class="chip selected">{{ g.display_icon }} {{ g.name }} ({% translate "all" %})<input type="hidden" name="category" value="{{ g.pk }}"><button type="button" class="x" aria-label="{% translate 'Remove' %}">×</button></span>{% endif %}{% for c in children %}{% if c.pk in filters.category %}<span class="chip selected">{{ c.display_icon }} {{ c }}<input type="hidden" name="category" value="{{ c.pk }}"><button type="button" class="x" aria-label="{% translate 'Remove' %}">×</button></span>{% endif %}{% endfor %}{% endfor %}</div>
+        <select class="adder" data-options="filter-cats" aria-label="{% translate 'Add a category' %}">
+          <option value="">{% translate "+ Add a category (all when none)" %}</option>
+        </select>
+      </div>
+
+      <div class="multi-pick wide exclude" data-name="not_category">
+        <div class="label">{% translate "Leave out these categories" %}</div>
+        <div class="picked">{% if "none" in filters.not_category %}<span class="chip neg">{% translate "Uncategorised" %}<input type="hidden" name="not_category" value="none"><button type="button" class="x" aria-label="{% translate 'Remove' %}">×</button></span>{% endif %}{% for g, children in fo.category_groups %}{% if g.pk in filters.not_category %}<span class="chip neg">{{ g.display_icon }} {{ g.name }} ({% translate "all" %})<input type="hidden" name="not_category" value="{{ g.pk }}"><button type="button" class="x" aria-label="{% translate 'Remove' %}">×</button></span>{% endif %}{% for c in children %}{% if c.pk in filters.not_category %}<span class="chip neg">{{ c.display_icon }} {{ c }}<input type="hidden" name="not_category" value="{{ c.pk }}"><button type="button" class="x" aria-label="{% translate 'Remove' %}">×</button></span>{% endif %}{% endfor %}{% endfor %}</div>
+        <select class="adder" data-options="filter-cats" aria-label="{% translate 'Leave out a category' %}">
+          <option value="">{% translate "+ Leave out a category" %}</option>
+        </select>
+      </div>
+
+      {% if fo.tags or filters.tag or filters.not_tag %}
+      <div class="multi-pick wide" data-name="tag">
+        <div class="label">{% translate "Tags" %}</div>
+        <div class="picked">{% if "none" in filters.tag %}<span class="chip selected">{% translate "No tag" %}<input type="hidden" name="tag" value="none"><button type="button" class="x" aria-label="{% translate 'Remove' %}">×</button></span>{% endif %}{% for g in fo.tags %}{% if g.pk in filters.tag %}<span class="chip selected">#{{ g.name }}<input type="hidden" name="tag" value="{{ g.pk }}"><button type="button" class="x" aria-label="{% translate 'Remove' %}">×</button></span>{% endif %}{% endfor %}</div>
+        <select class="adder" data-options="filter-tags" aria-label="{% translate 'Add a tag' %}">
+          <option value="">{% translate "+ Add a tag (any of them)" %}</option>
+        </select>
+      </div>
+      <div class="multi-pick wide exclude" data-name="not_tag">
+        <div class="label">{% translate "Leave out these tags" %}</div>
+        <div class="picked">{% if "none" in filters.not_tag %}<span class="chip neg">{% translate "No tag" %}<input type="hidden" name="not_tag" value="none"><button type="button" class="x" aria-label="{% translate 'Remove' %}">×</button></span>{% endif %}{% for g in fo.tags %}{% if g.pk in filters.not_tag %}<span class="chip neg">#{{ g.name }}<input type="hidden" name="not_tag" value="{{ g.pk }}"><button type="button" class="x" aria-label="{% translate 'Remove' %}">×</button></span>{% endif %}{% endfor %}</div>
+        <select class="adder" data-options="filter-tags" aria-label="{% translate 'Leave out a tag' %}">
+          <option value="">{% translate "+ Leave out a tag" %}</option>
+        </select>
+      </div>
+      {% endif %}
+
+      <div>
+        <label for="f-min">{% translate "Amount from" %}</label>
+        <input id="f-min" name="min" type="text" inputmode="decimal" value="{{ filters.min }}" placeholder="0">
+      </div>
+      <div>
+        <label for="f-max">{% translate "Amount up to" %}</label>
+        <input id="f-max" name="max" type="text" inputmode="decimal" value="{{ filters.max }}" placeholder="∞">
+      </div>
+      <div>
+        <label for="f-currency">{% translate "Currency" %}</label>
+        <select id="f-currency" name="currency">
+          <option value="">{% translate "All" %}</option>
+          {% for c in fo.currencies %}<option value="{{ c }}" {% if filters.currency == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="help wide">{% translate "Amounts without sign, in the account's currency: from 500 finds −500 and +500. Choose a currency to compare like with like." %}</div>
+
+      <div>
+        <label for="f-type">{% translate "Type" %}</label>
+        <select id="f-type" name="type">
+          <option value="">{% translate "All" %}</option>
+          <option value="out" {% if filters.type == "out" %}selected{% endif %}>{% translate "Expense" %}</option>
+          <option value="in" {% if filters.type == "in" %}selected{% endif %}>{% translate "Income" %}</option>
+          <option value="transfer" {% if filters.type == "transfer" %}selected{% endif %}>{% translate "Transfers" %}</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-who">{% translate "Who spent it" %}</label>
+        <select id="f-who" name="who">
+          <option value="">{% translate "Everyone" %}</option>
+          {% for value, name in fo.people %}<option value="{{ value }}" {% if filters.who == value %}selected{% endif %}>{{ name }}</option>{% endfor %}
+          <option value="shared" {% if filters.who == "shared" %}selected{% endif %}>{% translate "Shared" %}</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-origin">{% translate "Added by" %}</label>
+        <select id="f-origin" name="origin">
+          <option value="">{% translate "All" %}</option>
+          <option value="imported" {% if filters.origin == "imported" %}selected{% endif %}>{% translate "Statement import" %}</option>
+          <option value="hand" {% if filters.origin == "hand" %}selected{% endif %}>{% translate "Typed in the app" %}</option>
+          <option value="sheets" {% if filters.origin == "sheets" %}selected{% endif %}>{% translate "Google Sheets history" %}</option>
+        </select>
+      </div>
+      {% if review %}
+      <div>
+        <label for="f-status">{% translate "Status" %}</label>
+        <select id="f-status" name="status">
+          <option value="">{% translate "All" %}</option>
+          <option value="todo" {% if filters.status == "todo" %}selected{% endif %}>{% translate "To check" %}</option>
+          <option value="done" {% if filters.status == "done" %}selected{% endif %}>{% translate "Confirmed" %}</option>
+        </select>
+      </div>
+      {% endif %}
+      <div><label for="f-from">{% translate "From" %}</label><input id="f-from" name="date_from" type="date" value="{{ filters.date_from }}"></div>
+      <div><label for="f-to">{% translate "To" %}</label><input id="f-to" name="date_to" type="date" value="{{ filters.date_to }}"></div>
+      <div class="check-filter"><label class="switch"><input type="checkbox" name="note" value="yes"{% if filters.note %} checked{% endif %}> {% translate "Only with a note" %}</label></div>
+    </div>
+    <div class="filter-actions"><button class="btn small" type="submit">{% translate "Apply" %}</button> <a class="btn ghost small" href="{{ clear_url }}{% if doc %}?doc={{ doc.pk }}{% endif %}">{% translate "Clear" %}</a></div>
+  </details>
+  <template id="filter-tags"><option value="none">{% translate "No tag" %}</option>{% for g in fo.tags %}<option value="{{ g.pk }}" data-label="#{{ g.name }}">#{{ g.name }}</option>{% endfor %}</template>
+  <template id="filter-cats"><option value="none">{% translate "Uncategorised" %}</option>{% for g, children in fo.category_groups %}<optgroup label="{{ g.display_icon }} {{ g.name }}"><option value="{{ g.pk }}" data-label="{{ g.display_icon }} {{ g.name }} ({% translate 'all' %})">{{ g.display_icon }} {{ g.name }} ({% translate "all" %})</option>{% for c in children %}<option value="{{ c.pk }}" data-label="{{ c.display_icon }} {{ c }}">{{ c.display_icon }} {{ c.name }}</option>{% endfor %}</optgroup>{% endfor %}</template>
+</form>

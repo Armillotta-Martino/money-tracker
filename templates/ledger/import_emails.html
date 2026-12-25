@@ -1,0 +1,90 @@
+{% extends "base.html" %}{% load i18n %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Bank emails" %}</h1>
+    <div class="sub">{% translate "Thai statements often say only “PMT. PROMPTPAY mPhone”. The email the bank sends for each payment says who was paid and at what time: this fills them in." %}</div>
+  </div>
+</div>
+<p class="small"><a href="{% url 'imports' %}">‹ {% translate "Import" %}</a></p>
+
+<div class="card">
+  <ol class="small steps">
+    <li>{% blocktranslate %}Export your mail from Gmail with Google Takeout (Mail, <em>.mbox</em>).{% endblocktranslate %}</li>
+    <li>{% translate "On your computer, in the app's folder, run:" %}<br><code>python scripts/read_bank_emails.py "path/to/the.mbox"</code><br>
+      <span class="muted">{% translate "It keeps only the Bangkok Bank and KBank payment emails and writes bank_emails.json (about 1 MB). The rest of your mail stays on your computer." %}</span></li>
+    <li>{% translate "Upload bank_emails.json here." %}</li>
+  </ol>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="file" name="file" accept=".json,application/json" required aria-label="{% translate 'Bank emails file' %}">
+    <button type="submit" class="btn"><svg class="icon"><use href="#i-upload"/></svg>{% translate "Preview" %}</button>
+  </form>
+  <p class="muted small">{% translate "Each email is matched to its movement by account, day and amount (and the time, when the statement has it). You see what would change before anything is saved. Only the payee and the time are filled in, and only where missing: amounts, dates, categories and confirmations are not touched. Nothing is added, except the emails of a period with no statement, and only if you tick it. Uploading the same file again changes nothing." %}</p>
+</div>
+
+{% if result %}
+<h2 id="preview">{% translate "Check before filling in" %}</h2>
+<form method="post" class="card flat">
+  {% csrf_token %}
+  {% if result.changes or not result.gaps %}<p>{% blocktranslate with p=result.payees t=result.times n=result.changes|length %}{{ n }} movements would change: {{ p }} get the payee, {{ t }} the time. Nothing is saved until you press Fill in; tick “Leave out” on the ones that look wrong.{% endblocktranslate %}</p>{% endif %}
+  {% if other_accounts %}<p class="muted small">{% translate "Accounts not in the app (left out)" %}: {% for acct, n in other_accounts %}{{ acct }} ({{ n }}){% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  {% if result.changes or result.gaps %}
+  <div class="grid two"><button type="submit" name="confirm" class="btn block"><svg class="icon"><use href="#i-check"/></svg>{% translate "Fill in" %}</button>
+    <button type="submit" name="cancel" class="btn ghost block" formnovalidate>{% translate "Cancel" %}</button></div>
+  {% endif %}
+  {% for g in result.gaps %}
+  <div class="card flat emails-gap">
+    <label class="check"><input type="checkbox" name="fill" value="{{ g.key }}">
+      <strong>{% blocktranslate with a=g.account.name s=g.start|date:"SHORT_DATE_FORMAT" e=g.end|date:"SHORT_DATE_FORMAT" n=g.emails|length %}{{ a }}, {{ s }} – {{ e }}: no statement. Add the {{ n }} movements of these emails{% endblocktranslate %}</strong></label>
+    <p class="muted small">{% translate "They come in unconfirmed, with the payee and the time, without a category. Check them on Review. If the statement of these days is imported later, it matches them." %}</p>
+    <table class="table small">
+      <tr><td class="left">{% blocktranslate with d=g.day_before|date:"SHORT_DATE_FORMAT" %}Balance at the end of {{ d }} (the app){% endblocktranslate %}</td><td class="num nowrap">{{ g.before|floatformat:"2g" }}</td></tr>
+      <tr><td class="left">{% translate "Money in, in the emails" %}</td><td class="num nowrap">{{ g.money_in|floatformat:"2g" }}</td></tr>
+      <tr><td class="left">{% translate "Money out, in the emails" %}</td><td class="num nowrap">{{ g.money_out|floatformat:"2g" }}</td></tr>
+      {% if g.existing %}<tr><td class="left">{% translate "Already in the app in these days" %}</td><td class="num nowrap">{{ g.existing|floatformat:"2g" }}</td></tr>{% endif %}
+      {% if g.after is not None %}
+      <tr><td class="left">{% blocktranslate with d=g.day_after|date:"SHORT_DATE_FORMAT" %}Balance at the start of {{ d }} (statement){% endblocktranslate %}</td><td class="num nowrap">{{ g.after|floatformat:"2g" }}</td></tr>
+      <tr class="total"><td class="left">{% blocktranslate with d=g.end|date:"SHORT_DATE_FORMAT" %}<strong>Not in the emails</strong>: one more movement on {{ d }}, so the balance matches the statement{% endblocktranslate %}</td><td class="num nowrap"><strong>{{ g.difference|floatformat:"2g" }}</strong></td></tr>
+      {% else %}
+      <tr><td class="left muted" colspan="2">{% translate "The next statement prints no opening balance: the difference can't be worked out, so only the emails are added." %}</td></tr>
+      {% endif %}
+    </table>
+    <details><summary>{% blocktranslate count n=g.emails|length %}Show the {{ n }} movement{% plural %}Show the {{ n }} movements{% endblocktranslate %}</summary>
+      <table class="table small">
+        {% for e in g.emails %}<tr><td class="left nowrap">{{ e.day|date:"SHORT_DATE_FORMAT" }}{% if e.at %} {{ e.at|time:"H:i" }}{% endif %}</td><td class="num nowrap">{{ e.amount|floatformat:"2g" }}</td><td class="left">{{ e.payee|default:"—" }}</td><td class="left muted">{{ e.kind }}</td></tr>{% endfor %}
+      </table>
+    </details>
+  </div>
+  {% endfor %}
+  {% if result.changes %}
+  <div class="table-wrap"><table class="table small emails-preview">
+    <thead><tr><th class="nowrap">{% translate "Leave out" %}</th><th class="left">{% translate "Date" %}</th><th class="num nowrap">{% translate "Amount" %}</th><th class="left">{% translate "Now" %}</th><th class="left">{% translate "From the email" %}</th></tr></thead>
+    <tbody>
+    {% for c in result.changes %}{% ifchanged c.tx.account_id c.tx.date.month %}<tr class="group"><td colspan="5">{{ c.tx.account.name }} · {{ c.tx.date|date:"F Y" }}</td></tr>{% endifchanged %}
+      <tr><td><input type="checkbox" name="skip" value="{{ c.tx.pk }}" aria-label="{% translate 'Leave out' %}"></td>
+        <td class="left nowrap"><a href="{% url 'transaction_edit' c.tx.pk %}" target="_blank" rel="noopener">{{ c.tx.date|date:"SHORT_DATE_FORMAT" }}</a>{% if c.tx.time %} {{ c.tx.time|time:"H:i" }}{% endif %}</td>
+        <td class="num nowrap">{{ c.tx.amount|floatformat:"2g" }}</td>
+        <td class="left muted">{{ c.tx.description|default:c.tx.bank_description|truncatechars:40 }}{% if c.tx.category %} · {{ c.tx.category.name }}{% endif %}</td>
+        <td class="left">{% if c.payee %}<strong>{{ c.payee }}</strong>{% endif %}{% if c.at %} <span class="muted">{{ c.at|time:"H:i" }}</span>{% endif %}</td></tr>
+    {% endfor %}
+    </tbody></table></div>
+  <div class="grid two"><button type="submit" name="confirm" class="btn block"><svg class="icon"><use href="#i-check"/></svg>{% translate "Fill in" %}</button>
+    <button type="submit" name="cancel" class="btn ghost block" formnovalidate>{% translate "Cancel" %}</button></div>
+  {% elif not result.gaps %}<p class="muted">{% translate "Nothing to fill in: every movement these emails are about already has its payee and time." %}</p>{% endif %}
+</form>
+{% if result.unmatched %}
+<h2>{% blocktranslate count n=result.unmatched|length %}{{ n }} email with no movement{% plural %}{{ n }} emails with no movement{% endblocktranslate %}</h2>
+<p class="muted small">{% translate "Usually a period whose statement is not imported yet. Import the statement and upload the emails again." %}</p>
+<div class="card flat" style="padding:4px 14px">
+  <ul class="list">{% for name_month, n in unmatched_by_month %}<li>{{ name_month.0 }} · {{ name_month.1 }}: {{ n }}</li>{% endfor %}</ul>
+</div>
+<details class="card flat"><summary>{% translate "Show them" %}{% if result.unmatched|length > unmatched|length %} ({% blocktranslate with n=unmatched|length %}the first {{ n }}{% endblocktranslate %}){% endif %}</summary>
+  <table class="table small">
+    {% for account, e in unmatched %}<tr><td>{{ account.name }}</td><td>{{ e.day|date:"SHORT_DATE_FORMAT" }}{% if e.at %} {{ e.at|time:"H:i" }}{% endif %}</td><td class="num">{{ e.amount }}</td><td>{{ e.payee|default:"—" }}</td></tr>{% endfor %}
+  </table>
+</details>
+{% endif %}
+{% endif %}
+{% endblock %}

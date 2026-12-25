@@ -1,0 +1,263 @@
+{% extends "base.html" %}{% load i18n %}{% load columns %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Reports" %}</h1>
+  </div>
+  <form method="get" class="report-options" id="report-options">
+    <input type="hidden" name="year" value="{{ year }}">
+    <input type="hidden" name="month" value="{{ month }}">
+    <select name="currency" aria-label="{% translate 'Currency' %}" onchange="this.form.submit()">
+      {% for c in currencies %}<option {% if c == target %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+    {% if show_scope %}
+    <select name="scope" aria-label="{% translate 'Accounts' %}" onchange="this.form.submit()">
+      <option value="mine" {% if scope == "mine" %}selected{% endif %}>{% translate "My accounts" %}</option>
+      <option value="all" {% if scope == "all" %}selected{% endif %}>{% translate "All accounts" %}</option>
+    </select>
+    {% endif %}
+    <noscript><button class="btn small">{% translate "Show" %}</button></noscript>
+  </form>
+</div>
+
+<div class="year-nav big">
+      {% if prev_year %}<a class="btn ghost" href="?year={{ prev_year }}&month={{ month }}&currency={{ target }}&scope={{ scope }}" aria-label="{% translate 'Previous year' %}">‹</a>{% else %}<span class="btn ghost" aria-hidden="true" style="visibility:hidden">‹</span>{% endif %}
+      <b>{{ year }}</b>
+      {% if next_year %}<a class="btn ghost" href="?year={{ next_year }}&month={{ month }}&currency={{ target }}&scope={{ scope }}" aria-label="{% translate 'Next year' %}">›</a>{% else %}<span class="btn ghost" aria-hidden="true" style="visibility:hidden">›</span>{% endif %}
+    </div>
+
+{% if rep.missing_rates %}
+<div class="alert warning"><svg class="icon"><use href="#i-alert"/></svg>
+  <div>{% blocktranslate with c=rep.missing_rates|join:", " %}No exchange rate yet for {{ c }}: those amounts are not in the totals.{% endblocktranslate %}</div></div>
+{% endif %}
+
+{% if uncategorised_n %}
+<a class="alert warning" href="{% url 'transactions' %}?category=none&amp;date_from={{ year }}-01-01&amp;date_to={{ year }}-12-31">
+  <svg class="icon"><use href="#i-alert"/></svg>
+  <div>{% blocktranslate count n=uncategorised_n %}{{ n }} transaction of this year has no category: give it one to see it in the right place.{% plural %}{{ n }} transactions of this year have no category: give them one to see them in the right place.{% endblocktranslate %}</div>
+</a>
+{% endif %}
+
+<div class="stats" style="margin-bottom:var(--gap)">
+  <div class="stat"><div class="k">{% translate "Income" %}</div><div class="v amount pos">+{{ rep.total_income|floatformat:"0g" }}</div></div>
+  <div class="stat"><div class="k">{% translate "Spending" %}</div><div class="v amount">−{{ rep.total_expenses|floatformat:"0g" }}</div></div>
+  <div class="stat"><div class="k">{% translate "Saved" %}</div><div class="v amount {% if year_net < 0 %}neg{% else %}pos{% endif %}">{{ year_net|floatformat:"0g" }}</div></div>
+  <div class="stat"><div class="k">{% translate "Spending per month" %}</div><div class="v amount">{{ avg_spending|floatformat:"0g" }}</div></div>
+</div>
+
+<div class="card">
+  <div class="card-title">
+    <div>
+      <div class="label">{% translate "Spending by category" %}</div>
+      <div class="muted small">{% blocktranslate %}In {{ target }}. Tap a month to see its details.{% endblocktranslate %}</div>
+    </div>
+  </div>
+  <ul class="legend">
+    {% for item in chart.legend %}
+      <li><span class="swatch s-{{ item.slot }}"></span>{% if item.slot == "other" %}{% translate "Other" %}{% else %}{{ item.name }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+  <div class="chart-wrap">
+    <svg class="chart" viewBox="0 0 {{ chart.w }} {{ chart.h }}" role="img" aria-label="{% translate 'Spending by category, month by month' %}">
+      {% for t in chart.ticks %}
+        <line class="grid{% if forloop.first %} base{% endif %}" x1="{{ chart.left }}" x2="{{ chart.right }}" y1="{{ t.y }}" y2="{{ t.y }}"/>
+        <text class="tick" x="{{ chart.left|add:-8 }}" y="{{ t.y }}" text-anchor="end" dominant-baseline="middle">{{ t.value|floatformat:"0g" }}</text>
+      {% endfor %}
+      {% for bar in chart.bars %}
+        <a href="?year={{ year }}&amp;month={{ bar.month }}&amp;currency={{ target }}&amp;scope={{ scope }}#month" class="bar-link{% if bar.month == month %} current{% endif %}">
+          <rect class="band" x="{{ bar.x }}" y="4" width="{{ bar.width }}" height="{{ chart.band_h }}" rx="6"
+                data-tip="{{ bar.month }}" />
+          {% for s in bar.segments %}
+            <rect class="seg s-{{ s.slot }}" x="{{ bar.x }}" y="{{ s.y }}" width="{{ bar.width }}" height="{{ s.height }}" rx="3"
+                  data-tip="{{ s.label }}: {{ s.value|floatformat:'2g' }} {{ target }}"><title>{{ s.label }}: {{ s.value|floatformat:"2g" }} {{ target }}</title></rect>
+          {% endfor %}
+          <text class="month-label" x="{{ bar.label_x }}" y="{{ chart.label_y }}" text-anchor="middle">{% for mo in months %}{% if mo.n == bar.month %}{{ mo.date|date:"M" }}{% endif %}{% endfor %}</text>
+        </a>
+      {% endfor %}
+    </svg>
+    <div class="tooltip" id="chart-tip" hidden></div>
+  </div>
+</div>
+
+<h2 id="month">{{ month_date|date:"F Y" }}</h2>
+<nav class="month-chips" aria-label="{% translate 'Month' %}">
+  {% for mo in months %}
+    {% if mo.future %}<span class="chip future" aria-disabled="true">{{ mo.date|date:"M" }}</span>
+    {% else %}<a class="chip{% if mo.n == month %} selected{% endif %}" href="?year={{ year }}&amp;month={{ mo.n }}&amp;currency={{ target }}&amp;scope={{ scope }}#month"{% if mo.n == month %} aria-current="true"{% endif %}>{{ mo.date|date:"M" }}</a>{% endif %}
+  {% endfor %}
+</nav>
+
+<div class="card">
+  <div class="month-totals">
+    <div><div class="k">{% translate "Income" %}</div><div class="v amount{% if month_income %} pos{% endif %}">{% if month_income %}+{{ month_income|floatformat:"2g" }}{% else %}0{% endif %}</div></div>
+    <div><div class="k">{% translate "Spending" %}</div><div class="v amount">{% if month_expenses %}−{{ month_expenses|floatformat:"2g" }}{% else %}0{% endif %}</div></div>
+    <div><div class="k">{% translate "Saved" %}</div><div class="v amount {% if month_net < 0 %}neg{% elif month_net > 0 %}pos{% endif %}">{% if month_net %}{{ month_net|floatformat:"2g" }}{% else %}0{% endif %}</div></div>
+  </div>
+  <div class="card-title by-cat"><div class="label">{% translate "By category" %}</div>
+    <span class="muted small">{% translate "Tap a category to see only its movements." %}</span></div>
+  {% if month_rows %}
+  <ul class="cat-bars">
+    {% for r in month_rows %}
+    {% if r.line.category %}{% with key=r.line.category.pk|stringformat:"s" %}
+    <li class="{% if cat == key %}selected{% elif open_cat == key %}open{% endif %}" id="cat-{{ key }}">
+      <a class="cat-filter" href="?year={{ year }}&amp;month={{ month }}&amp;currency={{ target }}&amp;scope={{ scope }}{% if cat != key %}&amp;cat={{ key }}{% endif %}">
+        <span class="avatar sm">{{ r.line.category.display_icon }}</span>
+        <span class="cat-main">
+          <span class="cat-head"><span class="name">{{ r.line.category.name }}</span>
+            <span class="amount"><b>{{ r.value|floatformat:"2g" }}</b> <span class="muted small">{{ r.share }}%</span></span></span>
+          <span class="track"><span class="fill s-{{ r.slot }}" style="width:{{ r.pct }}%"></span></span>
+          <span class="muted small">{% blocktranslate with a=r.average|floatformat:"0g" %}Average {{ a }} per month{% endblocktranslate %}{% if r.value > r.average and r.average > 0 %} · <span class="over">{% translate "above average" %}</span>{% endif %}</span>
+        </span>
+      </a>
+      {% if open_cat == key %}
+      {% if r.children %}<ul class="sub-list">{% for c, v in r.children %}{% with ckey=c.category.pk|stringformat:"s" %}
+        <li{% if cat == ckey %} class="selected"{% endif %}><a class="cat-filter" href="?year={{ year }}&amp;month={{ month }}&amp;currency={{ target }}&amp;scope={{ scope }}&amp;cat={% if cat == ckey %}{{ key }}{% else %}{{ ckey }}{% endif %}"><span>{{ c.category.name }}</span><span class="amount">{{ v|floatformat:"2g" }}</span></a></li>
+      {% endwith %}{% endfor %}</ul>{% endif %}
+      <a class="see-panels small" href="#panels">{% translate "See its movements" %} ↓</a>
+      {% endif %}
+    </li>
+    {% endwith %}{% else %}
+    <li class="{% if cat == 'none' %}selected{% endif %}" id="cat-none">
+      <a class="cat-filter" href="?year={{ year }}&amp;month={{ month }}&amp;currency={{ target }}&amp;scope={{ scope }}{% if cat != 'none' %}&amp;cat=none{% endif %}">
+        <span class="avatar sm">?</span>
+        <span class="cat-main"><span class="cat-head"><span class="name">{% translate "Uncategorised" %}</span>
+          <span class="amount"><b>{{ r.value|floatformat:"2g" }}</b> <span class="muted small">{{ r.share }}%</span></span></span>
+          <span class="track"><span class="fill s-{{ r.slot }}" style="width:{{ r.pct }}%"></span></span></span>
+      </a>
+      {% if cat == "none" %}<a class="see-panels small" href="#panels">{% translate "See its movements" %} ↓</a>{% endif %}
+    </li>
+    {% endif %}
+    {% endfor %}
+  </ul>
+  {% else %}
+    <p class="muted">{% translate "No spending this month." %}</p>
+  {% endif %}
+  {% if earned %}
+  <div class="label" style="margin-top:14px">{% translate "Money in" %}</div>
+  <ul class="list">
+    {% for line, v in earned %}{% if line.category %}{% with key=line.category.pk|stringformat:"s" %}
+    <li class="row clickable{% if cat == key %} selected{% endif %}">
+      <span class="avatar sm">{{ line.category.display_icon }}</span>
+      <a class="main title stretched cat-filter" href="?year={{ year }}&amp;month={{ month }}&amp;currency={{ target }}&amp;scope={{ scope }}{% if cat != key %}&amp;cat={{ key }}{% endif %}">{{ line.category.name }}</a>
+      <span class="end amount pos">+{{ v|floatformat:"2g" }}</span>
+    </li>{% endwith %}{% endif %}{% endfor %}
+  </ul>
+  {% endif %}
+</div>
+
+<div id="panels"></div>
+{% if selected or cat == "none" %}
+<div class="chips"><a class="chip selected cat-filter" href="?year={{ year }}&amp;month={{ month }}&amp;currency={{ target }}&amp;scope={{ scope }}">{% if selected %}{{ selected.display_icon }} {{ selected.name }}{% else %}{% translate "Uncategorised" %}{% endif %} ✕</a></div>
+{% endif %}
+
+<div class="grid two">
+  {% for kind, rows, more, total in panels %}
+  <div class="card">
+    <div class="card-title">
+      <div class="label">{% if kind == "in" %}{% translate "Income" %}{% else %}{% translate "Expenses" %}{% endif %}</div>
+      <span class="amount {% if kind == 'in' and total %}pos{% endif %}">{% if total %}{% if kind == "in" %}+{% else %}−{% endif %}{{ total|floatformat:"2g" }} {{ target }}{% else %}–{% endif %}</span>
+    </div>
+    {% if rows %}
+    <ul class="list">{% for t, v in rows %}{% include "ledger/_tx_row.html" with show_date=True %}{% endfor %}</ul>
+    {% if more %}<p class="muted small">{% blocktranslate count n=more %}and {{ n }} more{% plural %}and {{ n }} more{% endblocktranslate %}</p>{% endif %}
+    {% else %}<p class="muted">{% translate "Nothing this month." %}</p>{% endif %}
+    <a class="btn ghost small" href="{% url 'transactions' %}?month={{ month_key }}&amp;type={{ kind }}{% if cat %}&amp;category={{ cat }}{% endif %}">{% translate "See the movements" %} ›</a>
+  </div>
+  {% endfor %}
+</div>
+
+<h2>{% blocktranslate %}Year {{ year }} by category{% endblocktranslate %}</h2>
+{% column_picker "reports_year" %}{% columns_of "reports_year" as cols %}
+<div class="card flat table-card">
+  <div class="table-scroll">
+    <table class="recap">
+      <thead>
+        <tr>
+          <th class="sticky">{% translate "Category" %}</th>
+          {% if cols.months %}{% for mo in months %}<th class="{% if mo.n == month %}current{% endif %}">{% if mo.future %}{{ mo.date|date:"M" }}{% else %}<a href="?year={{ year }}&amp;month={{ mo.n }}&amp;currency={{ target }}&amp;scope={{ scope }}#month">{{ mo.date|date:"M" }}</a>{% endif %}</th>{% endfor %}{% endif %}
+          {% if cols.total %}<th>{% translate "Total" %}</th>{% endif %}
+          {% if cols.average %}<th>{% translate "Average" %}</th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for line in table %}
+        <tr>
+          <th class="sticky"><span class="swatch s-{{ line.slot }}"></span>{{ line.category.display_icon }} {{ line.category.name }}</th>
+          {% if cols.months %}{% for v in line.months %}<td class="amount {% if v < 0 %}neg{% elif v > 0 %}pos{% endif %}{% if forloop.counter == month %} current{% endif %}">{% if v %}{{ v|floatformat:"2g" }}{% else %}–{% endif %}</td>{% endfor %}{% endif %}
+          {% if cols.total %}<td class="amount total {% if line.total < 0 %}neg{% else %}pos{% endif %}">{{ line.total|floatformat:"2g" }}</td>{% endif %}
+          {% if cols.average %}<td class="amount">{{ line.avg|floatformat:"2g" }}</td>{% endif %}
+        </tr>
+        {% endfor %}
+        {% if has_uncategorised %}
+        <tr>
+          <th class="sticky"><span class="swatch s-other"></span>? {% translate "Uncategorised" %}</th>
+          {% if cols.months %}{% for v in rep.uncategorised.months %}<td class="amount {% if v < 0 %}neg{% elif v > 0 %}pos{% endif %}{% if forloop.counter == month %} current{% endif %}">{% if v %}{{ v|floatformat:"2g" }}{% else %}–{% endif %}</td>{% endfor %}{% endif %}
+          {% if cols.total %}<td class="amount total">{{ rep.uncategorised.total|floatformat:"2g" }}</td>{% endif %}
+          {% if cols.average %}<td class="amount">{{ uncategorised_avg|floatformat:"2g" }}</td>{% endif %}
+        </tr>
+        {% endif %}
+      </tbody>
+      <tfoot>
+        <tr><th class="sticky">{% translate "Income" %}</th>{% if cols.months %}{% for v in rep.income %}<td class="amount pos{% if forloop.counter == month %} current{% endif %}">{{ v|floatformat:"2g" }}</td>{% endfor %}{% endif %}{% if cols.total %}<td class="amount pos total">{{ rep.total_income|floatformat:"2g" }}</td>{% endif %}{% if cols.average %}<td></td>{% endif %}</tr>
+        <tr><th class="sticky">{% translate "Spending" %}</th>{% if cols.months %}{% for v in rep.expenses %}<td class="amount{% if forloop.counter == month %} current{% endif %}">{{ v|floatformat:"2g" }}</td>{% endfor %}{% endif %}{% if cols.total %}<td class="amount total">{{ rep.total_expenses|floatformat:"2g" }}</td>{% endif %}{% if cols.average %}<td></td>{% endif %}</tr>
+        <tr><th class="sticky">{% translate "Saved" %}</th>{% if cols.months %}{% for v in rep.net %}<td class="amount {% if v < 0 %}neg{% else %}pos{% endif %}{% if forloop.counter == month %} current{% endif %}">{{ v|floatformat:"2g" }}</td>{% endfor %}{% endif %}{% if cols.total %}<td class="amount total {% if year_net < 0 %}neg{% else %}pos{% endif %}">{{ year_net|floatformat:"2g" }}</td>{% endif %}{% if cols.average %}<td></td>{% endif %}</tr>
+      </tfoot>
+    </table>
+  </div>
+  <p class="muted small table-note">{% translate "Transfers between your accounts and trading are not included, as in the Recap of the Sheets." %}</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  var tip = document.getElementById("chart-tip");
+  var wrap = tip && tip.parentElement;
+  if (!tip) return;
+  // On a phone the chart scrolls sideways: start with the chosen month in view.
+  var current = wrap.querySelector(".bar-link.current .band");
+  if (current && wrap.scrollWidth > wrap.clientWidth) {
+    var r = current.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+    wrap.scrollLeft += r.left - w.left - w.width / 2 + r.width / 2;
+  }
+  function show(e) {
+    var t = e.target.getAttribute && e.target.getAttribute("data-tip");
+    if (!t || e.target.classList.contains("band")) { tip.hidden = true; return; }
+    tip.textContent = t;
+    tip.hidden = false;
+    var box = wrap.getBoundingClientRect();
+    var x = Math.min(Math.max(e.clientX - box.left, 70), box.width - 70);
+    tip.style.left = x + "px";
+    tip.style.top = (e.clientY - box.top - 12) + "px";
+  }
+  wrap.addEventListener("pointermove", show);
+  wrap.addEventListener("pointerleave", function () { tip.hidden = true; });
+})();
+(function () {
+  // Picking a category reloads the page: come back to the same place.
+  var KEY = "reports-scroll";
+  document.querySelectorAll("a.cat-filter").forEach(function (a) {
+    a.addEventListener("click", function () {
+      try { sessionStorage.setItem(KEY, String(window.scrollY)); } catch (e) {}
+    });
+  });
+  try {
+    var y = sessionStorage.getItem(KEY);
+    if (y !== null && !location.hash) {
+      sessionStorage.removeItem(KEY);
+      window.scrollTo(0, parseInt(y, 10) || 0);
+    }
+  } catch (e) {}
+  // On a phone the month chips and the year table scroll sideways: show the chosen month.
+  function centre(box, item) {
+    if (!box || !item || box.scrollWidth <= box.clientWidth) return;
+    var r = item.getBoundingClientRect(), b = box.getBoundingClientRect();
+    box.scrollLeft += r.left - b.left - b.width / 2 + r.width / 2;
+  }
+  var chips = document.querySelector(".month-chips");
+  centre(chips, chips && chips.querySelector(".chip.selected"));
+  var table = document.querySelector(".table-card .table-scroll");
+  centre(table, table && table.querySelector("thead th.current"));
+})();
+</script>
+{% endblock %}

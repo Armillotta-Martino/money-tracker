@@ -1,0 +1,173 @@
+{% extends "base.html" %}{% load i18n %}{% load money %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ batch.account.name }}</h1>
+    <div class="sub">{{ batch.period_start|date:"SHORT_DATE_FORMAT" }} – {{ batch.period_end|date:"SHORT_DATE_FORMAT" }} · {{ batch.filename }}</div>
+  </div>
+  <span class="badge {% if batch.status == 'confirmed' %}accent{% else %}warn{% endif %}">{% if started %}{% blocktranslate with n=counts.done t=counts.done|add:counts.waiting %}Partly imported: {{ n }} of {{ t }}{% endblocktranslate %}{% else %}{{ batch.get_status_display }}{% endif %}</span>
+</div>
+
+{% if missing_times %}
+{# Imported before times were kept: read the stored file again (importing.add_times). #}
+<form method="post" class="card add-times">
+  {% csrf_token %}
+  <div class="label">🕒 {% translate "Time of day" %}</div>
+  <p class="small">{% blocktranslate count n=missing_times %}{{ n }} movement of this statement has no time yet. The statement prints it: add it from the file.{% plural %}{{ n }} movements of this statement have no time yet. The statement prints it: add them from the file.{% endblocktranslate %}</p>
+  <div class="add-times-row">
+    <input type="password" name="password" autocomplete="off" placeholder="{% translate 'PDF password, if the file is locked' %}" aria-label="{% translate 'PDF password, if the file is locked' %}">
+    <button type="submit" name="add_times" value="1" class="btn">{% translate "Add the times" %}</button>
+  </div>
+  <p class="muted small">{% translate "Only the time is added; nothing else changes. The password is used only to open the file now and is never saved." %}</p>
+</form>
+{% endif %}
+
+<div class="card">
+  <div class="stats">
+    {% if batch.opening_balance is not None %}
+    <div class="stat"><div class="k">{% translate "Opening balance" %}</div><div class="v amount">{{ batch.opening_balance|floatformat:"2g" }}</div></div>
+    {% endif %}
+    <div class="stat"><div class="k">{% translate "Money in" %}</div><div class="v amount pos">+{{ total_in|floatformat:"2g" }}</div></div>
+    <div class="stat"><div class="k">{% translate "Money out" %}</div><div class="v amount neg">{{ total_out|floatformat:"2g" }}</div></div>
+    {% if batch.closing_balance is not None %}
+    <div class="stat"><div class="k">{% translate "Closing balance" %}</div><div class="v amount">{{ batch.closing_balance|floatformat:"2g" }} {{ batch.account.currency }}</div></div>
+    {% endif %}
+  </div>
+
+  <ul class="checks">
+    {% if batch.closing_balance is not None %}
+      <li><svg class="icon ok"><use href="#i-check"/></svg>{% translate "The statement adds up: opening + movements = closing." %}</li>
+    {% else %}
+      <li><svg class="icon bad"><use href="#i-alert"/></svg>{% translate "This file has no balances, so the app cannot check it against the bank. After importing, compare the account balance with your bank app." %}</li>
+    {% endif %}
+    {% if batch.account_ref %}
+      <li><svg class="icon ok"><use href="#i-check"/></svg>{% blocktranslate with ref=batch.account_ref %}Account number on the statement: {{ ref }}{% endblocktranslate %}</li>
+    {% endif %}
+    {% if batch.status == "preview" and recon and recon.difference is not None %}
+      {% if recon.difference == 0 %}
+        <li><svg class="icon ok"><use href="#i-check"/></svg>{% translate "It continues exactly from the balance already in the app." %}</li>
+      {% else %}
+        <li><svg class="icon bad"><use href="#i-alert"/></svg>{% blocktranslate with app=recon.app_balance_before|floatformat:"2g" st=recon.statement_opening|floatformat:"2g" %}Before this statement the app has a balance of {{ app }}, but the statement starts from {{ st }}. A previous statement or some entries may be missing.{% endblocktranslate %}</li>
+      {% endif %}
+    {% endif %}
+    {% if batch.status == "confirmed" and app_closing is not None and batch.closing_balance is not None %}
+      {% if app_closing == batch.closing_balance %}
+        <li><svg class="icon ok"><use href="#i-check"/></svg>{% translate "After the import the app balance equals the statement's closing balance." %}</li>
+      {% else %}
+        <li><svg class="icon bad"><use href="#i-alert"/></svg>{% blocktranslate with app=app_closing|floatformat:"2g" %}After the import the app balance at the end of the period is {{ app }}.{% endblocktranslate %}</li>
+      {% endif %}
+    {% endif %}
+    {% for note in notes %}<li><svg class="icon bad"><use href="#i-info"/></svg>{{ note }}</li>{% endfor %}
+  </ul>
+</div>
+
+<div class="chips" id="line-filter">
+  <button type="button" class="chip selected" data-show="all">{% translate "All" %} · {{ lines|length }}</button>
+  <button type="button" class="chip" data-show="new">{% translate "New" %} · {{ counts.new|default:0 }}</button>
+  <button type="button" class="chip" data-show="match">{% translate "Matched" %} · {{ counts.match|default:0 }}</button>
+  <button type="button" class="chip" data-show="duplicate">{% translate "Already imported" %} · {{ counts.duplicate|default:0 }}</button>
+  {% if counts.done %}<button type="button" class="chip" data-show="done">{% translate "Imported now" %} · {{ counts.done }}</button>{% endif %}
+  <button type="button" class="chip" data-show="uncat">{% translate "Uncategorised" %}</button>
+</div>
+
+<form method="post">
+  {% csrf_token %}
+  {% if batch.status == "preview" and recon and recon.difference is not None and recon.difference != 0 and recon.can_set_opening %}
+    <label class="alert info" style="cursor:pointer"><input type="checkbox" name="set_opening" value="1" checked style="margin:3px 4px 0 0">
+      <span>{% blocktranslate with st=batch.opening_balance|floatformat:"2g" %}Set the account's opening balance to {{ st }} (first statement for this account){% endblocktranslate %}</span></label>
+  {% endif %}
+
+  <div class="card flat" style="padding:0 12px">
+    <table class="import-table{% if batch.status == 'preview' %} pickable{% endif %}">
+      <thead><tr>{% if batch.status == "preview" %}<th class="pick"><input type="checkbox" id="pick-all" checked aria-label="{% translate 'Select all' %}"></th>{% endif %}<th>{% translate "Date" %}</th><th>{% translate "Description" %}</th><th>{% translate "Category" %}</th><th style="text-align:right">{% translate "Amount" %}</th></tr></thead>
+      <tbody>
+      {% for l in lines %}
+        <tr class="{{ l.action }}{% if l.done %} done{% endif %}" data-action="{{ l.action }}" data-done="{% if l.done %}1{% else %}0{% endif %}" data-uncat="{% if l.category_id %}0{% else %}1{% endif %}">
+          {% if batch.status == "preview" %}<td class="pick">{% if l.waiting %}<input type="checkbox" name="pick" value="{{ l.pk }}" class="pick-box" checked aria-label="{% translate 'Import this row' %}">{% elif l.done %}<span class="ok-mark" title="{% translate 'Imported' %}">✓</span>{% endif %}</td>{% endif %}
+          <td class="date">{{ l.date|date:"SHORT_DATE_FORMAT" }}</td>
+          <td class="desc">
+            <div class="d">{{ l.description }}</div>
+            {% if l.suggested_description and l.action == "new" %}<div class="muted small">→ {{ l.suggested_description }} <span class="badge">{% translate "as last time" %}</span></div>{% endif %}
+            {% if l.action == "match" %}<span class="badge warn">⇄ {% translate "Matches your entry" %}: {{ l.matched.description|default:l.matched.category|default:"" }}</span>{% endif %}
+            {% if l.action == "duplicate" %}<span class="badge">{% translate "Already imported" %}</span>{% endif %}
+            {% if l.done and batch.status == "preview" %}<span class="badge accent">✓ {% translate "Imported" %}</span>{% endif %}
+          </td>
+          <td class="cat">
+            {% if batch.status == "preview" and l.waiting %}
+              {# Only the chosen category here; the full list is sent once (cat-options) and filled in by app.js. #}
+              <select name="cat_{{ l.pk }}" data-options="cat-options">
+                <option value="">{% translate "Uncategorised" %}</option>
+                {% if l.category %}<option value="{{ l.category_id }}" selected>{{ l.category.display_icon }} {{ l.category }}</option>{% endif %}
+              </select>
+            {% elif l.category %}{{ l.category.display_icon }} {{ l.category }}{% endif %}
+          </td>
+          <td class="amt" style="text-align:right">
+            <div class="amount {% if l.amount < 0 %}neg{% else %}pos{% endif %}"><b>{{ l.amount|floatformat:"2g" }}</b></div>
+            {% if l.original_currency %}<div class="small muted amount">{{ l.original_amount|exact }} {{ l.original_currency }}</div>{% endif %}
+            {% if batch.status == "preview" and l.waiting %}<button type="submit" name="only" value="{{ l.pk }}" class="btn ghost small only-this">{% translate "Only this" %}</button>{% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if batch.status == "preview" %}
+  <div class="sticky-actions">
+    <button type="submit" name="picked" value="1" class="btn" id="import-picked"><svg class="icon"><use href="#i-check"/></svg>{% translate "Import selected" %} (<span id="picked-n">{{ counts.waiting }}</span>)</button>
+    {% if started %}
+    <button type="submit" name="finish" class="btn danger" formnovalidate onclick="return confirm(this.dataset.q)" data-q="{% translate 'Leave out the rows not imported? You can upload the same file again later.' %}">{% translate "Finish, leave the rest" %}</button>
+    {% else %}
+    <button type="submit" name="cancel" class="btn danger" formnovalidate>{% translate "Cancel" %}</button>
+    {% endif %}
+  </div>
+  {% endif %}
+</form>
+{% if batch.status == "preview" %}
+<template id="cat-options">{% for c in categories %}<option value="{{ c.pk }}">{{ c.display_icon }} {{ c }}</option>{% endfor %}</template>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const chips = document.querySelectorAll("#line-filter .chip");
+  const rows = document.querySelectorAll(".import-table tbody tr");
+  chips.forEach((chip) => chip.addEventListener("click", () => {
+    chips.forEach((c) => c.classList.toggle("selected", c === chip));
+    const show = chip.dataset.show;
+    rows.forEach((r) => {
+      // A row imported now is still New or Matched: it shows under both.
+      const visible = show === "all" || r.dataset.action === show
+        || (show === "done" && r.dataset.done === "1")
+        || (show === "uncat" && r.dataset.uncat === "1" && r.dataset.action !== "duplicate");
+      r.hidden = !visible;
+    });
+  }));
+  // Tick / untick the rows to import; the button shows how many.
+  const all = document.getElementById("pick-all");
+  const boxes = document.querySelectorAll(".pick-box");
+  const count = document.getElementById("picked-n");
+  const button = document.getElementById("import-picked");
+  function update() {
+    const n = Array.from(boxes).filter((b) => b.checked).length;
+    if (count) count.textContent = n;
+    if (button) button.disabled = n === 0;
+    if (all) {
+      all.checked = n === boxes.length && n > 0;
+      all.indeterminate = n > 0 && n < boxes.length;
+    }
+  }
+  if (all) all.addEventListener("change", () => {
+    boxes.forEach((b) => { if (!b.closest("tr").hidden) b.checked = all.checked; });
+    update();
+  });
+  boxes.forEach((b) => b.addEventListener("change", update));
+  update();
+  // Keep the "uncategorised" flag in sync with the dropdowns.
+  document.querySelectorAll(".import-table select").forEach((s) => s.addEventListener("change", () => {
+    s.closest("tr").dataset.uncat = s.value ? "0" : "1";
+  }));
+})();
+</script>
+{% endblock %}

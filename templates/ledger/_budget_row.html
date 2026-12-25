@@ -1,0 +1,18 @@
+{% load i18n %}{# One budget with this month's bar. Needs `s` (budgets.Status). #}
+<li class="row budget {{ s.level }}">
+  <span class="avatar sm">{{ s.budget.category.display_icon }}</span>
+  <div class="main">
+    <div class="budget-line">
+      {% if s.editable %}<a class="title" href="{% url 'budget_edit' s.budget.pk %}">{{ s.budget.category.name }}</a>{% else %}<span class="title">{{ s.budget.category.name }}</span>{% endif %}
+      {% if s.budget.person %}<span class="badge">{{ s.budget.person.first_name|default:s.budget.person.username|capfirst }}</span>{% endif %}
+      <span class="end amount small">{{ s.spent|floatformat:"0g" }} / {{ s.limit|floatformat:"0g" }} {{ s.budget.currency }}</span>
+    </div>
+    <div class="budget-bar" role="img" aria-label="{% blocktranslate with p=s.percent %}{{ p }}% spent{% endblocktranslate %}">
+      <span class="fill" style="width:{{ s.percent }}%"></span>
+      <span class="pace" style="left:{{ s.pace }}%" title="{% translate 'Today' %}"></span>
+    </div>
+    <div class="meta">
+      {% if s.level == "over" %}{% blocktranslate with n=s.over|floatformat:"0g" c=s.budget.currency %}Over by {{ n }} {{ c }}{% endblocktranslate %}{% elif s.level == "ahead" %}{% blocktranslate with n=s.left|floatformat:"0g" c=s.budget.currency %}{{ n }} {{ c }} left, spending ahead of the month{% endblocktranslate %}{% else %}{% blocktranslate with n=s.left|floatformat:"0g" c=s.budget.currency %}{{ n }} {{ c }} left{% endblocktranslate %}{% endif %}{% if s.carried %} · {% blocktranslate with n=s.carried|floatformat:"0g" %}{{ n }} carried over{% endblocktranslate %}{% endif %}{% if s.missing_rates %} · <span class="badge warn">{% translate "Exchange rate missing" %}</span>{% endif %}
+    </div>
+  </div>
+</li>

@@ -1,0 +1,14 @@
+{# The columns of a table, kept for this person: {% column_picker "table" %} (columns.py). #}
+{% load i18n %}<details class="fold columns-pick" id="columns-{{ table }}{{ nr }}">
+  <summary class="small muted">⚙ {% translate "Columns" %}</summary>
+  <form method="post" action="{% url 'table_columns' %}" class="columns-form">
+    {% csrf_token %}
+    <input type="hidden" name="table" value="{{ table }}">
+    <input type="hidden" name="nr" value="{{ nr }}">
+    <input type="hidden" name="query" value="{{ query }}">
+    {% for key, label, on in options %}<label class="columns-opt"><input type="checkbox" name="col" value="{{ key }}"{% if on %} checked{% endif %}> {{ label }}</label>
+    {% endfor %}
+    <button class="btn small" name="action" value="save">{% translate "Save" %}</button>
+    <button class="btn ghost small" name="action" value="reset">{% translate "Default columns" %}</button>
+  </form>
+</details>

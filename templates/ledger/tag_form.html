@@ -1,0 +1,65 @@
+{% extends "base.html" %}{% load i18n money %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>#{{ tag.name }}</h1>
+    <div class="sub"><a href="{% url 'tags' %}">‹ {% translate "Tags" %}</a></div>
+  </div>
+  <a class="btn small" href="{% url 'transactions' %}?tag={{ tag.pk }}">{% translate "See the movements" %} ›</a>
+</div>
+
+<div class="card list-totals">
+  <div><div class="k">{% translate "Spent" %}</div><div class="v amount {% if total.spending < 0 %}pos{% else %}neg{% endif %}">{{ total.spending|spent }} {{ target }}</div></div>
+  <div><div class="k">{% translate "Income" %}</div><div class="v amount pos">{% if total.income %}+{{ total.income|floatformat:"2g" }}{% else %}0{% endif %} {{ target }}</div></div>
+  <div><div class="k">{% translate "Movements" %}</div><div class="v">{{ total.count }}</div></div>
+  <div class="help">{% if total.first %}{{ total.first|date:"j M Y" }} – {{ total.last|date:"j M Y" }} · {% endif %}{% translate "Converted at each day's rate. Transfers between own accounts and trading are left out." %}{% if total.missing_rates %} <span class="badge warn">{% translate "Exchange rate missing" %}: {{ total.missing_rates|join:", " }}</span>{% endif %}</div>
+</div>
+
+{% if top %}
+<div class="card flat" style="margin-top:var(--gap)">
+  <div class="label" style="padding:12px 14px 0">{% translate "Spending by category" %}</div>
+  <ul class="list">
+    {% for cat, amount in top %}
+    <li class="row clickable">
+      <span class="avatar sm">{{ cat.display_icon }}</span>
+      <a class="main title stretched" href="{% url 'transactions' %}?tag={{ tag.pk }}&amp;category={{ cat.pk }}">{{ cat.name }}</a>
+      <span class="end amount">{{ amount|floatformat:"2g" }} {{ target }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<form method="post" class="card" style="margin-top:var(--gap)">
+  {% csrf_token %}
+  <input type="hidden" name="action" value="range">
+  <div class="label">{% translate "Tag the movements of a period" %}</div>
+  <p class="muted small">{% translate "For a trip: every movement from the first to the last day gets this tag, transfers between own accounts left out. Untick the accounts that were not used there." %}</p>
+  <div class="grid two">
+    <div class="field"><label for="r-from">{% translate "From" %}</label><input id="r-from" name="date_from" type="date" required></div>
+    <div class="field"><label for="r-to">{% translate "To" %}</label><input id="r-to" name="date_to" type="date" required></div>
+  </div>
+  <div class="field">
+    <div class="label">{% translate "Accounts" %}</div>
+    <div class="check-list">{% for a in accounts %}<label class="switch"><input type="checkbox" name="accounts" value="{{ a.pk }}" checked> {{ a.name }}</label>{% endfor %}</div>
+  </div>
+  <button class="btn" type="submit"><svg class="icon"><use href="#i-check"/></svg>{% translate "Tag them" %}</button>
+</form>
+
+{% if manage %}
+<form method="post" class="card" style="margin-top:var(--gap)">
+  {% csrf_token %}
+  <input type="hidden" name="action" value="rename">
+  <div class="field"><label for="t-name">{% translate "Name" %}</label><input id="t-name" name="name" value="{{ tag.name }}" maxlength="40" required>
+    <div class="help">{% translate "The name of another tag merges the two." %}</div></div>
+  <button class="btn ghost small" type="submit">{% translate "Rename" %}</button>
+</form>
+
+<form method="post" class="card danger-zone" style="margin-top:var(--gap)"
+      onsubmit="return confirm('{% translate "Delete this tag? The movements stay, only without it." as q %}{{ q|escapejs }}')">
+  {% csrf_token %}
+  <input type="hidden" name="action" value="delete">
+  <button class="btn ghost danger">{% translate "Delete" %}</button>
+</form>
+{% endif %}
+{% endblock %}

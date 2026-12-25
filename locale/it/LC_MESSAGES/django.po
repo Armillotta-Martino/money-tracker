@@ -1,0 +1,4860 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 11:19+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "English"
+msgstr "Inglese"
+
+msgid "Italian"
+msgstr "Italiano"
+
+msgid "Thai"
+msgstr "Thailandese"
+
+msgid "Everyday"
+msgstr "Quotidiano"
+
+msgid "Banks"
+msgstr "Banche"
+
+msgid "Investing"
+msgstr "Investimenti"
+
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgid "This page is not available for your account."
+msgstr "Questa pagina non è disponibile per il tuo account."
+
+msgid ""
+"This is not a bank emails file (make it with scripts/read_bank_emails.py)."
+msgstr ""
+"Questo non è un file di email della banca (crealo con "
+"scripts/read_bank_emails.py)."
+
+msgid "Account"
+msgstr "Conto"
+
+msgid "Who spent it"
+msgstr "Chi ha speso"
+
+msgid "Bank text"
+msgstr "Testo della banca"
+
+msgid "Note"
+msgstr "Nota"
+
+msgid "Balance"
+msgstr "Saldo"
+
+msgid "Confirmed balance"
+msgstr "Saldo confermato"
+
+msgid "Original"
+msgstr "Originale"
+
+msgid "Months"
+msgstr "Mesi"
+
+msgid "Total"
+msgstr "Totale"
+
+msgid "Average"
+msgstr "Media"
+
+msgid "Lots"
+msgstr "Lotti"
+
+msgid "Avg. price"
+msgstr "Prezzo medio"
+
+msgid "Price"
+msgstr "Prezzo"
+
+msgid "Margin"
+msgstr "Margine"
+
+msgid "Profit / loss"
+msgstr "Profitto / perdita"
+
+msgid "Overnight / night"
+msgstr "Overnight / notte"
+
+msgid "Value"
+msgstr "Valore"
+
+msgid "Trades"
+msgstr "Operazioni"
+
+msgid "Realised P/L"
+msgstr "P/L realizzato"
+
+msgid "Dividends"
+msgstr "Dividendi"
+
+msgid "Fees"
+msgstr "Commissioni"
+
+msgid "Before taxes"
+msgstr "Prima delle tasse"
+
+msgid "Taxes"
+msgstr "Tasse"
+
+msgid "Net"
+msgstr "Netto"
+
+#, python-format
+msgid "% of net worth"
+msgstr "% del patrimonio"
+
+msgid "Bar chart"
+msgstr "Grafico a barre"
+
+msgid "Loss"
+msgstr "Minusvalenza"
+
+msgid "Used"
+msgstr "Usata"
+
+msgid "Left"
+msgstr "Residua"
+
+msgid "Expires"
+msgstr "Scade"
+
+msgid "New losses"
+msgstr "Nuove minusvalenze"
+
+msgid "Used against gains"
+msgstr "Compensate con plusvalenze"
+
+msgid "Expired"
+msgstr "Scadute"
+
+msgid "Tax saved"
+msgstr "Tasse risparmiate"
+
+msgid "Realised"
+msgstr "Realizzato"
+
+msgid "Fees and dividends"
+msgstr "Oneri e dividendi"
+
+msgid "Open"
+msgstr "Aperte"
+
+msgid "Closed"
+msgstr "Chiusa"
+
+msgid "Open → close"
+msgstr "Apertura → chiusura"
+
+msgid "Phase"
+msgstr "Fase"
+
+msgid "Cycle"
+msgstr "Ciclo"
+
+msgid "Saving/m"
+msgstr "Risp./m"
+
+msgid "Start capital"
+msgstr "Cap. inizio"
+
+msgid "P&L"
+msgstr "P&L"
+
+msgid "Flow"
+msgstr "Flusso"
+
+msgid "End capital"
+msgstr "Cap. fine"
+
+msgid "Withdrawal/m"
+msgstr "Prelievo/m"
+
+msgid "State"
+msgstr "Stato"
+
+msgid "At most 2 decimals (more only for crypto accounts)."
+msgstr "Al massimo 2 decimali (di più solo per i conti crypto)."
+
+msgid "Too many wrong passwords: wait 15 minutes and try again."
+msgstr "Troppe password sbagliate: aspetta 15 minuti e riprova."
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Expense"
+msgstr "Uscita"
+
+msgid "Income"
+msgstr "Entrata"
+
+msgid "Transfer"
+msgstr "Giroconto"
+
+msgid "Amount"
+msgstr "Importo"
+
+msgid "Currency"
+msgstr "Valuta"
+
+msgid "Category"
+msgstr "Categoria"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Description"
+msgstr "Descrizione"
+
+msgid "Amount charged by the bank (optional)"
+msgstr "Importo addebitato dalla banca (facoltativo)"
+
+msgid ""
+"Only when paying in another currency. Leave empty to estimate it with "
+"today's exchange rate."
+msgstr ""
+"Solo se paghi in un'altra valuta. Lascia vuoto per stimarlo con il cambio di"
+" oggi."
+
+msgid "To account"
+msgstr "Al conto"
+
+msgid "Amount received"
+msgstr "Importo ricevuto"
+
+msgid ""
+"In the currency of the account it went to. Leave empty to estimate it with "
+"that day's exchange rate."
+msgstr ""
+"Nella valuta del conto di arrivo. Lascia vuoto per stimarlo con il cambio di"
+" quel giorno."
+
+msgid ""
+"Normally the owner of the account. Change it when one paid with the other's "
+"card, or for a shared expense."
+msgstr ""
+"Di solito il titolare del conto. Cambialo quando uno ha pagato con la carta "
+"dell'altro, o per una spesa condivisa."
+
+msgid "Choose the account the money went to."
+msgstr "Scegli il conto dove sono arrivati i soldi."
+
+msgid "Choose another account than the one it left."
+msgstr "Scegli un conto diverso da quello di partenza."
+
+msgid "Shown as spending in reports (not for income, savings…)."
+msgstr "Conta come spesa nei report (non per entrate, risparmi…)."
+
+msgid ""
+"Money moved between your own accounts: left out of income and spending."
+msgstr "Soldi spostati tra i tuoi conti: esclusi da entrate e spese."
+
+msgid ""
+"Investments and their results: left out of spending, shown in Profit and "
+"loss."
+msgstr ""
+"Investimenti e i loro risultati: esclusi dalle spese, mostrati in Profitti e"
+" perdite."
+
+msgid "Buying something that keeps value (Net worth › Assets)."
+msgstr "Acquisto di qualcosa che mantiene valore (Patrimonio › Beni)."
+
+msgid "General category"
+msgstr "Categoria generale"
+
+msgid "– none: this is a general category –"
+msgstr "– nessuna: questa è una categoria generale –"
+
+msgid "Leave empty to have it translated."
+msgstr "Lascia vuoto per farlo tradurre."
+
+#, python-format
+msgid "name (%(language)s)"
+msgstr "nome (%(language)s)"
+
+msgid "It has specific categories: move them first, or keep it general."
+msgstr ""
+"Ha delle categorie specifiche: spostale prima, oppure lasciala generale."
+
+msgid ""
+"It has movements, which need a specific category: keep a general category "
+"above it."
+msgstr ""
+"Ha dei movimenti, che hanno bisogno di una categoria specifica: lascia una "
+"categoria generale sopra."
+
+msgid "There is already a category with this name here."
+msgstr "Qui esiste già una categoria con questo nome."
+
+msgid "Statement file"
+msgstr "File dell'estratto conto"
+
+msgid ""
+"PDF, Excel or CSV from Fineco, Hype, Trade Republic, Bangkok Bank, KBank, "
+"Krungsri or SCB."
+msgstr ""
+"PDF, Excel o CSV di Fineco, Hype, Trade Republic, Bangkok Bank, KBank, "
+"Krungsri o SCB."
+
+msgid "PDF password"
+msgstr "Password del PDF"
+
+msgid ""
+"Only for protected PDFs (Thai banks). It is used to open the file and never "
+"saved."
+msgstr ""
+"Solo per i PDF protetti (banche thailandesi). Serve ad aprire il file e non "
+"viene mai salvata."
+
+msgid "Automatic – from the account number on the statement"
+msgstr "Automatico – dal numero di conto sull'estratto conto"
+
+msgid "Statement format"
+msgstr "Formato dell'estratto conto"
+
+msgid "Automatic"
+msgstr "Automatico"
+
+msgid "display currency"
+msgstr "valuta di visualizzazione"
+
+msgid "language"
+msgstr "lingua"
+
+msgid "Value lost on the first 1 January, e.g. 20 for a laptop."
+msgstr "Valore perso il primo 1° gennaio, es. 20 per un portatile."
+
+msgid "Value lost on every following 1 January, e.g. 3."
+msgstr "Valore perso ogni 1° gennaio successivo, es. 3."
+
+msgid "Leave empty while you still have it."
+msgstr "Lascia vuoto finché lo possiedi."
+
+msgid ""
+"What you want to live on, in today's money. The goal is worked out: spending"
+" x 12 / withdrawal rate."
+msgstr ""
+"Con quanto vuoi vivere, in soldi di oggi. L'obiettivo si calcola: spesa x 12"
+" / tasso di prelievo."
+
+msgid "Instead of the spending: a net worth you choose yourself."
+msgstr "Al posto della spesa: un patrimonio netto scelto da te."
+
+msgid ""
+"How much of the money you take out every year. 4% is the usual rule for 30 "
+"years, 3% to 3.5% to be safer for longer."
+msgstr ""
+"Quanta parte dei soldi prelevi ogni anno. 4% è la regola comune per 30 anni,"
+" dal 3% al 3,5% per stare più sicuri più a lungo."
+
+msgid ""
+"What you add every month until then. Do not count what the money earns."
+msgstr ""
+"Quanto aggiungi ogni mese fino ad allora. Non contare quello che rendono i "
+"soldi."
+
+msgid "The month you want to live on it. Needed for the \"relax a bit\" line."
+msgstr "Il mese da cui vuoi viverci. Serve per la linea \"rilassati un po'\"."
+
+msgid "Withdrawal rate, % a year"
+msgstr "Tasso di prelievo, % l'anno"
+
+msgid "Return, % a year"
+msgstr "Rendimento, % l'anno"
+
+msgid "What the money earns, after its costs and taxes, before inflation."
+msgstr "Quanto rendono i soldi, tolti costi e tasse, prima dell'inflazione."
+
+msgid "Inflation, % a year"
+msgstr "Inflazione, % l'anno"
+
+msgid "Shared with the FIRE page, like the return."
+msgstr "In comune con la pagina FIRE, come il rendimento."
+
+msgid "Enter an amount above zero."
+msgstr "Inserisci un importo maggiore di zero."
+
+msgid "Fill in the spending or the amount, one of the two."
+msgstr "Compila la spesa o l'importo, uno dei due."
+
+msgid "This amount is too big."
+msgstr "Questo importo è troppo grande."
+
+msgid "Choose this month or a later one."
+msgstr "Scegli questo mese o uno successivo."
+
+msgid "This date is too far away."
+msgstr "Questa data è troppo lontana."
+
+msgid "A general category counts all its specific ones."
+msgstr "Una categoria generale conta tutte le sue specifiche."
+
+msgid ""
+"What is left at the end of a month is added to the next one; what is "
+"overspent is taken off."
+msgstr ""
+"Quello che avanza a fine mese si aggiunge al successivo; quello speso in più"
+" si toglie."
+
+msgid "The first month counted."
+msgstr "Il primo mese contato."
+
+msgid "Household (everybody)"
+msgstr "Famiglia (tutti)"
+
+msgid "In the account's currency."
+msgstr "Nella valuta del conto."
+
+msgid ""
+"Optional: words the bank writes for it, e.g. the landlord's name. Without "
+"words or category any movement with the amount counts."
+msgstr ""
+"Facoltativo: le parole che la banca scrive, per esempio il nome del padrone "
+"di casa. Senza parole né categoria conta qualsiasi movimento con "
+"quell'importo."
+
+msgid ""
+"Optional: only movements of this category (a general one counts its specific"
+" ones)."
+msgstr ""
+"Facoltativo: solo i movimenti di questa categoria (una generale conta le sue"
+" specifiche)."
+
+msgid "How much the amount may differ, e.g. 10."
+msgstr "Quanto può variare l'importo, per esempio 10."
+
+msgid "The first month it is expected."
+msgstr "Il primo mese in cui è previsto."
+
+msgid ""
+"Empty while it goes on. Moving house? Set the last month here and add the "
+"new payment."
+msgstr ""
+"Vuoto finché continua. Cambi casa? Imposta qui l'ultimo mese e aggiungi il "
+"nuovo pagamento."
+
+msgid "A day from 1 to 31."
+msgstr "Un giorno da 1 a 31."
+
+msgid "Before the first month."
+msgstr "Prima del primo mese."
+
+msgid ""
+"Units of the instrument currency for 1 EUR (Fineco \"Cambio\"). Leave empty "
+"for the rate of that day."
+msgstr ""
+"Unità della valuta dello strumento per 1 EUR (\"Cambio\" di Fineco). Lascia "
+"vuoto per il cambio di quel giorno."
+
+msgid "Leave empty to compute it."
+msgstr "Lascia vuoto per calcolarlo."
+
+msgid "CFD and futures only; empty = the instrument's default."
+msgstr "Solo CFD e future; vuoto = il valore predefinito dello strumento."
+
+msgid "Must be more than zero."
+msgstr "Deve essere maggiore di zero."
+
+msgid "No exchange rate for that day: type the one of the broker."
+msgstr "Nessun cambio per quel giorno: scrivi quello del broker."
+
+msgid ""
+"Value of 1 contract = price x multiplier (e.g. 50 for the E-mini S&P 500 "
+"future, 1 for shares and CFDs)."
+msgstr ""
+"Valore di 1 contratto = prezzo x moltiplicatore (es. 50 per il future E-mini"
+" S&P 500, 1 per azioni e CFD)."
+
+msgid ""
+"Yahoo Finance symbol for the daily price, e.g. NFLX, ^GSPC, ES=F (S&P 500 "
+"future), ETH-EUR. Empty = no automatic price."
+msgstr ""
+"Simbolo Yahoo Finance per il prezzo giornaliero, es. NFLX, ^GSPC, ES=F "
+"(future S&P 500), ETH-EUR. Vuoto = nessun prezzo automatico."
+
+msgid "What a CFD or future is on: it sets the overnight cost."
+msgstr "Il sottostante di un CFD o future: determina il costo overnight."
+
+#, python-format
+msgid "CFDs and futures: margin % used when a trade has none."
+msgstr "CFD e futures: margine % usato quando l'operazione non ne ha uno."
+
+msgid "Fineco securities list (Excel)"
+msgstr "Lista titoli Fineco (Excel)"
+
+#, python-format
+msgid "Account owner (%(name)s)"
+msgstr "Titolare del conto (%(name)s)"
+
+msgid "Account owner"
+msgstr "Titolare del conto"
+
+msgid "Shared"
+msgstr "Condiviso"
+
+msgid "Amount in the original currency"
+msgstr "Importo nella valuta originale"
+
+msgid ""
+"Only when paid in another currency than the account's. Up to 8 decimals, for"
+" crypto (0.12345)."
+msgstr ""
+"Solo se pagato in una valuta diversa da quella del conto. Fino a 8 decimali,"
+" per le crypto (0,12345)."
+
+msgid "Tags"
+msgstr "Tag"
+
+msgid ""
+"Separated by commas, e.g. Thailand, Trip 2026. New names become new tags."
+msgstr ""
+"Separati da virgole, per esempio Thailandia, Viaggio 2026. I nomi nuovi "
+"diventano nuovi tag."
+
+msgid "Confirmed (checked on Review)"
+msgstr "Confermato (verificato in Revisione)"
+
+msgid "Time (optional)"
+msgstr "Ora (facoltativa)"
+
+msgid "Original currency"
+msgstr "Valuta originale"
+
+msgid "Use a colour"
+msgstr "Usa un colore"
+
+msgid "PNG, JPG or WebP, up to 2 MB."
+msgstr "PNG, JPG o WebP, fino a 2 MB."
+
+msgid "Use a colour like #1a5fb4."
+msgstr "Usa un colore come #1a5fb4."
+
+msgid "The image is larger than 2 MB."
+msgstr "L'immagine supera i 2 MB."
+
+msgid "This is not an image."
+msgstr "Questo non è un'immagine."
+
+msgid "Use a PNG, JPG or WebP image."
+msgstr "Usa un'immagine PNG, JPG o WebP."
+
+#, python-format
+msgid "The database has errors: %(detail)s"
+msgstr "Il database ha degli errori: %(detail)s"
+
+msgid "No backup found."
+msgstr "Nessun backup trovato."
+
+#, python-format
+msgid "The last backup is %(hours)s hours old."
+msgstr "L'ultimo backup è di %(hours)s ore fa."
+
+msgid ""
+"The backups are not copied to Google Drive yet (README, Off-site backup)."
+msgstr ""
+"I backup non sono ancora copiati su Google Drive (README, Off-site backup)."
+
+#, python-format
+msgid "The copy of the backup to Google Drive failed: %(detail)s"
+msgstr "La copia del backup su Google Drive non è riuscita: %(detail)s"
+
+#, python-format
+msgid "The last copy on Google Drive is %(hours)s hours old."
+msgstr "L'ultima copia su Google Drive è di %(hours)s ore fa."
+
+msgid "No exchange rates downloaded yet."
+msgstr "Nessun cambio scaricato finora."
+
+#, python-format
+msgid "The exchange rates are %(days)s days old."
+msgstr "I cambi sono di %(days)s giorni fa."
+
+msgid "No investment prices downloaded yet."
+msgstr "Nessun prezzo degli investimenti scaricato finora."
+
+#, python-format
+msgid "The investment prices are %(days)s days old."
+msgstr "I prezzi degli investimenti sono di %(days)s giorni fa."
+
+#, python-format
+msgid "Old or missing reference rates for overnight costs: %(currencies)s."
+msgstr ""
+"Tassi di riferimento per i costi overnight vecchi o mancanti: "
+"%(currencies)s."
+
+#, python-format
+msgid "%(n)s texts are waiting to be translated."
+msgstr "%(n)s testi aspettano di essere tradotti."
+
+#, python-format
+msgid "Only %(gb)s GB free on the disk."
+msgstr "Solo %(gb)s GB liberi sul disco."
+
+msgid "The SD card is not checked yet (README, SD card check)."
+msgstr "La scheda SD non è ancora controllata (README, SD card check)."
+
+msgid ""
+"The disk of the Pi turned read-only: the SD card is probably failing. "
+"Replace it and restore the last backup."
+msgstr ""
+"Il disco del Pi è passato in sola lettura: la scheda SD probabilmente si sta"
+" guastando. Sostituiscila e ripristina l'ultimo backup."
+
+#, python-format
+msgid ""
+"%(n)s disk errors in the last 24 hours: the SD card may be failing. Last: "
+"%(last)s"
+msgstr ""
+"%(n)s errori del disco nelle ultime 24 ore: la scheda SD potrebbe guastarsi."
+" Ultimo: %(last)s"
+
+#, python-format
+msgid "The SD card check has not run for %(hours)s hours."
+msgstr "Il controllo della scheda SD non gira da %(hours)s ore."
+
+#, python-format
+msgid ""
+"%(n)s errors in the log in the last 24 hours (data/logs/app.log). Last: "
+"%(last)s"
+msgstr ""
+"%(n)s errori nel log nelle ultime 24 ore (data/logs/app.log). Ultimo: "
+"%(last)s"
+
+#, python-format
+msgid "Some pages fail to open: %(pages)s"
+msgstr "Alcune pagine non si aprono: %(pages)s"
+
+#, python-format
+msgid "A check could not run: %(detail)s"
+msgstr "Un controllo non è riuscito a partire: %(detail)s"
+
+#, python-format
+msgid "The self-check has not run since %(when)s."
+msgstr "Il controllo automatico non gira dal %(when)s."
+
+msgid "default account"
+msgstr "conto predefinito"
+
+msgid "amount"
+msgstr "importo"
+
+msgid "currency"
+msgstr "valuta"
+
+msgid "spending a month to cover"
+msgstr "spesa al mese da coprire"
+
+msgid "withdrawal rate"
+msgstr "tasso di prelievo"
+
+msgid "savings a month"
+msgstr "risparmio al mese"
+
+msgid "reach it by"
+msgstr "da raggiungere entro"
+
+msgid "Shared: both can see and use"
+msgstr "Condiviso: entrambi lo vedono e lo usano"
+
+msgid "Personal: the other user sees it read-only"
+msgstr "Personale: l'altro utente lo vede in sola lettura"
+
+msgid "Hidden: only the owner knows it exists"
+msgstr "Nascosto: solo il proprietario sa che esiste"
+
+msgid "Bank"
+msgstr "Banca"
+
+msgid "Cash"
+msgstr "Contanti"
+
+msgid "Broker"
+msgstr "Broker"
+
+msgid "Crypto"
+msgstr "Cripto"
+
+msgid "E-wallet"
+msgstr "Portafoglio elettronico"
+
+msgid "name"
+msgstr "nome"
+
+msgid "type"
+msgstr "tipo"
+
+msgid "owner"
+msgstr "proprietario"
+
+msgid "visibility"
+msgstr "visibilità"
+
+msgid "opening balance"
+msgstr "saldo iniziale"
+
+msgid "opening date"
+msgstr "data di apertura"
+
+msgid "active"
+msgstr "attivo"
+
+msgid "Not in the checklist"
+msgstr "Non nella checklist"
+
+msgid "Every month"
+msgstr "Ogni mese"
+
+msgid "Every quarter"
+msgstr "Ogni trimestre"
+
+msgid "Every year"
+msgstr "Ogni anno"
+
+msgid "statement to import"
+msgstr "estratto da importare"
+
+msgid "The monthly checklist reminds you when it is missing."
+msgstr "La checklist mensile te lo ricorda quando manca."
+
+msgid "IBAN / account number"
+msgstr "IBAN / numero di conto"
+
+msgid "previous IBANs"
+msgstr "IBAN precedenti"
+
+msgid ""
+"If the bank changed the IBAN: the old ones, separated by commas. Files with "
+"an old IBAN are then recognised as this account."
+msgstr ""
+"Se la banca ha cambiato IBAN: quelli vecchi, separati da virgole. I file con"
+" un IBAN vecchio vengono così riconosciuti come di questo conto."
+
+msgid "logo"
+msgstr "logo"
+
+msgid "colour"
+msgstr "colore"
+
+msgid "For the icon background, e.g. #1a5fb4."
+msgstr "Per lo sfondo dell'icona, es. #1a5fb4."
+
+msgid "order"
+msgstr "ordine"
+
+msgid "Lower numbers come first."
+msgstr "I numeri più bassi vengono prima."
+
+msgid "show on the overview"
+msgstr "mostra nella panoramica"
+
+msgid ""
+"When off, the account is not listed on the overview (it still counts in the "
+"totals)."
+msgstr ""
+"Se disattivato, il conto non appare nella panoramica (ma conta nei totali)."
+
+msgid "Personal"
+msgstr "Personale"
+
+msgid "Hidden"
+msgstr "Nascosto"
+
+msgid "primary category"
+msgstr "categoria principale"
+
+msgid "name (English)"
+msgstr "nome (inglese)"
+
+msgid "name (Italian)"
+msgstr "nome (italiano)"
+
+msgid "name (Thai)"
+msgstr "nome (thailandese)"
+
+msgid "icon"
+msgstr "icona"
+
+msgid "An emoji shown next to the category, e.g. 🍜"
+msgstr "Un'emoji mostrata accanto alla categoria, es. 🍜"
+
+msgid "counts as spending"
+msgstr "conta come spesa"
+
+msgid "internal transfer"
+msgstr "trasferimento interno"
+
+msgid "trading"
+msgstr "trading"
+
+msgid "asset purchase"
+msgstr "acquisto di un bene"
+
+msgid "categories"
+msgstr "categorie"
+
+msgid "account"
+msgstr "conto"
+
+msgid "date"
+msgstr "data"
+
+msgid "time"
+msgstr "ora"
+
+msgid "original amount"
+msgstr "importo originale"
+
+msgid "original currency"
+msgstr "valuta originale"
+
+msgid "estimated"
+msgstr "stimato"
+
+msgid "description"
+msgstr "descrizione"
+
+msgid "category"
+msgstr "categoria"
+
+msgid "note"
+msgstr "nota"
+
+msgid "value date"
+msgstr "data valuta"
+
+msgid "bank description"
+msgstr "descrizione banca"
+
+msgid "payee"
+msgstr "beneficiario"
+
+msgid "confirmed"
+msgstr "confermato"
+
+msgid "other side of the transfer"
+msgstr "altro lato del giroconto"
+
+msgid "spent by"
+msgstr "speso da"
+
+msgid "shared"
+msgstr "condivisa"
+
+msgid "tags"
+msgstr "tag"
+
+msgid "text contains"
+msgstr "il testo contiene"
+
+msgid "only for account"
+msgstr "solo per il conto"
+
+msgid "priority"
+msgstr "priorità"
+
+msgid "Preview"
+msgstr "Anteprima"
+
+msgid "Confirmed"
+msgstr "Confermato"
+
+msgid "New"
+msgstr "Nuovo"
+
+msgid "Matches an entry added by hand"
+msgstr "Corrisponde a un movimento inserito a mano"
+
+msgid "Already imported"
+msgstr "Già importato"
+
+msgid "Future"
+msgstr "Future"
+
+msgid "Stock / ETF"
+msgstr "Azione / ETF"
+
+msgid "Share"
+msgstr "Azione"
+
+msgid "Index"
+msgstr "Indice"
+
+msgid "Forex"
+msgstr "Forex"
+
+msgid "Commodity"
+msgstr "Materia prima"
+
+msgid "Bond"
+msgstr "Obbligazione"
+
+msgid "symbol"
+msgstr "simbolo"
+
+msgid "price currency"
+msgstr "valuta del prezzo"
+
+msgid "multiplier"
+msgstr "moltiplicatore"
+
+msgid "default margin %"
+msgstr "margine predefinito %"
+
+msgid "instrument type"
+msgstr "tipo di strumento"
+
+msgid "price symbol"
+msgstr "simbolo per i prezzi"
+
+msgid "Buy"
+msgstr "Acquisto"
+
+msgid "Sell"
+msgstr "Vendita"
+
+msgid "instrument"
+msgstr "strumento"
+
+msgid "side"
+msgstr "tipo"
+
+msgid "quantity"
+msgstr "quantità"
+
+msgid "price"
+msgstr "prezzo"
+
+msgid "exchange rate"
+msgstr "cambio"
+
+msgid "counter value (EUR)"
+msgstr "controvalore (EUR)"
+
+msgid "margin %"
+msgstr "margine %"
+
+msgid "closed on"
+msgstr "chiusa il"
+
+msgid "paired"
+msgstr "abbinata"
+
+msgid "ratio"
+msgstr "rapporto"
+
+msgid "New shares for 1 old share, e.g. 10"
+msgstr "Nuove azioni per 1 vecchia, es. 10"
+
+msgid "valid from"
+msgstr "valido dal"
+
+msgid "country"
+msgstr "paese"
+
+msgid "rate %"
+msgstr "aliquota %"
+
+msgid "taxable"
+msgstr "imponibile"
+
+msgid "losses used"
+msgstr "minusvalenze recuperate"
+
+msgid "tax"
+msgstr "imposta"
+
+msgid "losses still to use"
+msgstr "minusvalenze da recuperare"
+
+msgid "purchase date"
+msgstr "data di acquisto"
+
+msgid "purchase price"
+msgstr "prezzo di acquisto"
+
+msgid "first year depreciation %"
+msgstr "deprezzamento primo anno %"
+
+msgid "yearly depreciation %"
+msgstr "deprezzamento annuale %"
+
+msgid "sold / gone on"
+msgstr "venduto / perso il"
+
+msgid "overnight charged on the value net of the margin"
+msgstr "overnight calcolato sul controvalore al netto del margine"
+
+msgid "Fineco: yes. Otherwise on the whole position value."
+msgstr "Fineco: sì. Altrimenti sull'intero valore della posizione."
+
+msgid "commission per trade (EUR)"
+msgstr "commissione per operazione (EUR)"
+
+#, python-format
+msgid "commission per trade, % of value"
+msgstr "commissione per operazione, % del valore"
+
+msgid "stamp duty, % a year of the holdings"
+msgstr "bollo, % annuo del patrimonio investito"
+
+msgid "account fee per year (EUR)"
+msgstr "canone annuo del conto (EUR)"
+
+msgid "code"
+msgstr "codice"
+
+msgid "rates downloaded"
+msgstr "cambi scaricati"
+
+msgid "currencies"
+msgstr "valute"
+
+msgid "Long"
+msgstr "Long"
+
+msgid "Short"
+msgstr "Short"
+
+msgid "Long and short"
+msgstr "Long e short"
+
+msgid "Traded in EUR"
+msgstr "Quotato in EUR"
+
+msgid "Not traded in EUR"
+msgstr "Non quotato in EUR"
+
+msgid "Any currency"
+msgstr "Qualsiasi valuta"
+
+msgid "reference rate +"
+msgstr "tasso di riferimento +"
+
+msgid "− reference rate +"
+msgstr "− tasso di riferimento +"
+
+msgid "flat"
+msgstr "fisso"
+
+msgid "Any"
+msgstr "Tutti"
+
+msgid "formula"
+msgstr "formula"
+
+msgid "% a year"
+msgstr "% annuo"
+
+msgid "rate % a year"
+msgstr "tasso % annuo"
+
+msgid "source"
+msgstr "fonte"
+
+msgid "Italy – regime forfettario"
+msgstr "Italia – regime forfettario"
+
+msgid "estimate the taxes on my work income"
+msgstr "stima le tasse sul mio reddito da lavoro"
+
+msgid "tax system"
+msgstr "regime fiscale"
+
+msgid "profitability coefficient %"
+msgstr "coefficiente di redditività %"
+
+#, python-format
+msgid ""
+"Of the ATECO code: 78% for most professionals, 67% for IT services, 40% for "
+"shops…"
+msgstr ""
+"Del codice ATECO: 78% per la maggior parte dei professionisti, 67% per i "
+"servizi informatici, 40% per i negozi…"
+
+msgid "substitute tax %"
+msgstr "imposta sostitutiva %"
+
+msgid "5% the first five years for a new activity, then 15%."
+msgstr "5% i primi cinque anni per una nuova attività, poi 15%."
+
+msgid "INPS contributions %"
+msgstr "Contributi INPS %"
+
+msgid "Gestione separata 26.07% (2025). Artisans and traders pay differently."
+msgstr ""
+"Gestione separata 26,07% (2025). Artigiani e commercianti pagano in modo "
+"diverso."
+
+msgid "work income categories"
+msgstr "categorie del reddito da lavoro"
+
+msgid ""
+"Money in under these categories is work income. A general category counts "
+"all its specific ones; to leave one out (e.g. NASPI), tick only the specific"
+" ones you want. Everything else (transfers, gifts, refunds) is not taxed."
+msgstr ""
+"Le entrate in queste categorie sono reddito da lavoro. Una categoria "
+"generale conta tutte le sue specifiche; per escluderne una (es. NASPI), "
+"spunta solo le specifiche che vuoi. Tutto il resto (giroconti, regali, "
+"rimborsi) non è tassato."
+
+msgid "first year of the activity"
+msgstr "primo anno dell'attività"
+
+msgid ""
+"The year the partita IVA was opened: work income before it is not counted (a"
+" salary as an employee), and the first year has no advance payments."
+msgstr ""
+"L'anno di apertura della partita IVA: il reddito da lavoro precedente non è "
+"contato (uno stipendio da dipendente) e il primo anno non ha acconti."
+
+msgid "tax payment categories"
+msgstr "categorie dei pagamenti delle tasse"
+
+msgid ""
+"Money out under these categories is the taxes paid (the F24): the year's "
+"taxes to pay take them off. E.g. Work › Taxes; not the accountant's fee."
+msgstr ""
+"Le uscite in queste categorie sono le tasse pagate (gli F24): vengono tolte "
+"dalle tasse da pagare dell'anno. Es. Lavoro › Tasse; non il compenso del "
+"commercialista."
+
+msgid "balance of the year before"
+msgstr "saldo dell'anno prima"
+
+msgid "first advance (June)"
+msgstr "primo acconto (giugno)"
+
+msgid "second advance (November)"
+msgstr "secondo acconto (novembre)"
+
+msgid "Statement"
+msgstr "Estratto conto"
+
+msgid "Movements list"
+msgstr "Lista movimenti"
+
+msgid "Other"
+msgstr "Altro"
+
+msgid "monthly limit"
+msgstr "limite mensile"
+
+msgid "for"
+msgstr "per"
+
+msgid "carry over"
+msgstr "riporta"
+
+msgid "from"
+msgstr "dal"
+
+msgid "Money out"
+msgstr "Uscite"
+
+msgid "Money in"
+msgstr "Entrate"
+
+msgid "tolerance %"
+msgstr "tolleranza %"
+
+msgid "due by day"
+msgstr "entro il giorno"
+
+msgid "words in the bank text"
+msgstr "parole nel testo della banca"
+
+msgid "until"
+msgstr "fino a"
+
+msgid "Uncategorised"
+msgstr "Senza categoria"
+
+msgid "No tag"
+msgstr "Nessun tag"
+
+msgid "Transfers"
+msgstr "Giroconti"
+
+msgid "Statement import"
+msgstr "Importazione estratto"
+
+msgid "Typed in the app"
+msgstr "Inserito nell'app"
+
+msgid "Google Sheets history"
+msgstr "Storico Google Sheets"
+
+msgid "Only with a note"
+msgstr "Solo con una nota"
+
+msgid "To check"
+msgstr "Da controllare"
+
+msgid "Type a name."
+msgstr "Scrivi un nome."
+
+#, python-format
+msgid "Merged into %(name)s."
+msgstr "Unito a %(name)s."
+
+msgid "Saved."
+msgstr "Salvato."
+
+msgid "Deleted: the movements keep everything else."
+msgstr "Eliminato: i movimenti mantengono tutto il resto."
+
+msgid "Choose the first and the last day."
+msgstr "Scegli il primo e l'ultimo giorno."
+
+#, python-format
+msgid "%(n)s movement tagged."
+msgid_plural "%(n)s movements tagged."
+msgstr[0] "%(n)s movimento taggato."
+msgstr[1] "%(n)s movimenti taggati."
+
+msgid "Marked as done."
+msgstr "Segnato come fatto."
+
+msgid "Not done any more."
+msgstr "Non più segnato come fatto."
+
+msgid "That movement is not this payment any more."
+msgstr "Quel movimento non è più questo pagamento."
+
+msgid "The movement is matched again."
+msgstr "Il movimento è di nuovo abbinato."
+
+msgid "Deleted."
+msgstr "Eliminato."
+
+msgid "Newest first"
+msgstr "Più recenti prima"
+
+msgid "Oldest first"
+msgstr "Più vecchi prima"
+
+msgid "Biggest amount first"
+msgstr "Importo più alto prima"
+
+msgid "Smallest amount first"
+msgstr "Importo più basso prima"
+
+msgid "Description A–Z"
+msgstr "Descrizione A–Z"
+
+msgid "Instrument A–Z"
+msgstr "Strumento A–Z"
+
+msgid "No exchange rate available yet: enter the amount charged by the bank."
+msgstr ""
+"Nessun tasso di cambio disponibile: inserisci l'importo addebitato dalla "
+"banca."
+
+msgid "No exchange rate available yet: enter the amount received."
+msgstr "Nessun cambio disponibile per ora: inserisci l'importo ricevuto."
+
+msgid "This change is not possible."
+msgstr "Questa modifica non è possibile."
+
+#, python-format
+msgid ""
+"Imported %(created)s new trades (%(skipped)s already there); %(closed)s open"
+" trades closed."
+msgstr ""
+"Importate %(created)s nuove operazioni (%(skipped)s già presenti); "
+"%(closed)s operazioni aperte chiuse."
+
+#, python-format
+msgid "%(d)s %(name)s: Fineco shows %(e)s lots, the app %(h)s."
+msgstr "%(d)s %(name)s: Fineco indica %(e)s lotti, l'app %(h)s."
+
+#, python-format
+msgid "Positions checked against %(n)s dividend rows: all match."
+msgstr "Posizioni verificate con %(n)s righe di dividendi: tutto corrisponde."
+
+#, python-format
+msgid "Saved. It closes %(n)s open trade(s)."
+msgstr "Salvato. Chiude %(n)s operazioni aperte."
+
+msgid "Split saved: P&L and net worth use it from now on."
+msgstr "Frazionamento salvato: P&L e patrimonio lo usano da ora."
+
+msgid "Enter a currency, a date and a rate."
+msgstr "Inserisci una valuta, una data e un tasso."
+
+msgid "It has trades: it cannot be deleted."
+msgstr "Ha delle operazioni: non si può eliminare."
+
+msgid "Filters saved."
+msgstr "Filtri salvati."
+
+msgid "Transfer unlinked."
+msgstr "Giroconto scollegato."
+
+msgid "Linked as a transfer."
+msgstr "Collegato come giroconto."
+
+#, python-format
+msgid "%(n)s transfer linked."
+msgid_plural "%(n)s transfers linked."
+msgstr[0] "%(n)s trasferimento collegato."
+msgstr[1] "%(n)s trasferimenti collegati."
+
+msgid "OK, it will not be suggested again."
+msgstr "Ok, non verrà più suggerito."
+
+msgid "The file is not here any more: upload it again."
+msgstr "Il file non c'è più: caricalo di nuovo."
+
+msgid "Choose a file."
+msgstr "Scegli un file."
+
+#, python-format
+msgid "Filled in: %(p)s movements got the payee, %(t)s the time."
+msgstr ""
+"Completato: %(p)s movimenti hanno ricevuto il beneficiario, %(t)s l'ora."
+
+#, python-format
+msgid ""
+"%(account)s, %(start)s – %(end)s: %(n)s movements added from the emails, and"
+" “Not in the emails” for %(diff)s. They are not confirmed: check them on "
+"Review."
+msgstr ""
+"%(account)s, %(start)s – %(end)s: %(n)s movimenti aggiunti dalle email, e "
+"“Not in the emails” per %(diff)s. Non sono confermati: controllali in "
+"Revisione."
+
+#, python-format
+msgid ""
+"%(account)s, %(start)s – %(end)s: %(n)s movements added from the emails. "
+"They are not confirmed: check them on Review."
+msgstr ""
+"%(account)s, %(start)s – %(end)s: %(n)s movimenti aggiunti dalle email. Non "
+"sono confermati: controllali in Revisione."
+
+msgid "This file is locked: type its password (wrong password?)."
+msgstr "Questo file è bloccato: scrivi la sua password (password sbagliata?)."
+
+#, python-format
+msgid "The time of day was added to %(n)s movement."
+msgid_plural "The time of day was added to %(n)s movements."
+msgstr[0] "L'ora del giorno è stata aggiunta a %(n)s movimento."
+msgstr[1] "L'ora del giorno è stata aggiunta a %(n)s movimenti."
+
+msgid "Import cancelled."
+msgstr "Importazione annullata."
+
+#, python-format
+msgid ""
+"Import finished: %(n)s lines left out. Upload the same file again to import "
+"them later."
+msgstr ""
+"Importazione chiusa: %(n)s righe lasciate fuori. Carica di nuovo lo stesso "
+"file per importarle più tardi."
+
+msgid "Tick at least one row to import."
+msgstr "Spunta almeno una riga da importare."
+
+#, python-format
+msgid ""
+"Imported: %(created)s new, %(matched)s matched with your entries, "
+"%(skipped)s already present."
+msgstr ""
+"Importati: %(created)s nuovi, %(matched)s abbinati ai tuoi inserimenti, "
+"%(skipped)s già presenti."
+
+#, python-format
+msgid "%(left)s still to import."
+msgstr "%(left)s ancora da importare."
+
+msgid "Key revoked."
+msgstr "Chiave revocata."
+
+#, python-format
+msgid "Saved, and %(n)s other movement updated."
+msgid_plural "Saved, and %(n)s other movements updated."
+msgstr[0] "Salvato, e aggiornato %(n)s altro movimento."
+msgstr[1] "Salvato, e aggiornati altri %(n)s movimenti."
+
+msgid "Tick some movements first."
+msgstr "Seleziona prima qualche movimento."
+
+#, python-format
+msgid "%(n)s movements confirmed."
+msgstr "%(n)s movimenti confermati."
+
+#, python-format
+msgid "%(n)s movement is to check again."
+msgid_plural "%(n)s movements are to check again."
+msgstr[0] "%(n)s movimento è di nuovo da verificare."
+msgstr[1] "%(n)s movimenti sono di nuovo da verificare."
+
+#, python-format
+msgid "category of %(n)s movement"
+msgid_plural "category of %(n)s movements"
+msgstr[0] "categoria di %(n)s movimento"
+msgstr[1] "categoria di %(n)s movimenti"
+
+#, python-format
+msgid "who spent %(n)s movement"
+msgid_plural "who spent %(n)s movements"
+msgstr[0] "chi ha speso per %(n)s movimento"
+msgstr[1] "chi ha speso per %(n)s movimenti"
+
+#, python-format
+msgid "tag on %(n)s movement"
+msgid_plural "tag on %(n)s movements"
+msgstr[0] "tag su %(n)s movimento"
+msgstr[1] "tag su %(n)s movimenti"
+
+msgid "Choose a category, who spent it or a tag."
+msgstr "Scegli una categoria, chi ha speso o un tag."
+
+#, python-format
+msgid "Changed: %(what)s."
+msgstr "Cambiato: %(what)s."
+
+#, python-format
+msgid ""
+"The AI is reading %(n)s movement: its suggestions appear here in a minute or"
+" two."
+msgid_plural ""
+"The AI is reading %(n)s movements: their suggestions appear here in a minute"
+" or two."
+msgstr[0] ""
+"L'IA sta leggendo %(n)s movimento: il suggerimento appare qui tra un minuto "
+"o due."
+msgstr[1] ""
+"L'IA sta leggendo %(n)s movimenti: i suggerimenti appaiono qui tra un minuto"
+" o due."
+
+#, python-format
+msgid "%(n)s movement updated."
+msgid_plural "%(n)s movements updated."
+msgstr[0] "%(n)s movimento aggiornato."
+msgstr[1] "%(n)s movimenti aggiornati."
+
+msgid "That suggestion is not there any more."
+msgstr "Quel suggerimento non c'è più."
+
+#, python-format
+msgid ""
+"%(n)s changed since the check and were not confirmed: press Check again."
+msgstr ""
+"%(n)s modificati dopo la verifica non sono stati confermati: premi Verifica "
+"di nuovo."
+
+msgid "Opening balance"
+msgstr "Saldo iniziale"
+
+msgid "Closing balance"
+msgstr "Saldo finale"
+
+msgid "Choose at least one file."
+msgstr "Scegli almeno un file."
+
+msgid "only PDF, CSV, Excel, OFX, QIF, text or images"
+msgstr "solo PDF, CSV, Excel, OFX, QIF, testo o immagini"
+
+msgid "bigger than 20 MB"
+msgstr "più grande di 20 MB"
+
+#, python-format
+msgid "%(name)s not kept: %(why)s"
+msgstr "%(name)s non salvato: %(why)s"
+
+#, python-format
+msgid "%(n)s documents added."
+msgstr "%(n)s documenti aggiunti."
+
+#, python-format
+msgid "%(n)s already there."
+msgstr "%(n)s già presenti."
+
+msgid "Wrong password: the file could not be opened."
+msgstr "Password sbagliata: il file non si è potuto aprire."
+
+#, python-format
+msgid "%(name)s deleted."
+msgstr "%(name)s eliminato."
+
+#, python-format
+msgid "%(n)s withdrawal moved into the wallet."
+msgid_plural "%(n)s withdrawals moved into the wallet."
+msgstr[0] "%(n)s prelievo spostato nel portafoglio."
+msgstr[1] "%(n)s prelievi spostati nel portafoglio."
+
+msgid "Type the amount you counted, e.g. 3500."
+msgstr "Scrivi l'importo contato, per esempio 3500."
+
+msgid "Exactly what the app expected: nothing to add."
+msgstr "Esattamente quanto previsto dall'app: niente da aggiungere."
+
+#, python-format
+msgid "%(n)s %(c)s spent without a note: added as Cash › Not tracked."
+msgstr "%(n)s %(c)s spesi senza nota: aggiunti come Contanti › Non tracciati."
+
+#, python-format
+msgid "%(n)s %(c)s more than expected: added as Cash › Not tracked."
+msgstr ""
+"%(n)s %(c)s in più del previsto: aggiunti come Contanti › Non tracciati."
+
+msgid "Fineco overnight rules loaded."
+msgstr "Regole overnight Fineco caricate."
+
+msgid "It has specific categories: move or delete them first."
+msgstr "Ha delle categorie specifiche: spostale o eliminale prima."
+
+msgid "Choose where its movements go."
+msgstr "Scegli dove spostare i suoi movimenti."
+
+#, python-format
+msgid "The phone bar has room for %(n)s entries."
+msgstr "La barra del telefono ha posto per %(n)s voci."
+
+msgid "Use the 3-letter code, e.g. GBP."
+msgstr "Usa il codice di 3 lettere, es. GBP."
+
+#, python-format
+msgid "%(c)s added: its exchange rates are being downloaded."
+msgstr "%(c)s aggiunta: sto scaricando i suoi cambi."
+
+#, python-format
+msgid ""
+"%(c)s added. The daily download does not cover it: type its rates below."
+msgstr ""
+"%(c)s aggiunta. Il download giornaliero non la copre: inserisci i cambi qui "
+"sotto."
+
+msgid "Enter a date and a rate above zero."
+msgstr "Inserisci una data e un cambio maggiore di zero."
+
+#, python-format
+msgid ""
+"%(l)s added. The Pi translates the app in the next minutes; then it can be "
+"chosen in Profile."
+msgstr ""
+"%(l)s aggiunta. Il Pi traduce l'app nei prossimi minuti; poi si potrà "
+"scegliere nel Profilo."
+
+msgid "Removed."
+msgstr "Rimossa."
+
+msgid "No AI configured (AI_PROVIDER / AI_API_KEY in .env)."
+msgstr "Nessuna AI configurata (AI_PROVIDER / AI_API_KEY in .env)."
+
+msgid ""
+"The AI's free limit is reached: try again in a minute (or tomorrow, at the "
+"daily limit)."
+msgstr ""
+"Raggiunto il limite gratuito dell'AI: riprova tra un minuto (o domani, al "
+"limite giornaliero)."
+
+#, python-format
+msgid "The AI did not answer: %(e)s"
+msgstr "L'AI non ha risposto: %(e)s"
+
+msgid "The AI suggests nothing different."
+msgstr "L'AI non propone nulla di diverso."
+
+#, python-format
+msgid "%(n)s texts saved."
+msgstr "%(n)s testi salvati."
+
+msgid "New transaction"
+msgstr "Nuovo movimento"
+
+msgid "Movement"
+msgstr "Movimento"
+
+msgid "Close"
+msgstr "Chiudi"
+
+msgid "App status"
+msgstr "Stato dell'app"
+
+msgid "AI"
+msgstr "IA"
+
+msgid "not set up (AI_PROVIDER / AI_API_KEY in .env)"
+msgstr "non configurata (AI_PROVIDER / AI_API_KEY nel .env)"
+
+msgid "Tokens, last 24 hours"
+msgstr "Token, ultime 24 ore"
+
+msgid "Requests, last 24 hours"
+msgstr "Richieste, ultime 24 ore"
+
+#, python-format
+msgid "Groq itself said %(n)s tokens were used in the 24 hours before %(t)s."
+msgstr ""
+"Groq stesso ha detto che nelle 24 ore prima del %(t)s sono stati usati %(n)s"
+" token."
+
+#, python-format
+msgid ""
+"The background translations stop when only %(n)s tokens are left, so voice "
+"entry keeps working."
+msgstr ""
+"Le traduzioni in background si fermano quando restano solo %(n)s token, così"
+" l'inserimento vocale continua a funzionare."
+
+#, python-format
+msgid ""
+"24-hour limit reached on %(t)s: tokens free up as those 24 hours move on."
+msgstr ""
+"Limite delle 24 ore raggiunto il %(t)s: i token si liberano man mano che "
+"quelle 24 ore passano."
+
+#, python-format
+msgid "Limit of the minute reached on %(t)s: the next run continues."
+msgstr "Limite al minuto raggiunto il %(t)s: il prossimo giro continua."
+
+msgid "Day (UTC)"
+msgstr "Giorno (UTC)"
+
+msgid "Requests"
+msgstr "Richieste"
+
+msgid "Tokens"
+msgstr "Token"
+
+msgid "Limits hit"
+msgstr "Limiti raggiunti"
+
+msgid ""
+"Groq's free limits count the last 24 hours, not the calendar day: a token "
+"used at 15:00 is free again at 15:00 the next day. The meters count the same"
+" way; the table shows each day (UTC). Counted by the app since 1 December "
+"2026."
+msgstr ""
+"I limiti gratuiti di Groq contano le ultime 24 ore, non il giorno di "
+"calendario: un token usato alle 15:00 torna libero alle 15:00 del giorno "
+"dopo. Le barre contano allo stesso modo; la tabella mostra ogni giorno "
+"(UTC). Contati dall'app dal 1 dicembre 2026."
+
+msgid "Translations"
+msgstr "Traduzioni"
+
+msgid "Languages"
+msgstr "Lingue"
+
+msgid "Translation of movements is off (no AI or translator set up)."
+msgstr ""
+"La traduzione dei movimenti è spenta (nessuna IA o traduttore configurato)."
+
+msgid "Movement texts waiting"
+msgstr "Testi dei movimenti in attesa"
+
+#, python-format
+msgid ""
+"Counted by the self-check of %(t)s; the nightly job translates them a few at"
+" a time."
+msgstr ""
+"Contati dall'autocontrollo del %(t)s; il lavoro notturno li traduce un po' "
+"alla volta."
+
+#, python-format
+msgid "%(n)s app text missing"
+msgid_plural "%(n)s app texts missing"
+msgstr[0] "Manca %(n)s testo dell'app"
+msgstr[1] "Mancano %(n)s testi dell'app"
+
+#, python-format
+msgid "all %(n)s texts"
+msgstr "tutti i %(n)s testi"
+
+msgid "Health"
+msgstr "Salute"
+
+msgid "Last self-check"
+msgstr "Ultimo autocontrollo"
+
+msgid "Everything was fine."
+msgstr "Era tutto a posto."
+
+msgid "The self-check has not run yet."
+msgstr "L'autocontrollo non è ancora stato eseguito."
+
+msgid "Errors in the last 24 hours"
+msgstr "Errori nelle ultime 24 ore"
+
+msgid "Last"
+msgstr "Ultimo"
+
+msgid "Storage"
+msgstr "Spazio"
+
+msgid "Database"
+msgstr "Database"
+
+msgid "Bank documents"
+msgstr "Documenti bancari"
+
+msgid "Last backup"
+msgstr "Ultimo backup"
+
+msgid "Free disk"
+msgstr "Disco libero"
+
+#, python-format
+msgid "%(p)s%% spent"
+msgstr "%(p)s%% speso"
+
+msgid "Today"
+msgstr "Oggi"
+
+#, python-format
+msgid "Over by %(n)s %(c)s"
+msgstr "Superato di %(n)s %(c)s"
+
+#, python-format
+msgid "%(n)s %(c)s left, spending ahead of the month"
+msgstr "%(n)s %(c)s rimasti, spese più avanti del mese"
+
+#, python-format
+msgid "%(n)s %(c)s left"
+msgstr "%(n)s %(c)s rimasti"
+
+#, python-format
+msgid "%(n)s carried over"
+msgstr "%(n)s riportati"
+
+msgid "Exchange rate missing"
+msgstr "Cambio mancante"
+
+msgid "Search a category…"
+msgstr "Cerca una categoria…"
+
+msgid "Search a category"
+msgstr "Cerca una categoria"
+
+msgid "Recent"
+msgstr "Recenti"
+
+msgid "General"
+msgstr "Generale"
+
+msgid "Specific"
+msgstr "Specifica"
+
+msgid "No category"
+msgstr "Nessuna categoria"
+
+#, python-format
+msgid "Paid on %(d)s"
+msgstr "Pagato il %(d)s"
+
+msgid "Marked as done"
+msgstr "Segnato come fatto"
+
+#, python-format
+msgid "Found on %(d)s, but %(n)s: a different amount"
+msgstr "Trovato il %(d)s, ma %(n)s: un importo diverso"
+
+#, python-format
+msgid "Not found: it was due by %(d)s"
+msgstr "Non trovato: era previsto entro il %(d)s"
+
+#, python-format
+msgid "Due by %(d)s: import the statement to check"
+msgstr "Entro il %(d)s: importa l'estratto per controllare"
+
+#, python-format
+msgid "Due by %(d)s"
+msgstr "Entro il %(d)s"
+
+msgid "The movement found is not this payment: look for another one"
+msgstr "Il movimento trovato non è questo pagamento: cercane un altro"
+
+msgid "Not this one"
+msgstr "Non è questo"
+
+msgid "Not this payment:"
+msgstr "Non è questo pagamento:"
+
+msgid "Undo"
+msgstr "Annulla"
+
+msgid "Paid in another way: tick it by hand"
+msgstr "Pagato in un altro modo: spuntalo a mano"
+
+msgid "Done"
+msgstr "Fatto"
+
+#, python-format
+msgid "Nothing to import up to %(d)s"
+msgstr "Niente da importare fino al %(d)s"
+
+#, python-format
+msgid "imported up to %(d)s"
+msgstr "importato fino al %(d)s"
+
+#, python-format
+msgid "Imported up to %(d)s"
+msgstr "Importato fino al %(d)s"
+
+msgid "Missing:"
+msgstr "Mancano:"
+
+#, python-format
+msgid "%(n)s month"
+msgid_plural "%(n)s months"
+msgstr[0] "%(n)s mese"
+msgstr[1] "%(n)s mesi"
+
+msgid "The account was not used: nothing to import up to this date"
+msgstr "Il conto non è stato usato: niente da importare fino a questa data"
+
+msgid "Nothing to import"
+msgstr "Niente da importare"
+
+msgid "Columns"
+msgstr "Colonne"
+
+msgid "Save"
+msgstr "Salva"
+
+msgid "Default columns"
+msgstr "Colonne predefinite"
+
+msgid "Reviewing a bank document"
+msgstr "Revisione di un documento bancario"
+
+#, python-format
+msgid "checked %(t)s"
+msgstr "verificato %(t)s"
+
+msgid "Open the file"
+msgstr "Apri il file"
+
+msgid "Check again"
+msgstr "Verifica di nuovo"
+
+msgid ""
+"This PDF is protected by a password. Type it to check the file: it is used "
+"for this check only and never saved."
+msgstr ""
+"Questo PDF è protetto da password. Scrivila per verificare il file: viene "
+"usata solo per questa verifica e mai salvata."
+
+msgid "Check"
+msgstr "Verifica"
+
+msgid "The file has no movements."
+msgstr "Il file non contiene movimenti."
+
+msgid ""
+"The file is missing on the server: delete this document and add it again."
+msgstr ""
+"Il file manca sul server: elimina questo documento e aggiungilo di nuovo."
+
+msgid ""
+"This file cannot be read automatically yet (known: Fineco statement PDF and "
+"movements Excel, Hype statement PDF and movements Excel or CSV, Trade "
+"Republic CSV export, Bangkok Bank and KBank): open it and review the "
+"movements by date."
+msgstr ""
+"Questo file non si può ancora leggere in automatico (conosciuti: estratto "
+"conto Fineco PDF e movimenti Excel, estratto conto Hype PDF e movimenti "
+"Excel o CSV, export CSV di Trade Republic, Bangkok Bank e KBank): aprilo e "
+"rivedi i movimenti per data."
+
+#, python-format
+msgid ""
+"This file is for account %(ref)s, which is <b>%(name)s</b>, not %(acc)s: the"
+" comparison below is probably meaningless. Delete it here and add it to "
+"%(name)s."
+msgstr ""
+"Questo file è del conto %(ref)s, cioè <b>%(name)s</b>, non %(acc)s: il "
+"confronto qui sotto probabilmente non ha senso. Eliminalo qui e aggiungilo a"
+" %(name)s."
+
+#, python-format
+msgid "This file is for account %(ref)s, not %(acc)s."
+msgstr "Questo file è del conto %(ref)s, non %(acc)s."
+
+#, python-format
+msgid "%(n)s in the file"
+msgid_plural "%(n)s in the file"
+msgstr[0] "%(n)s nel file"
+msgstr[1] "%(n)s nel file"
+
+#, python-format
+msgid "%(n)s other amount"
+msgid_plural "%(n)s other amount"
+msgstr[0] "%(n)s con altro importo"
+msgstr[1] "%(n)s con altro importo"
+
+#, python-format
+msgid "%(n)s not in the file"
+msgid_plural "%(n)s not in the file"
+msgstr[0] "%(n)s non nel file"
+msgstr[1] "%(n)s non nel file"
+
+#, python-format
+msgid "%(n)s line of the file not in the app"
+msgid_plural "%(n)s lines of the file not in the app"
+msgstr[0] "%(n)s riga del file non nell'app"
+msgstr[1] "%(n)s righe del file non nell'app"
+
+msgid "file"
+msgstr "file"
+
+msgid "app"
+msgstr "app"
+
+msgid "Reviewed: every movement of this file is confirmed."
+msgstr "Rivisto: ogni movimento di questo file è confermato."
+
+#, python-format
+msgid "Confirm the %(n)s movement found in the file"
+msgid_plural "Confirm the %(n)s movements found in the file"
+msgstr[0] "Conferma il movimento trovato nel file"
+msgstr[1] "Conferma i %(n)s movimenti trovati nel file"
+
+msgid ""
+"Same amount and date (or a few days apart) in the bank's file. Rows with "
+"another amount or not in the file stay to check."
+msgstr ""
+"Stesso importo e data (o pochi giorni di differenza) nel file della banca. "
+"Le righe con un altro importo o non presenti nel file restano da verificare."
+
+#, python-format
+msgid ""
+"All the movements found in the file are confirmed: %(n)s row with another "
+"amount or not in the file is left to check."
+msgid_plural ""
+"All the movements found in the file are confirmed: %(n)s rows with another "
+"amount or not in the file are left to check."
+msgstr[0] ""
+"Tutti i movimenti trovati nel file sono confermati: resta da verificare "
+"%(n)s riga con un altro importo o non presente nel file."
+msgstr[1] ""
+"Tutti i movimenti trovati nel file sono confermati: restano da verificare "
+"%(n)s righe con un altro importo o non presenti nel file."
+
+#, python-format
+msgid "%(n)s line of the file is not in the app"
+msgid_plural "%(n)s lines of the file are not in the app"
+msgstr[0] "%(n)s riga del file non è nell'app"
+msgstr[1] "%(n)s righe del file non sono nell'app"
+
+msgid "Add them with Import"
+msgstr "Aggiungili con Importa"
+
+msgid "Import shows a preview first: nothing is saved until you confirm."
+msgstr ""
+"Importa mostra prima un'anteprima: non si salva nulla finché non confermi."
+
+msgid ""
+"Statements and movements lists as the bank gave them, kept here to open from"
+" any device. They are not imported: to add the movements use Import."
+msgstr ""
+"Estratti conto e liste movimenti così come li dà la banca, conservati qui "
+"per aprirli da qualsiasi dispositivo. Non vengono importati: per aggiungere "
+"i movimenti usa Importa."
+
+msgid "Choose or drop one or more files"
+msgstr "Scegli o trascina uno o più file"
+
+msgid ""
+"PDF, CSV, Excel, OFX, QIF, text or images, up to 20 MB each. Type and period"
+" are read from the file name."
+msgstr ""
+"PDF, CSV, Excel, OFX, QIF, testo o immagini, fino a 20 MB ciascuno. Tipo e "
+"periodo vengono letti dal nome del file."
+
+msgid "From the file name"
+msgstr "Dal nome del file"
+
+msgid "Add documents"
+msgstr "Aggiungi documenti"
+
+msgid "reviewed"
+msgstr "rivisto"
+
+#, python-format
+msgid "%(n)s/%(t)s confirmed"
+msgstr "%(n)s/%(t)s confermati"
+
+msgid "not checkable"
+msgstr "non verificabile"
+
+msgid "other account"
+msgstr "altro conto"
+
+msgid "matches"
+msgstr "corrisponde"
+
+#, python-format
+msgid "%(m)s missing · %(e)s extra"
+msgstr "%(m)s mancanti · %(e)s in più"
+
+msgid "Review rows"
+msgstr "Rivedi righe"
+
+msgid "Movements"
+msgstr "Movimenti"
+
+#, python-format
+msgid "Delete %(n)s?"
+msgstr "Eliminare %(n)s?"
+
+msgid "Delete"
+msgstr "Elimina"
+
+msgid "No documents yet."
+msgstr "Ancora nessun documento."
+
+msgid "Like before"
+msgstr "Come le altre volte"
+
+msgid "Before it was one of these"
+msgstr "Le altre volte era uno di questi"
+
+msgid "seen on another account"
+msgstr "visto su un altro conto"
+
+#, python-format
+msgid "%(n)s time"
+msgid_plural "%(n)s times"
+msgstr[0] "%(n)s volta"
+msgstr[1] "%(n)s volte"
+
+msgid "last"
+msgstr "ultima"
+
+msgid "Confirmed on Review"
+msgstr "Confermato in Revisione"
+
+msgid "all confirmed"
+msgstr "tutti confermati"
+
+#, python-format
+msgid "%(n)s confirmed"
+msgstr "%(n)s confermati"
+
+msgid "Not checked yet: may still be what the import guessed"
+msgstr ""
+"Non ancora verificato: potrebbe essere ancora quello indovinato "
+"dall'importazione"
+
+msgid "none confirmed"
+msgstr "nessuno confermato"
+
+msgid "Use"
+msgstr "Usa"
+
+#, python-format
+msgid ""
+"Give this to all %(n)s uncategorised movements of this account with the same"
+" bank text?"
+msgstr ""
+"Dare questo a tutti i %(n)s movimenti senza categoria di questo conto con lo"
+" stesso testo della banca?"
+
+#, python-format
+msgid "Use for all %(n)s"
+msgstr "Usa per tutti i %(n)s"
+
+#, python-format
+msgid ""
+"This bank text was given %(n)s different answer before: check which one is "
+"right. Writing the same description the same way makes it a sure suggestion "
+"again."
+msgid_plural ""
+"This bank text was given %(n)s different answers before: check which one is "
+"right. Writing the same description the same way makes it a sure suggestion "
+"again."
+msgstr[0] ""
+"Questo testo della banca ha avuto %(n)s risposta diversa: controlla quale è "
+"giusta. Scrivendo la stessa descrizione sempre allo stesso modo il "
+"suggerimento torna sicuro."
+msgstr[1] ""
+"Questo testo della banca ha avuto %(n)s risposte diverse: controlla quale è "
+"giusta. Scrivendo la stessa descrizione sempre allo stesso modo il "
+"suggerimento torna sicuro."
+
+msgid "Order"
+msgstr "Ordine"
+
+msgid "Per page"
+msgstr "Per pagina"
+
+msgid "Saved filters"
+msgstr "Salvati"
+
+msgid "Remove"
+msgstr "Rimuovi"
+
+msgid "Save these filters"
+msgstr "Salva questi filtri"
+
+msgid "Name, e.g. Food this month"
+msgstr "Nome, per es. Cibo questo mese"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Search"
+msgstr "Cerca"
+
+msgid "Description, shop, note…"
+msgstr "Descrizione, negozio, nota…"
+
+msgid "Filters"
+msgstr "Filtri"
+
+msgid "on"
+msgstr "attivi"
+
+msgid "Accounts"
+msgstr "Conti"
+
+msgid "Add an account"
+msgstr "Aggiungi un conto"
+
+msgid "+ Add an account (all when none)"
+msgstr "+ Aggiungi un conto (tutti se nessuno)"
+
+msgid "Only these categories"
+msgstr "Solo queste categorie"
+
+msgid "all"
+msgstr "tutte"
+
+msgid "Add a category"
+msgstr "Aggiungi una categoria"
+
+msgid "+ Add a category (all when none)"
+msgstr "+ Aggiungi una categoria (tutte se nessuna)"
+
+msgid "Leave out these categories"
+msgstr "Escludi queste categorie"
+
+msgid "Leave out a category"
+msgstr "Escludi una categoria"
+
+msgid "+ Leave out a category"
+msgstr "+ Escludi una categoria"
+
+msgid "Add a tag"
+msgstr "Aggiungi un tag"
+
+msgid "+ Add a tag (any of them)"
+msgstr "+ Aggiungi un tag (uno qualsiasi)"
+
+msgid "Leave out these tags"
+msgstr "Escludi questi tag"
+
+msgid "Leave out a tag"
+msgstr "Escludi un tag"
+
+msgid "+ Leave out a tag"
+msgstr "+ Escludi un tag"
+
+msgid "Amount from"
+msgstr "Importo da"
+
+msgid "Amount up to"
+msgstr "Importo fino a"
+
+msgid "All"
+msgstr "Tutti"
+
+msgid ""
+"Amounts without sign, in the account's currency: from 500 finds −500 and "
+"+500. Choose a currency to compare like with like."
+msgstr ""
+"Importi senza segno, nella valuta del conto: da 500 trova −500 e +500. "
+"Scegli una valuta per confrontare importi omogenei."
+
+msgid "Everyone"
+msgstr "Tutti"
+
+msgid "Added by"
+msgstr "Aggiunto da"
+
+msgid "Status"
+msgstr "Stato"
+
+msgid "From"
+msgstr "Dal"
+
+msgid "To"
+msgstr "Al"
+
+msgid "Apply"
+msgstr "Applica"
+
+msgid "Clear"
+msgstr "Azzera"
+
+msgid "Goal"
+msgstr "Obiettivo"
+
+msgid "today"
+msgstr "oggi"
+
+msgid "Reached!"
+msgstr "Raggiunto!"
+
+msgid "On track"
+msgstr "In linea"
+
+msgid "Behind"
+msgstr "In ritardo"
+
+msgid "The date has passed"
+msgstr "La data è passata"
+
+#, python-format
+msgid "%(s)s %(c)s a month × 12 ÷ %(w)s%%"
+msgstr "%(s)s %(c)s al mese × 12 ÷ %(w)s%%"
+
+msgid "Edit"
+msgstr "Modifica"
+
+msgid "Relax a bit, line of today"
+msgstr "Rilassati un po', linea di oggi"
+
+msgid "You are above it"
+msgstr "Sei sopra"
+
+#, python-format
+msgid "You have %(p)s%% of it"
+msgstr "Ne hai il %(p)s%%"
+
+msgid "You can relax from"
+msgstr "Puoi rilassarti da"
+
+msgid "not by that date"
+msgstr "non entro quella data"
+
+#, python-format
+msgid "with %(a)s"
+msgstr "con %(a)s"
+
+msgid "Financial freedom"
+msgstr "Libertà finanziaria"
+
+msgid "over 50 years"
+msgstr "oltre 50 anni"
+
+msgid "not reached"
+msgstr "non si raggiunge"
+
+#, python-format
+msgid "saving %(a)s a month"
+msgstr "risparmiando %(a)s al mese"
+
+#, python-format
+msgid "Savings needed a month, for %(d)s"
+msgstr "Risparmio necessario al mese, per %(d)s"
+
+msgid "What your money pays now, a month"
+msgstr "Quanto ti pagano ora i tuoi soldi, al mese"
+
+#, python-format
+msgid "the goal: %(a)s"
+msgstr "l'obiettivo: %(a)s"
+
+#, python-format
+msgid "Growth so far a month (last %(n)s months)"
+msgstr "Crescita finora al mese (ultimi %(n)s mesi)"
+
+msgid "Net worth"
+msgstr "Patrimonio netto"
+
+msgid "Your plan"
+msgstr "Il tuo piano"
+
+msgid "Relax a bit"
+msgstr "Rilassati un po'"
+
+msgid "The way to the goal"
+msgstr "La strada verso l'obiettivo"
+
+msgid "Relax"
+msgstr "Relax"
+
+#, python-format
+msgid ""
+"Relax a bit: above this line you can stop saving. What you have grows to the"
+" goal by %(d)s on its own, as long as your work pays your spending until "
+"then."
+msgstr ""
+"Rilassati un po': sopra questa linea puoi smettere di risparmiare. Quello "
+"che hai cresce da solo fino all'obiettivo entro %(d)s, purché il lavoro "
+"paghi le tue spese fino ad allora."
+
+msgid "Choose the month you want to live on it"
+msgstr "Scegli il mese da cui vuoi viverci"
+
+msgid "to see the line where you can relax a bit."
+msgstr "per vedere la linea dove puoi rilassarti un po'."
+
+#, python-format
+msgid ""
+"In today's money: return %(r)s%% − inflation %(i)s%% = %(n)s%% a year; you "
+"take out %(w)s%% a year. All your net worth is counted as invested, every "
+"year the same: real years go up and down."
+msgstr ""
+"In soldi di oggi: rendimento %(r)s%% − inflazione %(i)s%% = %(n)s%% l'anno; "
+"prelevi il %(w)s%% l'anno. Tutto il patrimonio è contato come investito, "
+"uguale ogni anno: gli anni veri salgono e scendono."
+
+#, python-format
+msgid "In the prices of %(d)s the goal is %(a)s."
+msgstr "Ai prezzi di %(d)s l'obiettivo è %(a)s."
+
+#, python-format
+msgid "No exchange rate from %(a)s to %(b)s: the progress cannot be shown."
+msgstr "Nessun cambio da %(a)s a %(b)s: non si può mostrare l'avanzamento."
+
+msgid "First page"
+msgstr "Prima pagina"
+
+msgid "Previous page"
+msgstr "Pagina precedente"
+
+msgid "Page"
+msgstr "Pagina"
+
+msgid "Go"
+msgstr "Vai"
+
+msgid "Next page"
+msgstr "Pagina successiva"
+
+msgid "Last page"
+msgstr "Ultima pagina"
+
+msgid "No description"
+msgstr "Senza descrizione"
+
+#, python-format
+msgid "Paid %(a)s %(c)s"
+msgstr "Pagato %(a)s %(c)s"
+
+msgid "estimated: the bank's amount will replace it"
+msgstr "stima: verrà sostituita dall'importo della banca"
+
+msgid "Transfer between own accounts"
+msgstr "Giroconto tra conti propri"
+
+msgid "account owner"
+msgstr "titolare del conto"
+
+msgid "Value date"
+msgstr "Data valuta"
+
+msgid "Bank description"
+msgstr "Descrizione della banca"
+
+msgid "Added"
+msgstr "Aggiunto"
+
+#, python-format
+msgid "Imported from %(f)s"
+msgstr "Importato da %(f)s"
+
+msgid "Imported from the Sheets history"
+msgstr "Importato dallo storico dei fogli Google"
+
+#, python-format
+msgid "By %(n)s"
+msgstr "Da %(n)s"
+
+msgid "Checked"
+msgstr "Controllato"
+
+msgid "Read-only: the account belongs to the other person."
+msgstr "Solo lettura: il conto è dell'altra persona."
+
+msgid "New account"
+msgstr "Nuovo conto"
+
+msgid "Cash wallet"
+msgstr "Portafoglio contanti"
+
+msgid "In the wallet, according to the app"
+msgstr "Nel portafoglio, secondo l'app"
+
+msgid ""
+"ATM withdrawals come in, cash payments you add go out. Count the real cash "
+"now and then: what nobody wrote down is added as Cash › Not tracked, so the "
+"spending is right."
+msgstr ""
+"I prelievi al bancomat entrano, i pagamenti in contanti che aggiungi escono."
+" Ogni tanto conta i contanti veri: quello che nessuno ha scritto viene "
+"aggiunto come Contanti › Non tracciati, così le spese sono giuste."
+
+msgid "Cash counted"
+msgstr "Contanti contati"
+
+msgid "Count the cash"
+msgstr "Conta i contanti"
+
+#, python-format
+msgid "Last count: %(d)s."
+msgstr "Ultimo conteggio: %(d)s."
+
+msgid "ATM withdrawals"
+msgstr "Prelievi al bancomat"
+
+#, python-format
+msgid ""
+"%(n)s withdrawal since %(d)s is still counted as spending (%(t)s %(c)s)."
+msgid_plural ""
+"%(n)s withdrawals since %(d)s are still counted as spending (%(t)s %(c)s)."
+msgstr[0] ""
+"%(n)s prelievo dal %(d)s è ancora contato come spesa (%(t)s %(c)s)."
+msgstr[1] ""
+"%(n)s prelievi dal %(d)s sono ancora contati come spesa (%(t)s %(c)s)."
+
+msgid "Move them into the wallet"
+msgstr "Spostali nel portafoglio"
+
+#, python-format
+msgid ""
+"Every ATM withdrawal since %(d)s is in the wallet. New ones go in by "
+"themselves when a statement is imported; earlier ones stay as spending (set "
+"the opening date to change that)."
+msgstr ""
+"Ogni prelievo al bancomat dal %(d)s è nel portafoglio. I nuovi entrano da "
+"soli quando importi un estratto conto; quelli precedenti restano spese "
+"(cambia la data di apertura per modificarlo)."
+
+msgid "Logo, colour, order and what shows on the overview."
+msgstr "Logo, colore, ordine e cosa appare nella panoramica."
+
+msgid "not on the overview"
+msgstr "non in panoramica"
+
+msgid "closed"
+msgstr "chiusa"
+
+msgid "Say or type: coffee 2 euro"
+msgstr "Di' o scrivi: caffè 2 euro"
+
+msgid "Say or type the expense"
+msgstr "Di' o scrivi la spesa"
+
+msgid "Language you speak"
+msgstr "Lingua in cui parli"
+
+msgid "Speak"
+msgstr "Parla"
+
+msgid "Fill"
+msgstr "Compila"
+
+msgid "Empty the whole form"
+msgstr "Svuota tutto il modulo"
+
+msgid "From account"
+msgstr "Dal conto"
+
+msgid ""
+"Both movements are saved at once, linked, under Banks › Giroconto: neither "
+"counts as spending or income. When the statements are imported, each is "
+"matched and gets the bank's amount."
+msgstr ""
+"I due movimenti sono salvati insieme, collegati, in Banche › Giroconto: "
+"nessuno dei due conta come spesa o entrata. Quando importi gli estratti "
+"conto, ognuno viene abbinato e prende l'importo della banca."
+
+msgid "Spent by someone else, or shared?"
+msgstr "Spesa di qualcun altro, o condivisa?"
+
+msgid "Paid in another currency?"
+msgstr "Pagato in un'altra valuta?"
+
+msgid "No connection: saved on this phone, it will be sent automatically."
+msgstr ""
+"Nessuna connessione: salvato sul telefono, verrà inviato automaticamente."
+
+msgid "Waiting to be sent:"
+msgstr "In attesa di invio:"
+
+msgid "Listening… say all you want, then tap the microphone again."
+msgstr ""
+"In ascolto… di' tutto quello che vuoi, poi tocca di nuovo il microfono."
+
+msgid "Understanding…"
+msgstr "Sto capendo…"
+
+msgid "Not understood now: check the connection and try again."
+msgstr "Non capito ora: controlla la connessione e riprova."
+
+msgid ""
+"The microphone is blocked: allow it for this site in the browser settings."
+msgstr ""
+"Il microfono è bloccato: consentilo per questo sito nelle impostazioni del "
+"browser."
+
+msgid "Nothing heard: tap the microphone and try again."
+msgstr "Non ho sentito nulla: tocca il microfono e riprova."
+
+msgid "Filled in: check and save."
+msgstr "Compilato: controlla e salva."
+
+msgid "No amount understood: type it in."
+msgstr "Importo non capito: scrivilo."
+
+msgid "Also heard (tap to fill after saving this one):"
+msgstr "Ho sentito anche (tocca per compilare dopo aver salvato questo):"
+
+msgid ""
+"(The AI is not available right now, so it was read with simple rules: one "
+"movement only, the category may be wrong.)"
+msgstr ""
+"(L'AI non è disponibile ora, quindi è stato letto con regole semplici: un "
+"solo movimento, la categoria potrebbe essere sbagliata.)"
+
+msgid "New asset"
+msgstr "Nuovo bene"
+
+msgid "Assets"
+msgstr "Beni"
+
+msgid "Delete this asset?"
+msgstr "Eliminare questo bene?"
+
+msgid "Things you own that lose value every year."
+msgstr "Cose che possiedi e che perdono valore ogni anno."
+
+msgid "Add"
+msgstr "Aggiungi"
+
+#, python-format
+msgid "%(p)s %(c)s · bought %(d)s"
+msgstr "%(p)s %(c)s · acquistato %(d)s"
+
+msgid "gone"
+msgstr "non più posseduto"
+
+msgid "No assets yet."
+msgstr "Nessun bene."
+
+msgid ""
+"An asset is worth its price from the purchase month; every 1 January it "
+"loses the first-year rate the first time, then the yearly rate."
+msgstr ""
+"Un bene vale il suo prezzo dal mese di acquisto; ogni 1° gennaio perde la "
+"percentuale del primo anno la prima volta, poi quella annuale."
+
+msgid "New budget"
+msgstr "Nuovo budget"
+
+msgid "Budgets"
+msgstr "Budget"
+
+msgid ""
+"Household: every movement of the category on the accounts you can see. A "
+"person: their movements, plus half of the shared ones. Transfers between own"
+" accounts never count."
+msgstr ""
+"Famiglia: ogni movimento della categoria sui conti che vedi. Una persona: i "
+"suoi movimenti, più metà di quelli condivisi. I giroconti non contano mai."
+
+msgid "Delete this budget?"
+msgstr "Eliminare questo budget?"
+
+msgid ""
+"A monthly limit per category. Amber: spending is ahead of the month. Red: "
+"over the limit."
+msgstr ""
+"Un limite mensile per categoria. Ambra: le spese sono più avanti del mese. "
+"Rosso: oltre il limite."
+
+msgid ""
+"No budgets yet. Add one for the categories you want to keep an eye on, e.g. "
+"Restaurants 8,000 THB a month."
+msgstr ""
+"Ancora nessun budget. Aggiungine uno per le categorie che vuoi tenere "
+"d'occhio, per esempio Ristoranti 8.000 THB al mese."
+
+msgid "Categories"
+msgstr "Categorie"
+
+msgid "Movements get a specific category; the general one follows from it."
+msgstr "I movimenti hanno una categoria specifica; quella generale ne deriva."
+
+#, python-format
+msgid "%(n)s movement"
+msgid_plural "%(n)s movements"
+msgstr[0] "%(n)s movimento"
+msgstr[1] "%(n)s movimenti"
+
+msgid ""
+"No specific categories: it cannot be chosen for a movement until you add "
+"one."
+msgstr ""
+"Nessuna categoria specifica: non si può usare per un movimento finché non ne"
+" aggiungi una."
+
+msgid "New specific category"
+msgstr "Nuova categoria specifica"
+
+msgid "New general category"
+msgstr "Nuova categoria generale"
+
+msgid "How it counts"
+msgstr "Come viene conteggiata"
+
+msgid "Specific categories"
+msgstr "Categorie specifiche"
+
+msgid "Delete this category?"
+msgstr "Eliminare questa categoria?"
+
+#, python-format
+msgid "Its %(n)s movement goes to"
+msgid_plural "Its %(n)s movements go to"
+msgstr[0] "Il suo movimento va in"
+msgstr[1] "I suoi %(n)s movimenti vanno in"
+
+msgid "Checklist"
+msgstr "Checklist"
+
+msgid ""
+"Payments that should happen every month, and the statements to import. "
+"Ticked by themselves when the movement is in the app."
+msgstr ""
+"I pagamenti che devono esserci ogni mese e gli estratti da importare. Si "
+"spuntano da soli quando il movimento è nell'app."
+
+msgid "Expected payment"
+msgstr "Pagamento previsto"
+
+msgid "Previous month"
+msgstr "Mese precedente"
+
+#, python-format
+msgid "Payments in %(m)s"
+msgstr "Pagamenti di %(m)s"
+
+msgid "Next month"
+msgstr "Mese successivo"
+
+msgid ""
+"No expected payments for this month. Add the ones you must not forget, e.g. "
+"the rent before the 16th."
+msgstr ""
+"Nessun pagamento previsto per questo mese. Aggiungi quelli da non "
+"dimenticare, per esempio l'affitto entro il 16."
+
+msgid "Statements to import"
+msgstr "Estratti da importare"
+
+msgid "Import"
+msgstr "Importa"
+
+msgid ""
+"No account is in the checklist: set Statement to import on the account's "
+"page."
+msgstr ""
+"Nessun conto è nella checklist: imposta Estratto da importare nella pagina "
+"del conto."
+
+msgid "Currencies"
+msgstr "Valute"
+
+msgid "The currencies you can use for accounts, movements and totals."
+msgstr "Le valute che puoi usare per conti, movimenti e totali."
+
+msgid "Rates"
+msgstr "Cambi"
+
+msgid "Last rate"
+msgstr "Ultimo cambio"
+
+msgid "base currency"
+msgstr "valuta di base"
+
+msgid "downloaded every day"
+msgstr "scaricati ogni giorno"
+
+msgid "typed by hand"
+msgstr "inseriti a mano"
+
+msgid "no rate yet"
+msgstr "ancora nessun cambio"
+
+msgid "Turn off"
+msgstr "Disattiva"
+
+msgid "Turn on"
+msgstr "Attiva"
+
+msgid "Add a currency"
+msgstr "Aggiungi una valuta"
+
+msgid "Code"
+msgstr "Codice"
+
+msgid "Optional"
+msgstr "Facoltativo"
+
+msgid ""
+"About 30 currencies (GBP, SGD, MYR, IDR, JPY…) get their rates from the "
+"European Central Bank every day, history included. For the others (e.g. VND)"
+" type the rates by hand."
+msgstr ""
+"Circa 30 valute (GBP, SGD, MYR, IDR, JPY…) ricevono i cambi dalla Banca "
+"Centrale Europea ogni giorno, storico incluso. Per le altre (es. VND) "
+"inserisci i cambi a mano."
+
+msgid "Type a rate by hand"
+msgstr "Inserisci un cambio a mano"
+
+msgid "1 EUR ="
+msgstr "1 EUR ="
+
+msgid "A rate is used from its date until the next one."
+msgstr "Un cambio vale dalla sua data fino al successivo."
+
+msgid ""
+"It is ticked when a movement on the account, in that month, goes the same "
+"way with the amount within the tolerance (and the words or category, when "
+"set). After its day it turns red, unless the statement is not imported that "
+"far yet."
+msgstr ""
+"Si spunta quando un movimento sul conto, in quel mese, va nella stessa "
+"direzione con l'importo entro la tolleranza (e le parole o la categoria, se "
+"impostate). Dopo il suo giorno diventa rosso, a meno che l'estratto non sia "
+"ancora importato fin lì."
+
+msgid "Delete this expected payment?"
+msgstr "Eliminare questo pagamento previsto?"
+
+msgid ""
+"Moving house or changing the day? Better set Until on this one and add a new"
+" one: the past months stay right."
+msgstr ""
+"Cambi casa o giorno? Meglio impostare Fino a su questo e aggiungerne uno "
+"nuovo: i mesi passati restano giusti."
+
+#, python-format
+msgid "Fees of %(n)s"
+msgstr "Commissioni di %(n)s"
+
+msgid "Replace the overnight rules of this account with Fineco's?"
+msgstr "Sostituire le regole overnight di questo conto con quelle Fineco?"
+
+msgid "Load Fineco rules"
+msgstr "Carica regole Fineco"
+
+msgid "Commissions and fees"
+msgstr "Commissioni e costi"
+
+msgid "Overnight financing"
+msgstr "Finanziamento overnight"
+
+#, python-format
+msgid ""
+"Per night: value × %% a year / 360. Reference = interest rate of the "
+"instrument's currency. A negative %% is received. The most specific line "
+"wins."
+msgstr ""
+"Per notte: controvalore × %% annuo / 360. Riferimento = tasso d'interesse "
+"della valuta dello strumento. Una %% negativa si riceve. Vince la riga più "
+"specifica."
+
+msgid "new"
+msgstr "nuova"
+
+msgid ""
+"The costs of each bank and broker, used to estimate what open positions "
+"cost."
+msgstr ""
+"I costi di ogni banca e broker, usati per stimare quanto costano le "
+"posizioni aperte."
+
+#, python-format
+msgid "%(n)s overnight rule"
+msgid_plural "%(n)s overnight rules"
+msgstr[0] "%(n)s regola overnight"
+msgstr[1] "%(n)s regole overnight"
+
+msgid "no overnight rules"
+msgstr "nessuna regola overnight"
+
+msgid "commission"
+msgstr "commissione"
+
+msgid "stamp duty"
+msgstr "imposta di bollo"
+
+msgid ""
+"Reference rates (for the overnight costs), instruments and their types are "
+"on the Operations page."
+msgstr ""
+"Tassi di riferimento (per i costi overnight), strumenti e loro tipi sono "
+"nella pagina Operazioni."
+
+msgid "Operations"
+msgstr "Operazioni"
+
+msgid ""
+"Simulator: trading returns in two phases, bear years, savings per year and "
+"four spending scenarios."
+msgstr ""
+"Simulatore: rendimenti del trading in due fasi, anni bear, risparmio per "
+"anno e quattro scenari di spesa."
+
+msgid "Net worth today"
+msgstr "Patrimonio oggi"
+
+msgid "Use as starting capital"
+msgstr "Usa come capitale iniziale"
+
+msgid "Spending, last 12 months"
+msgstr "Spese, ultimi 12 mesi"
+
+msgid "month"
+msgstr "mese"
+
+msgid "year"
+msgstr "anno"
+
+#, python-format
+msgid "%(r)s%% of the net worth"
+msgstr "%(r)s%% del patrimonio"
+
+msgid ""
+"Paid in the work tax payment categories (Work taxes settings): paid while "
+"working, so not spending in FIRE. They still come off the monthly savings."
+msgstr ""
+"Pagate nelle categorie dei pagamenti delle tasse sul lavoro (impostazioni "
+"Tasse sul lavoro): si pagano lavorando, quindi in FIRE non sono spese. "
+"Restano tolte dai risparmi mensili."
+
+#, python-format
+msgid "Work taxes left out: €%(t)s/month"
+msgstr "Tasse sul lavoro escluse: €%(t)s/mese"
+
+msgid "Net worth growth"
+msgstr "Crescita del patrimonio"
+
+msgid "average of the last 12 months"
+msgstr "media degli ultimi 12 mesi"
+
+#, python-format
+msgid "What your money pays today (at %(wr)s%%)"
+msgstr "Quanto ti pagano i tuoi soldi oggi (al %(wr)s%%)"
+
+#, python-format
+msgid "%(y)s years of your spending"
+msgstr "%(y)s anni delle tue spese"
+
+msgid "Your current spending"
+msgstr "Le tue spese attuali"
+
+#, python-format
+msgid "Scenario %(n)s"
+msgstr "Scenario %(n)s"
+
+msgid "threshold"
+msgstr "soglia"
+
+msgid "No threshold (spending or withdrawal rate is 0)."
+msgstr "Nessuna soglia (spesa o withdraw rate a 0)."
+
+msgid "Not reachable at this pace: the net worth is not growing."
+msgstr "Non raggiungibile a questo ritmo: il patrimonio non sta crescendo."
+
+msgid "More than 50 years at this pace."
+msgstr "Più di 50 anni a questo ritmo."
+
+#, python-format
+msgid "About %(y)s years and %(m)s months at this pace (%(d)s)."
+msgstr "Circa %(y)s anni e %(m)s mesi a questo ritmo (%(d)s)."
+
+#, python-format
+msgid "Invested at %(r)s%% + €%(s)s/month: more than 50 years."
+msgstr "Investendo al %(r)s%% + €%(s)s/mese: più di 50 anni."
+
+#, python-format
+msgid ""
+"Invested at %(r)s%% + €%(s)s/month: about %(y)s years and %(m)s months "
+"(%(d)s)."
+msgstr ""
+"Investendo al %(r)s%% + €%(s)s/mese: circa %(y)s anni e %(m)s mesi (%(d)s)."
+
+msgid "Yearly return of the money invested"
+msgstr "Rendimento annuo del denaro investito"
+
+msgid "Inflation"
+msgstr "Inflazione"
+
+msgid "Recalculate"
+msgstr "Ricalcola"
+
+#, python-format
+msgid ""
+"Own accounts, in EUR. At this pace = the net worth keeps growing as in the "
+"last 12 months (savings and returns together). Invested = all the net worth "
+"earns %(r)s%% a year above inflation, compounded, and every month you add "
+"€%(s)s (income minus spending, average of the last 12 months); the "
+"thresholds stay in today's euros. The projection below uses your trading "
+"assumptions instead."
+msgstr ""
+"Conti propri, in EUR. A questo ritmo = il patrimonio continua a crescere "
+"come negli ultimi 12 mesi (risparmi e rendimenti insieme). Investendo = "
+"tutto il patrimonio rende il %(r)s%% l'anno oltre l'inflazione, con "
+"l'interesse composto, e ogni mese aggiungi €%(s)s (entrate meno uscite, "
+"media degli ultimi 12 mesi); le soglie restano in euro di oggi. La "
+"proiezione qui sotto usa invece le tue ipotesi di trading."
+
+msgid "Trading"
+msgstr "Trading"
+
+msgid "Phase 1 – aggressive (below the threshold)"
+msgstr "Fase 1 – aggressiva (sotto la soglia)"
+
+msgid "Return in a bull year"
+msgstr "Rendimento in un anno bull"
+
+msgid "Loss in a bear year"
+msgstr "Perdita in un anno bear"
+
+msgid "Extra rebound after a bear year"
+msgstr "Extra rimbalzo dopo un anno bear"
+
+msgid "Threshold for phase 2"
+msgstr "Soglia passaggio fase 2"
+
+msgid "Phase 2 – conservative (above the threshold)"
+msgstr "Fase 2 – conservativa (sopra la soglia)"
+
+msgid "A bear year every"
+msgstr "Un anno bear ogni"
+
+msgid "years"
+msgstr "anni"
+
+msgid "Starting capital"
+msgstr "Capitale iniziale"
+
+msgid "First year"
+msgstr "Anno di partenza"
+
+msgid "Last year"
+msgstr "Anno di fine"
+
+msgid "Monthly savings per year"
+msgstr "Risparmio mensile per anno"
+
+msgid ""
+"How much you can put aside every month in each year (raises, extra costs…)."
+msgstr ""
+"Quanto riesci a mettere da parte ogni mese in ciascun anno (aumenti di "
+"stipendio, spese extra…)."
+
+msgid "Monthly spending in FIRE"
+msgstr "Spesa mensile in FIRE"
+
+msgid "Spending a month"
+msgstr "Spesa al mese"
+
+msgid "Withdrawal rate"
+msgstr "Withdraw rate"
+
+msgid "Stop working (year)"
+msgstr "Stop lavoro (anno)"
+
+msgid ""
+"Stop working = 0: FIRE as soon as the threshold is reached. A year: you keep"
+" working until then, even if the threshold is reached earlier."
+msgstr ""
+"Stop lavoro = 0: FIRE appena raggiunta la soglia. Un anno: continui a "
+"lavorare fino ad allora, anche se la soglia è raggiunta prima."
+
+msgid "Reset every setting to the default values?"
+msgstr "Vuoi riportare tutti i settaggi ai valori di default?"
+
+msgid "Reset"
+msgstr "Reset"
+
+msgid "Results per scenario"
+msgstr "Risultati per scenario"
+
+#, python-format
+msgid "Possible: %(y)s"
+msgstr "Possibile: %(y)s"
+
+#, python-format
+msgid "Possible: after %(y)s"
+msgstr "Possibile: oltre il %(y)s"
+
+#, python-format
+msgid "Stop: %(y)s"
+msgstr "Stop: %(y)s"
+
+msgid "Stop: automatic"
+msgstr "Stop: automatico"
+
+msgid "Threshold"
+msgstr "Soglia"
+
+#, python-format
+msgid "Capital %(y)s"
+msgstr "Cap. %(y)s"
+
+msgid "Saving"
+msgstr "Accumulo"
+
+msgid "Ready, still working"
+msgstr "Pronto, lavori ancora"
+
+msgid "FIRE"
+msgstr "FIRE"
+
+msgid "Capital year by year"
+msgstr "Capitale anno per anno"
+
+#, python-format
+msgid ""
+"Year by year – %(s)s/month · withdrawal rate %(wr)s%% · threshold %(t)s"
+msgstr "Anno per anno – %(s)s/mese · WR %(wr)s%% · soglia %(t)s"
+
+#, python-format
+msgid "stop %(y)s"
+msgstr "stop %(y)s"
+
+msgid "Year"
+msgstr "Anno"
+
+msgid "rebound"
+msgstr "rimb."
+
+msgid "ready to stop"
+msgstr "pronto"
+
+msgid "saving"
+msgstr "acc."
+
+#, python-format
+msgid "FIRE threshold = %(y)s/year ÷ %(wr)s%% = %(t)s."
+msgstr "Soglia FIRE = %(y)s/anno ÷ %(wr)s%% = %(t)s."
+
+#, python-format
+msgid "Threshold reached in %(y)s."
+msgstr "Soglia raggiunta nel %(y)s."
+
+msgid "Threshold not reached."
+msgstr "Soglia non raggiunta."
+
+#, python-format
+msgid "Chosen stop of work: %(y)s."
+msgstr "Stop lavoro scelto: %(y)s."
+
+msgid "FIRE as soon as the threshold is reached."
+msgstr "FIRE automatico appena raggiunta la soglia."
+
+#, python-format
+msgid "Capital at the end of %(y)s: %(c)s"
+msgstr "Capitale finale %(y)s: %(c)s"
+
+msgid "the plan pays for itself."
+msgstr "piano autosufficiente."
+
+msgid "the capital is shrinking: lower the withdrawal rate or the spending."
+msgstr "capitale in erosione – abbassa WR o spese."
+
+msgid "Overview"
+msgstr "Panoramica"
+
+#, python-format
+msgid "%(n)s transaction this month has no category."
+msgid_plural "%(n)s transactions this month have no category."
+msgstr[0] "%(n)s movimento di questo mese non ha categoria."
+msgstr[1] "%(n)s movimenti di questo mese non hanno categoria."
+
+msgid "Self-check"
+msgstr "Controllo automatico"
+
+#, python-format
+msgid "%(n)s possible transfer between your accounts to check."
+msgid_plural "%(n)s possible transfers between your accounts to check."
+msgstr[0] "%(n)s possibile giroconto tra i tuoi conti da controllare."
+msgstr[1] "%(n)s possibili giroconti tra i tuoi conti da controllare."
+
+#, python-format
+msgid "No exchange rate yet for %(c)s: those amounts are not in the totals."
+msgstr "Nessun tasso di cambio per %(c)s: quegli importi non sono nei totali."
+
+msgid "Money in this month"
+msgstr "Entrate del mese"
+
+msgid "Money out this month"
+msgstr "Uscite del mese"
+
+#, python-format
+msgid ""
+"In %(c)s. Transfers between your accounts and trading are left out; a refund"
+" is money in."
+msgstr ""
+"In %(c)s. Giroconti tra i tuoi conti e trading esclusi; un rimborso è "
+"un'entrata."
+
+msgid "read-only"
+msgstr "sola lettura"
+
+msgid "no price yet"
+msgstr "ancora nessun prezzo"
+
+msgid "Account settings"
+msgstr "Impostazioni del conto"
+
+msgid "No accounts yet. Ask the admin to create them."
+msgstr "Nessun conto. Chiedi all'amministratore di crearli."
+
+#, python-format
+msgid "%(y)s so far"
+msgstr "%(y)s finora"
+
+#, python-format
+msgid "Spending %(y)s"
+msgstr "Uscite %(y)s"
+
+#, python-format
+msgid "%(p)s%% vs %(y)s"
+msgstr "%(p)s%% rispetto al %(y)s"
+
+#, python-format
+msgid "Spending %(y)s, same months"
+msgstr "Uscite %(y)s, stessi mesi"
+
+#, python-format
+msgid "Whole %(y)s: −%(t)s"
+msgstr "Tutto il %(y)s: −%(t)s"
+
+#, python-format
+msgid "Income %(y)s"
+msgstr "Entrate %(y)s"
+
+#, python-format
+msgid "Income %(y)s, same months"
+msgstr "Entrate %(y)s, stessi mesi"
+
+#, python-format
+msgid "In %(c)s, your accounts and the shared ones."
+msgstr "In %(c)s, i tuoi conti e quelli condivisi."
+
+#, python-format
+msgid "Income and spending per month in %(y)s"
+msgstr "Entrate e uscite per mese nel %(y)s"
+
+msgid "Reports"
+msgstr "Report"
+
+msgid "Spending"
+msgstr "Spese"
+
+msgid "income − spending"
+msgstr "entrate − uscite"
+
+msgid "Planned payments this month"
+msgstr "Pagamenti previsti questo mese"
+
+msgid "Budgets this month"
+msgstr "Budget di questo mese"
+
+msgid "Top spending this month"
+msgstr "Spese principali del mese"
+
+msgid "Latest transactions"
+msgstr "Ultimi movimenti"
+
+msgid "See all"
+msgstr "Vedi tutti"
+
+#, python-format
+msgid "Partly imported: %(n)s of %(t)s"
+msgstr "Importato in parte: %(n)s di %(t)s"
+
+msgid "Time of day"
+msgstr "Ora del giorno"
+
+#, python-format
+msgid ""
+"%(n)s movement of this statement has no time yet. The statement prints it: "
+"add it from the file."
+msgid_plural ""
+"%(n)s movements of this statement have no time yet. The statement prints it:"
+" add them from the file."
+msgstr[0] ""
+"%(n)s movimento di questo estratto conto non ha ancora l'ora. L'estratto "
+"conto la riporta: aggiungila dal file."
+msgstr[1] ""
+"%(n)s movimenti di questo estratto conto non hanno ancora l'ora. L'estratto "
+"conto la riporta: aggiungile dal file."
+
+msgid "PDF password, if the file is locked"
+msgstr "Password del PDF, se il file è bloccato"
+
+msgid "Add the times"
+msgstr "Aggiungi gli orari"
+
+msgid ""
+"Only the time is added; nothing else changes. The password is used only to "
+"open the file now and is never saved."
+msgstr ""
+"Viene aggiunta solo l'ora; nient'altro cambia. La password serve solo ad "
+"aprire il file adesso e non viene mai salvata."
+
+msgid "The statement adds up: opening + movements = closing."
+msgstr "L'estratto conto torna: saldo iniziale + movimenti = saldo finale."
+
+msgid ""
+"This file has no balances, so the app cannot check it against the bank. "
+"After importing, compare the account balance with your bank app."
+msgstr ""
+"Questo file non contiene saldi, quindi l'app non può verificarlo con la "
+"banca. Dopo l'importazione confronta il saldo del conto con l'app della "
+"banca."
+
+#, python-format
+msgid "Account number on the statement: %(ref)s"
+msgstr "Numero di conto sull'estratto conto: %(ref)s"
+
+msgid "It continues exactly from the balance already in the app."
+msgstr "Continua esattamente dal saldo già presente nell'app."
+
+#, python-format
+msgid ""
+"Before this statement the app has a balance of %(app)s, but the statement "
+"starts from %(st)s. A previous statement or some entries may be missing."
+msgstr ""
+"Prima di questo estratto conto l'app ha un saldo di %(app)s, ma l'estratto "
+"conto parte da %(st)s. Potrebbe mancare un estratto precedente o qualche "
+"movimento."
+
+msgid ""
+"After the import the app balance equals the statement's closing balance."
+msgstr ""
+"Dopo l'importazione il saldo dell'app è uguale al saldo finale dell'estratto"
+" conto."
+
+#, python-format
+msgid "After the import the app balance at the end of the period is %(app)s."
+msgstr "Dopo l'importazione il saldo dell'app a fine periodo è %(app)s."
+
+msgid "Matched"
+msgstr "Abbinati"
+
+msgid "Imported now"
+msgstr "Importati ora"
+
+#, python-format
+msgid ""
+"Set the account's opening balance to %(st)s (first statement for this "
+"account)"
+msgstr ""
+"Imposta il saldo iniziale del conto a %(st)s (primo estratto conto per "
+"questo conto)"
+
+msgid "Select all"
+msgstr "Seleziona tutto"
+
+msgid "Import this row"
+msgstr "Importa questa riga"
+
+msgid "Imported"
+msgstr "Importato"
+
+msgid "as last time"
+msgstr "come l'ultima volta"
+
+msgid "Matches your entry"
+msgstr "Corrisponde al tuo inserimento"
+
+msgid "Only this"
+msgstr "Solo questa"
+
+msgid "Import selected"
+msgstr "Importa selezionate"
+
+msgid ""
+"Leave out the rows not imported? You can upload the same file again later."
+msgstr ""
+"Lasciare fuori le righe non importate? Potrai caricare di nuovo lo stesso "
+"file più tardi."
+
+msgid "Finish, leave the rest"
+msgstr "Chiudi, lascia il resto"
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "Bank emails"
+msgstr "Email della banca"
+
+msgid ""
+"Thai statements often say only “PMT. PROMPTPAY mPhone”. The email the bank "
+"sends for each payment says who was paid and at what time: this fills them "
+"in."
+msgstr ""
+"Gli estratti conto thailandesi spesso dicono solo “PMT. PROMPTPAY mPhone”. "
+"L'email che la banca manda per ogni pagamento dice chi è stato pagato e a "
+"che ora: qui li completi."
+
+msgid ""
+"Export your mail from Gmail with Google Takeout (Mail, <em>.mbox</em>)."
+msgstr "Esporta la posta da Gmail con Google Takeout (Mail, <em>.mbox</em>)."
+
+msgid "On your computer, in the app's folder, run:"
+msgstr "Sul tuo computer, nella cartella dell'app, esegui:"
+
+msgid ""
+"It keeps only the Bangkok Bank and KBank payment emails and writes "
+"bank_emails.json (about 1 MB). The rest of your mail stays on your computer."
+msgstr ""
+"Tiene solo le email dei pagamenti di Bangkok Bank e KBank e scrive "
+"bank_emails.json (circa 1 MB). Il resto della posta resta sul tuo computer."
+
+msgid "Upload bank_emails.json here."
+msgstr "Carica qui bank_emails.json."
+
+msgid "Bank emails file"
+msgstr "File delle email della banca"
+
+msgid ""
+"Each email is matched to its movement by account, day and amount (and the "
+"time, when the statement has it). You see what would change before anything "
+"is saved. Only the payee and the time are filled in, and only where missing:"
+" amounts, dates, categories and confirmations are not touched. Nothing is "
+"added, except the emails of a period with no statement, and only if you tick"
+" it. Uploading the same file again changes nothing."
+msgstr ""
+"Ogni email viene abbinata al suo movimento per conto, giorno e importo (e "
+"l'ora, quando l'estratto conto ce l'ha). Vedi cosa cambierebbe prima che "
+"venga salvato qualcosa. Si completano solo beneficiario e ora, e solo dove "
+"mancano: importi, date, categorie e conferme non vengono toccati. Non si "
+"aggiunge nulla, tranne le email di un periodo senza estratto conto, e solo "
+"se lo spunti. Caricare di nuovo lo stesso file non cambia niente."
+
+msgid "Check before filling in"
+msgstr "Controlla prima di completare"
+
+#, python-format
+msgid ""
+"%(n)s movements would change: %(p)s get the payee, %(t)s the time. Nothing "
+"is saved until you press Fill in; tick “Leave out” on the ones that look "
+"wrong."
+msgstr ""
+"%(n)s movimenti cambierebbero: %(p)s ricevono il beneficiario, %(t)s l'ora. "
+"Niente viene salvato finché non premi Completa; spunta “Escludi” su quelli "
+"che sembrano sbagliati."
+
+msgid "Accounts not in the app (left out)"
+msgstr "Conti non presenti nell'app (esclusi)"
+
+msgid "Fill in"
+msgstr "Completa"
+
+#, python-format
+msgid ""
+"%(a)s, %(s)s – %(e)s: no statement. Add the %(n)s movements of these emails"
+msgstr ""
+"%(a)s, %(s)s – %(e)s: nessun estratto conto. Aggiungi i %(n)s movimenti di "
+"queste email"
+
+msgid ""
+"They come in unconfirmed, with the payee and the time, without a category. "
+"Check them on Review. If the statement of these days is imported later, it "
+"matches them."
+msgstr ""
+"Entrano non confermati, con beneficiario e ora, senza categoria. Controllali"
+" in Revisione. Se più avanti importi l'estratto conto di questi giorni, li "
+"abbina."
+
+#, python-format
+msgid "Balance at the end of %(d)s (the app)"
+msgstr "Saldo alla fine del %(d)s (nell'app)"
+
+msgid "Money in, in the emails"
+msgstr "Entrate, nelle email"
+
+msgid "Money out, in the emails"
+msgstr "Uscite, nelle email"
+
+msgid "Already in the app in these days"
+msgstr "Già nell'app in questi giorni"
+
+#, python-format
+msgid "Balance at the start of %(d)s (statement)"
+msgstr "Saldo all'inizio del %(d)s (estratto conto)"
+
+#, python-format
+msgid ""
+"<strong>Not in the emails</strong>: one more movement on %(d)s, so the "
+"balance matches the statement"
+msgstr ""
+"<strong>Not in the emails</strong>: un movimento in più il %(d)s, così il "
+"saldo coincide con l'estratto conto"
+
+msgid ""
+"The next statement prints no opening balance: the difference can't be worked"
+" out, so only the emails are added."
+msgstr ""
+"Il prossimo estratto conto non riporta il saldo iniziale: la differenza non "
+"si può calcolare, quindi si aggiungono solo le email."
+
+#, python-format
+msgid "Show the %(n)s movement"
+msgid_plural "Show the %(n)s movements"
+msgstr[0] "Mostra il movimento"
+msgstr[1] "Mostra i %(n)s movimenti"
+
+msgid "Leave out"
+msgstr "Escludi"
+
+msgid "Now"
+msgstr "Ora"
+
+msgid "From the email"
+msgstr "Dall'email"
+
+msgid ""
+"Nothing to fill in: every movement these emails are about already has its "
+"payee and time."
+msgstr ""
+"Niente da completare: ogni movimento di queste email ha già beneficiario e "
+"ora."
+
+#, python-format
+msgid "%(n)s email with no movement"
+msgid_plural "%(n)s emails with no movement"
+msgstr[0] "%(n)s email senza movimento"
+msgstr[1] "%(n)s email senza movimento"
+
+msgid ""
+"Usually a period whose statement is not imported yet. Import the statement "
+"and upload the emails again."
+msgstr ""
+"Di solito un periodo il cui estratto conto non è ancora importato. Importa "
+"l'estratto conto e carica di nuovo le email."
+
+msgid "Show them"
+msgstr "Mostrale"
+
+#, python-format
+msgid "the first %(n)s"
+msgstr "le prime %(n)s"
+
+msgid "Import a bank statement"
+msgstr "Importa un estratto conto"
+
+msgid ""
+"Fineco, Hype, Bangkok Bank and KBank: the bank and the account are "
+"recognised automatically."
+msgstr ""
+"Fineco, Hype, Bangkok Bank e KBank: la banca e il conto vengono riconosciuti"
+" automaticamente."
+
+#, python-format
+msgid ""
+"File ready: <b>%(kept)s</b>. Fix the field below and press the button again."
+msgstr ""
+"File pronto: <b>%(kept)s</b>. Correggi il campo qui sotto e premi di nuovo "
+"il pulsante."
+
+msgid "Choose or drop a statement"
+msgstr "Scegli o trascina un estratto conto"
+
+msgid "Account and format"
+msgstr "Conto e formato"
+
+msgid "Choose another file"
+msgstr "Scegli un altro file"
+
+msgid "Bank emails: who was paid, and when"
+msgstr "Email della banca: chi è stato pagato, e quando"
+
+msgid ""
+"fills in the payee of payments the statement does not name (Bangkok Bank, "
+"KBank)"
+msgstr ""
+"completa il beneficiario dei pagamenti che l'estratto conto non nomina "
+"(Bangkok Bank, KBank)"
+
+msgid "What is in the app"
+msgstr "Cosa c'è nell'app"
+
+msgid ""
+"For each account: the first and last movement, and the periods covered by "
+"the imported statements. A gap is a statement never imported, unless the "
+"balance did not change in it (no movements)."
+msgstr ""
+"Per ogni conto: il primo e l'ultimo movimento, e i periodi coperti dagli "
+"estratti conto importati. Un buco è un estratto conto mai importato, a meno "
+"che il saldo non sia cambiato (nessun movimento)."
+
+#, python-format
+msgid "Movements: %(first)s – %(last)s (%(n)s movement)"
+msgid_plural "Movements: %(first)s – %(last)s (%(n)s movements)"
+msgstr[0] "Movimenti: %(first)s – %(last)s (%(n)s movimento)"
+msgstr[1] "Movimenti: %(first)s – %(last)s (%(n)s movimenti)"
+
+msgid "No movements yet."
+msgstr "Ancora nessun movimento."
+
+msgid "Statements"
+msgstr "Estratti conto"
+
+#, python-format
+msgid "%(n)s file"
+msgid_plural "%(n)s files"
+msgstr[0] "%(n)s file"
+msgstr[1] "%(n)s file"
+
+msgid "none imported"
+msgstr "nessuno importato"
+
+#, python-format
+msgid "Complete since the account was opened (%(d)s) until %(e)s"
+msgstr "Completo dall'apertura del conto (%(d)s) fino al %(e)s"
+
+#, python-format
+msgid "Complete from %(d)s (balance then %(b)s) until %(e)s"
+msgstr "Completo dal %(d)s (saldo allora %(b)s) fino al %(e)s"
+
+#, python-format
+msgid "Opening date in Accounts: %(d)s"
+msgstr "Data di apertura in Conti: %(d)s"
+
+msgid "Missing"
+msgstr "Mancano"
+
+msgid ""
+"The balance at the end equals the balance at the start, and the app has no "
+"movement in these days."
+msgstr ""
+"Il saldo alla fine è uguale al saldo all'inizio, e nell'app non ci sono "
+"movimenti in questi giorni."
+
+msgid "No movements (balance unchanged)"
+msgstr "Nessun movimento (saldo invariato)"
+
+#, python-format
+msgid "Statement files of %(name)s"
+msgstr "Estratti conto di %(name)s"
+
+msgid "Previous imports"
+msgstr "Importazioni precedenti"
+
+msgid "All accounts"
+msgstr "Tutti i conti"
+
+#, python-format
+msgid "The newest %(n)s of %(total)s."
+msgstr "I %(n)s più recenti su %(total)s."
+
+msgid "Show all"
+msgstr "Mostra tutti"
+
+msgid "No imports yet."
+msgstr "Nessuna importazione."
+
+msgid "New instrument"
+msgstr "Nuovo strumento"
+
+msgid "Delete this instrument?"
+msgstr "Eliminare questo strumento?"
+
+#, python-format
+msgid "%(n)s text still in English"
+msgid_plural "%(n)s texts still in English"
+msgstr[0] "%(n)s testo ancora in inglese"
+msgstr[1] "%(n)s testi ancora in inglese"
+
+msgid "Search a text…"
+msgstr "Cerca un testo…"
+
+msgid "AI suggestions: check before saving"
+msgstr "Proposte dell'AI: controlla prima di salvare"
+
+msgid ""
+"Untick what you do not want, or correct the new text. Nothing is saved until"
+" you apply."
+msgstr ""
+"Togli la spunta a ciò che non vuoi o correggi il nuovo testo. Nulla è "
+"salvato finché non applichi."
+
+msgid "Before"
+msgstr "Prima"
+
+msgid "(still in English)"
+msgstr "(ancora in inglese)"
+
+msgid "After"
+msgstr "Dopo"
+
+msgid "Apply the ticked ones"
+msgstr "Applica quelli spuntati"
+
+msgid "Discard"
+msgstr "Scarta"
+
+msgid "AI: translate the missing ones on this page"
+msgstr "AI: traduci quelli mancanti di questa pagina"
+
+msgid "AI: check every text on this page"
+msgstr "AI: controlla tutti i testi di questa pagina"
+
+msgid "Ask the AI for this text"
+msgstr "Chiedi all'AI questo testo"
+
+msgid "Nothing matches."
+msgstr "Nessun risultato."
+
+#, python-format
+msgid "Keep the parts like %(ph)s exactly as they are: the app fills them in."
+msgstr "Lascia le parti come %(ph)s esattamente così: le compila l'app."
+
+msgid ""
+"Each person chooses one in Profile. Movements typed in another language are "
+"translated for them."
+msgstr ""
+"Ognuno ne sceglie una nel Profilo. I movimenti scritti in un'altra lingua "
+"vengono tradotti."
+
+msgid ""
+"The translator is not running here: descriptions are not translated and new "
+"languages cannot be built."
+msgstr ""
+"Il traduttore non è attivo qui: le descrizioni non vengono tradotte e non si"
+" possono creare nuove lingue."
+
+msgid "built in"
+msgstr "integrata"
+
+msgid "ready"
+msgstr "pronta"
+
+msgid "translating the app…"
+msgstr "sto traducendo l'app…"
+
+msgid "waiting for the translator (a few minutes)"
+msgstr "in attesa del traduttore (qualche minuto)"
+
+msgid "Correct texts"
+msgstr "Correggi i testi"
+
+msgid "Remove this language?"
+msgstr "Rimuovere questa lingua?"
+
+msgid "Add a language"
+msgstr "Aggiungi una lingua"
+
+msgid "Language"
+msgstr "Lingua"
+
+msgid ""
+"The app texts and the category names are translated automatically; you can "
+"correct any of them afterwards."
+msgstr ""
+"I testi dell'app e i nomi delle categorie vengono tradotti automaticamente; "
+"puoi correggerli dopo."
+
+msgid "My accounts"
+msgstr "I miei conti"
+
+msgid "Show"
+msgstr "Mostra"
+
+#, python-format
+msgid "No price or exchange rate for %(c)s: not included."
+msgstr "Nessun prezzo o cambio per %(c)s: non incluso."
+
+msgid "Since last month"
+msgstr "Dal mese scorso"
+
+msgid "In 12 months"
+msgstr "In 12 mesi"
+
+msgid "Set a goal"
+msgstr "Imposta un obiettivo"
+
+msgid "Investments"
+msgstr "Investimenti"
+
+msgid ""
+"Work taxes still to pay this year and next year, plus the capital gain tax. "
+"Estimates."
+msgstr ""
+"Tasse sul lavoro ancora da pagare quest'anno e l'anno prossimo, più le "
+"imposte sulle plusvalenze. Stime."
+
+msgid "Month by month"
+msgstr "Mese per mese"
+
+#, python-format
+msgid "In %(target)s. Tap a month to see what it was made of."
+msgstr "In %(target)s. Tocca un mese per vedere com'era composto."
+
+msgid "Period"
+msgstr "Periodo"
+
+msgid "Net worth month by month"
+msgstr "Patrimonio mese per mese"
+
+msgid "What it is made of today"
+msgstr "Com'è composto oggi"
+
+#, python-format
+msgid "What it was made of at the end of %(d)s"
+msgstr "Com'era composto a fine %(d)s"
+
+msgid "No money in the accounts."
+msgstr "Nessun soldo sui conti."
+
+#, python-format
+msgid "Bought for %(p)s %(c)s in %(y)s"
+msgstr "Acquistato a %(p)s %(c)s nel %(y)s"
+
+msgid "No depreciating assets."
+msgstr "Nessun bene che si deprezza."
+
+msgid "Manage assets"
+msgstr "Gestisci i beni"
+
+msgid "Instrument"
+msgstr "Strumento"
+
+msgid "Estimated from the fee rules"
+msgstr "Stimato dalle commissioni impostate"
+
+msgid "no price"
+msgstr "nessun prezzo"
+
+msgid "Capital gain tax"
+msgstr "Tasse sul capital gain"
+
+#, python-format
+msgid ""
+"CFDs and futures count as margin + profit/loss. Tax: 26%% of the open profit"
+" minus the losses you can still use, plus the tax of the last two months not"
+" yet charged."
+msgstr ""
+"CFD e future valgono margine + profitto/perdita. Tasse: 26%% del profitto "
+"aperto meno le minusvalenze ancora da usare, più le tasse degli ultimi due "
+"mesi non ancora addebitate."
+
+msgid "No open positions."
+msgstr "Nessuna posizione aperta."
+
+msgid "Net worth goal"
+msgstr "Obiettivo di patrimonio netto"
+
+msgid ""
+"Only you see your goal. It counts the same accounts as the Net worth page: "
+"yours, or all of them when you choose All accounts there."
+msgstr ""
+"Solo tu vedi il tuo obiettivo. Conta gli stessi conti della pagina "
+"Patrimonio netto: i tuoi, o tutti quando lì scegli Tutti i conti."
+
+msgid "Remove the goal?"
+msgstr "Eliminare l'obiettivo?"
+
+msgid "Profit and loss"
+msgstr "Profitti e perdite"
+
+#, python-format
+msgid "Investments: trades, dividends, fees and taxes. In %(target)s."
+msgstr ""
+"Investimenti: operazioni, dividendi, commissioni e tasse. In %(target)s."
+
+msgid "Net result (closed)"
+msgstr "Risultato netto (chiuso)"
+
+msgid "Open positions"
+msgstr "Posizioni aperte"
+
+msgid "Fees paid"
+msgstr "Commissioni pagate"
+
+msgid "Taxes paid"
+msgstr "Tasse pagate"
+
+#, python-format
+msgid ""
+"The open positions cost about %(d)s %(c)s a night in overnight financing "
+"(estimate from the fee rules)."
+msgstr ""
+"Le posizioni aperte costano circa %(d)s %(c)s a notte di overnight (stima "
+"dalle commissioni impostate)."
+
+msgid "Year by year"
+msgstr "Anno per anno"
+
+msgid "Taxable gains as computed by Fineco (zainetto)"
+msgstr "Plusvalenze imponibili calcolate da Fineco (zainetto)"
+
+msgid ""
+"The net result of the year against the net worth on 1 January of that year"
+msgstr ""
+"Il risultato netto dell'anno rispetto al patrimonio netto al 1° gennaio di "
+"quell'anno"
+
+#, python-format
+msgid "%% of net worth"
+msgstr "%% del patrimonio"
+
+#, python-format
+msgid "Net worth on 1 January: %(v)s %(c)s"
+msgstr "Patrimonio netto al 1° gennaio: %(v)s %(c)s"
+
+#, python-format
+msgid ""
+"Realised P/L: closing trades matched with the oldest open ones, in the euros"
+" the broker credited for them (otherwise at the exchange rate of the closing"
+" day). Dividends and fees (CFD overnight, commissions) from the bank "
+"movements: those of an instrument go with the closing that ends its "
+"position, in that year, as Fineco counts them. Stamp duty counts with the "
+"taxes. Before taxes is Fineco's P&L of the year; Fineco: the taxable gains "
+"of the broker's report, as a check. %% of net worth: the net result against "
+"the net worth on 1 January of the year."
+msgstr ""
+"P/L realizzato: le chiusure abbinate alle aperture più vecchie, negli euro "
+"accreditati dal broker (altrimenti al cambio del giorno di chiusura). "
+"Dividendi e commissioni (overnight dei CFD, commissioni) dai movimenti della"
+" banca: quelli di uno strumento vanno con la chiusura che termina la sua "
+"posizione, in quell'anno, come li conta Fineco. Il bollo conta con le tasse."
+" Prima delle tasse è il P&L di Fineco dell'anno; Fineco: le plusvalenze "
+"imponibili del report del broker, come controllo. %% del patrimonio: il "
+"risultato netto rispetto al patrimonio netto al 1° gennaio dell'anno."
+
+msgid "Capital losses (minusvalenze)"
+msgstr "Minusvalenze"
+
+#, python-format
+msgid ""
+"A loss can be set against later gains until 31 December of the fourth year "
+"after it was made: the gains it covers pay no tax (%(r)s%%). From the "
+"broker's capital gain report, oldest losses used first."
+msgstr ""
+"Una minusvalenza si può compensare con le plusvalenze successive fino al 31 "
+"dicembre del quarto anno successivo a quello in cui è stata realizzata: le "
+"plusvalenze compensate non pagano tasse (%(r)s%%). Dal rendiconto del broker"
+" (zainetto fiscale), usando prima le minusvalenze più vecchie."
+
+msgid "Losses still to use"
+msgstr "Minusvalenze ancora da usare"
+
+#, python-format
+msgid "Broker says %(b)s"
+msgstr "Il broker indica %(b)s"
+
+msgid "Tax they can still save"
+msgstr "Tasse che possono ancora far risparmiare"
+
+msgid "Tax saved so far"
+msgstr "Tasse risparmiate finora"
+
+msgid "Tax paid so far"
+msgstr "Tasse pagate finora"
+
+#, python-format
+msgid "%(a)s EUR of losses expire on %(d)s."
+msgstr "%(a)s EUR di minusvalenze scadono il %(d)s."
+
+msgid "Gains made before then pay no tax up to that amount."
+msgstr ""
+"Le plusvalenze realizzate prima di allora non pagano tasse fino a "
+"quell'importo."
+
+msgid "Losses still to use, by date"
+msgstr "Minusvalenze da usare, per data"
+
+msgid "Made on"
+msgstr "Realizzata il"
+
+msgid "None."
+msgstr "Nessuna."
+
+msgid "By instrument"
+msgstr "Per strumento"
+
+msgid "Latest closed trades"
+msgstr "Ultime operazioni chiuse"
+
+msgid "No closed trades yet."
+msgstr "Ancora nessuna operazione chiusa."
+
+msgid ""
+"Price: the P/L of the price, in the euros the broker credited (otherwise at "
+"the exchange rate of the closing day). P/L: with the overnight costs and "
+"dividends of the position, as in Fineco's P&L detail."
+msgstr ""
+"Prezzo: il P/L del prezzo, negli euro accreditati dal broker (altrimenti al "
+"cambio del giorno di chiusura). P/L: con gli oneri overnight e i dividendi "
+"della posizione, come nel dettaglio P&L di Fineco."
+
+msgid "Profile"
+msgstr "Profilo"
+
+msgid "Widgets"
+msgstr "Widget"
+
+msgid ""
+"A key lets a home-screen widget read your net worth and this month's "
+"spending (nothing else). iPhone: Scriptable app with the script below. "
+"Android: KWGT or any app that can read a web address."
+msgstr ""
+"Una chiave permette a un widget della schermata Home di leggere patrimonio e"
+" spese del mese (nient'altro). iPhone: app Scriptable con lo script qui "
+"sotto. Android: KWGT o un'app che legge un indirizzo web."
+
+msgid "Copy it now: the key is shown only this time."
+msgstr "Copialo ora: la chiave si vede solo questa volta."
+
+msgid "iPhone"
+msgstr "iPhone"
+
+msgid "Install Scriptable (free) from the App Store."
+msgstr "Installa Scriptable (gratis) dall'App Store."
+
+msgid "Tap Copy script below."
+msgstr "Tocca Copia script qui sotto."
+
+msgid ""
+"In Scriptable tap +, paste, and name the script Money (tap the title at the "
+"top). Tap Done."
+msgstr ""
+"In Scriptable tocca +, incolla e chiama lo script Money (tocca il titolo in "
+"alto). Tocca Fine."
+
+msgid ""
+"On the home screen: long-press an empty spot › + (top left) › Scriptable › "
+"choose the size › Add widget."
+msgstr ""
+"Nella schermata Home: tieni premuto uno spazio vuoto › + (in alto a "
+"sinistra) › Scriptable › scegli la dimensione › Aggiungi widget."
+
+msgid ""
+"Long-press the new widget › Edit Widget › Script: Money. Tapping the widget "
+"opens New transaction."
+msgstr ""
+"Tieni premuto il nuovo widget › Modifica widget › Script: Money. Toccando il"
+" widget si apre Nuovo movimento."
+
+msgid "Widget script"
+msgstr "Script del widget"
+
+msgid "Copy script"
+msgstr "Copia script"
+
+msgid "Copied: now paste it in Scriptable."
+msgstr "Copiato: ora incollalo in Scriptable."
+
+msgid "Android or other apps"
+msgstr "Android o altre app"
+
+msgid "Address"
+msgstr "Indirizzo"
+
+msgid "Key"
+msgstr "Chiave"
+
+msgid "Created"
+msgstr "Creata"
+
+msgid "last used"
+msgstr "ultimo uso"
+
+msgid "Revoke"
+msgstr "Revoca"
+
+msgid "Name, e.g. iPhone widget"
+msgstr "Nome, es. widget iPhone"
+
+msgid "Key name"
+msgstr "Nome della chiave"
+
+msgid "Create key"
+msgstr "Crea chiave"
+
+msgid ""
+"Create a key to get the iPhone script already filled in with your address "
+"and key."
+msgstr ""
+"Crea una chiave per avere lo script per iPhone già compilato con il tuo "
+"indirizzo e la chiave."
+
+msgid "Script without key (to fill in by hand)"
+msgstr "Script senza chiave (da compilare a mano)"
+
+msgid "Administration"
+msgstr "Amministrazione"
+
+msgid "Log out"
+msgstr "Esci"
+
+msgid "Previous year"
+msgstr "Anno precedente"
+
+msgid "Next year"
+msgstr "Anno successivo"
+
+#, python-format
+msgid ""
+"%(n)s transaction of this year has no category: give it one to see it in the"
+" right place."
+msgid_plural ""
+"%(n)s transactions of this year have no category: give them one to see them "
+"in the right place."
+msgstr[0] ""
+"%(n)s movimento di quest'anno non ha categoria: assegnala per vederlo al "
+"posto giusto."
+msgstr[1] ""
+"%(n)s movimenti di quest'anno non hanno categoria: assegnala per vederli al "
+"posto giusto."
+
+msgid "Saved"
+msgstr "Risparmiato"
+
+msgid "Spending per month"
+msgstr "Spese al mese"
+
+msgid "Spending by category"
+msgstr "Spese per categoria"
+
+#, python-format
+msgid "In %(target)s. Tap a month to see its details."
+msgstr "In %(target)s. Tocca un mese per vedere i dettagli."
+
+msgid "Spending by category, month by month"
+msgstr "Spese per categoria, mese per mese"
+
+msgid "Month"
+msgstr "Mese"
+
+msgid "By category"
+msgstr "Per categoria"
+
+msgid "Tap a category to see only its movements."
+msgstr "Tocca una categoria per vedere solo i suoi movimenti."
+
+#, python-format
+msgid "Average %(a)s per month"
+msgstr "Media %(a)s al mese"
+
+msgid "above average"
+msgstr "sopra la media"
+
+msgid "See its movements"
+msgstr "Vedi i suoi movimenti"
+
+msgid "No spending this month."
+msgstr "Nessuna spesa questo mese."
+
+msgid "Expenses"
+msgstr "Uscite"
+
+#, python-format
+msgid "and %(n)s more"
+msgid_plural "and %(n)s more"
+msgstr[0] "e %(n)s altro"
+msgstr[1] "e altri %(n)s"
+
+msgid "Nothing this month."
+msgstr "Niente questo mese."
+
+msgid "See the movements"
+msgstr "Vedi i movimenti"
+
+#, python-format
+msgid "Year %(year)s by category"
+msgstr "Anno %(year)s per categoria"
+
+msgid ""
+"Transfers between your accounts and trading are not included, as in the "
+"Recap of the Sheets."
+msgstr ""
+"Giroconti tra i tuoi conti e trading non sono inclusi, come nel Recap dei "
+"fogli."
+
+msgid "Review"
+msgstr "Revisione"
+
+#, python-format
+msgid "%(d)s of %(n)s confirmed"
+msgstr "%(d)s di %(n)s confermati"
+
+msgid "Transfers to check"
+msgstr "Giroconti da controllare"
+
+msgid "Money moved between your own accounts is not spending or income."
+msgstr "I soldi spostati tra i tuoi conti non sono né spese né entrate."
+
+msgid ""
+"Until a pair is linked, its money out counts as spending and its money in as"
+" income."
+msgstr ""
+"Finché una coppia non è collegata, la sua uscita conta come spesa e la sua "
+"entrata come entrata."
+
+#, python-format
+msgid "Link the sure one"
+msgid_plural "Link the %(n)s sure ones"
+msgstr[0] "Collega quello sicuro"
+msgstr[1] "Collega i %(n)s sicuri"
+
+msgid ""
+"Same amount on the same day, with an account number or transfer words in the"
+" text. The others below one by one."
+msgstr ""
+"Stesso importo nello stesso giorno, con un numero di conto o parole di "
+"trasferimento nel testo. Gli altri sotto, uno alla volta."
+
+msgid "Same amount"
+msgstr "Stesso importo"
+
+#, python-format
+msgid "Received %(p)s%% of the market rate"
+msgstr "Ricevuto il %(p)s%% del cambio di mercato"
+
+msgid "Same day"
+msgstr "Stesso giorno"
+
+#, python-format
+msgid "%(n)s day apart"
+msgid_plural "%(n)s days apart"
+msgstr[0] "%(n)s giorno di distanza"
+msgstr[1] "%(n)s giorni di distanza"
+
+msgid "Account number in the description"
+msgstr "Numero del conto nella descrizione"
+
+msgid "Looks like a transfer"
+msgstr "Sembra un trasferimento"
+
+msgid "It is a transfer"
+msgstr "È un giroconto"
+
+msgid "Not a transfer"
+msgstr "Non è un giroconto"
+
+#, python-format
+msgid "%(n)s more after these."
+msgstr "Altri %(n)s dopo questi."
+
+msgid "All movements"
+msgstr "Tutti i movimenti"
+
+msgid "AI categories"
+msgstr "Categorie con l'IA"
+
+#, python-format
+msgid "Ask the AI for %(n)s movement without a category"
+msgid_plural "Ask the AI for %(n)s movements without a category"
+msgstr[0] "Chiedi all'IA per %(n)s movimento senza categoria"
+msgstr[1] "Chiedi all'IA per %(n)s movimenti senza categoria"
+
+#, python-format
+msgid "Use the AI's category for %(n)s movement of this page?"
+msgid_plural "Use the AI's category for all %(n)s movements of this page?"
+msgstr[0] "Usare la categoria dell'IA per %(n)s movimento di questa pagina?"
+msgstr[1] ""
+"Usare la categoria dell'IA per tutti i %(n)s movimenti di questa pagina?"
+
+#, python-format
+msgid "Use the %(n)s AI suggestion of this page"
+msgid_plural "Use the %(n)s AI suggestions of this page"
+msgstr[0] "Usa il suggerimento dell'IA di questa pagina"
+msgstr[1] "Usa i %(n)s suggerimenti dell'IA di questa pagina"
+
+msgid ""
+"Nothing changes until you press Use. Check them first: the AI can be wrong."
+msgstr ""
+"Non cambia nulla finché non premi Usa. Controllali prima: l'IA può "
+"sbagliare."
+
+msgid "Balance of the account after this movement, counting every movement."
+msgstr "Saldo del conto dopo questo movimento, contando tutti i movimenti."
+
+msgid ""
+"Balance of the account after this movement, counting only the confirmed "
+"movements."
+msgstr ""
+"Saldo del conto dopo questo movimento, contando solo i movimenti confermati."
+
+msgid "In the file"
+msgstr "Nel file"
+
+msgid "From the bank email"
+msgstr "Dall'email della banca"
+
+msgid "AI suggestion"
+msgstr "Suggerimento dell'IA"
+
+msgid "not sure"
+msgstr "non sicuro"
+
+msgid "Select for a new category"
+msgstr "Seleziona per una nuova categoria"
+
+msgid "not in the file"
+msgstr "non nel file"
+
+msgid "Nothing matches these filters."
+msgstr "Nessun movimento corrisponde ai filtri."
+
+msgid "Tick the box next to a category to work on several at once."
+msgstr ""
+"Spunta la casella accanto a una categoria per lavorare su più movimenti "
+"insieme."
+
+#, python-format
+msgid "%(n)s selected"
+msgstr "%(n)s selezionati"
+
+msgid "Unselect all"
+msgstr "Deseleziona tutti"
+
+msgid "Select all on this page"
+msgstr "Seleziona tutti in questa pagina"
+
+#, python-format
+msgid "All %(n)s movements matching the filters"
+msgstr "Tutti i %(n)s movimenti che corrispondono ai filtri"
+
+#, python-format
+msgid "Select all %(n)s matching the filters"
+msgstr "Seleziona tutti i %(n)s che corrispondono ai filtri"
+
+msgid "Confirm all the movements on this page?"
+msgstr "Confermare tutti i movimenti di questa pagina?"
+
+msgid "Confirm all on this page"
+msgstr "Conferma tutti in questa pagina"
+
+msgid "Confirm"
+msgstr "Conferma"
+
+msgid "Unconfirm"
+msgstr "Togli la conferma"
+
+msgid "Change"
+msgstr "Cambia"
+
+msgid "Leave as it is"
+msgstr "Lascia com'è"
+
+msgid "Tag…"
+msgstr "Tag…"
+
+msgid "No category (remove it)"
+msgstr "Nessuna categoria (toglila)"
+
+msgid "Spent"
+msgstr "Speso"
+
+msgid ""
+"Converted at each day's rate. Transfers between own accounts and trading are"
+" left out."
+msgstr "Convertiti al cambio di ogni giorno. Giroconti e trading esclusi."
+
+msgid "Tag the movements of a period"
+msgstr "Tagga i movimenti di un periodo"
+
+msgid ""
+"For a trip: every movement from the first to the last day gets this tag, "
+"transfers between own accounts left out. Untick the accounts that were not "
+"used there."
+msgstr ""
+"Per un viaggio: ogni movimento dal primo all'ultimo giorno riceve questo "
+"tag, giroconti esclusi. Togli la spunta ai conti non usati lì."
+
+msgid "Tag them"
+msgstr "Taggali"
+
+msgid "The name of another tag merges the two."
+msgstr "Il nome di un altro tag unisce i due."
+
+msgid "Rename"
+msgstr "Rinomina"
+
+msgid "Delete this tag? The movements stay, only without it."
+msgstr "Eliminare questo tag? I movimenti restano, solo senza tag."
+
+msgid ""
+"Labels across categories, e.g. a country or a trip: how much was spent "
+"there, whatever the category."
+msgstr ""
+"Etichette trasversali alle categorie, per esempio un paese o un viaggio: "
+"quanto si è speso lì, qualunque sia la categoria."
+
+msgid "New tag"
+msgstr "Nuovo tag"
+
+msgid "New tag, e.g. Australia 2027"
+msgstr "Nuovo tag, per esempio Australia 2027"
+
+msgid "No tags yet. Add one here, or type it on a movement's Edit page."
+msgstr ""
+"Ancora nessun tag. Aggiungine uno qui o scrivilo nella pagina Modifica di un"
+" movimento."
+
+msgid ""
+"Open and closed trades can be changed. After saving, the trades of this "
+"instrument and account from this day on are paired again (first in, first "
+"out), and the realised P&L follows."
+msgstr ""
+"Si possono modificare operazioni aperte e chiuse. Dopo il salvataggio, le "
+"operazioni di questo strumento e conto da questo giorno in poi vengono "
+"riabbinate (first in, first out) e il P&L realizzato si aggiorna."
+
+msgid "Delete this trade?"
+msgstr "Eliminare questa operazione?"
+
+#, python-format
+msgid "%(n)s trade"
+msgid_plural "%(n)s trades"
+msgstr[0] "%(n)s operazione"
+msgstr[1] "%(n)s operazioni"
+
+msgid "Sections"
+msgstr "Sezioni"
+
+msgid "New trade"
+msgstr "Nuova operazione"
+
+msgid "Instruments"
+msgstr "Strumenti"
+
+msgid "Stock splits"
+msgstr "Frazionamenti azionari"
+
+msgid "Reference rates"
+msgstr "Tassi di riferimento"
+
+msgid ""
+"A trade in the opposite direction closes the oldest open trades of the same "
+"instrument first."
+msgstr ""
+"Un'operazione nella direzione opposta chiude prima le operazioni aperte più "
+"vecchie dello stesso strumento."
+
+msgid "Instrument not in the list? Add it"
+msgstr "Lo strumento non è nella lista? Aggiungilo"
+
+msgid "Import from Fineco"
+msgstr "Importa da Fineco"
+
+msgid ""
+"Fineco › Ordini e contabili › Lista titoli: export the movements as Excel "
+"and upload the file. Trades already in the app are skipped."
+msgstr ""
+"Fineco › Ordini e contabili › Lista titoli: esporta i movimenti in Excel e "
+"carica il file. Le operazioni già presenti vengono saltate."
+
+msgid "open"
+msgstr "aperta"
+
+msgid "No trades yet."
+msgstr "Nessuna operazione."
+
+msgid ""
+"Stocks, ETFs, CFDs, futures and crypto that can be traded. The type (share, "
+"index, forex…) sets the overnight cost of CFDs and futures."
+msgstr ""
+"Azioni, ETF, CFD, futures e cripto che si possono negoziare. Il tipo "
+"(azione, indice, forex…) determina il costo overnight di CFD e futures."
+
+msgid "no price symbol"
+msgstr "nessun simbolo di prezzo"
+
+msgid "No instruments yet."
+msgstr "Ancora nessuno strumento."
+
+msgid "Save the types"
+msgstr "Salva i tipi"
+
+msgid ""
+"Splits found by the daily price download are added by themselves. Quantities"
+" and prices before a split are multiplied by its ratio in P&L and net worth,"
+" so the history stays right."
+msgstr ""
+"I frazionamenti trovati dal download giornaliero dei prezzi si aggiungono da"
+" soli. Quantità e prezzi prima di un frazionamento sono moltiplicati per il "
+"suo rapporto in P&L e patrimonio, così lo storico resta giusto."
+
+msgid "Delete this split?"
+msgstr "Eliminare questo frazionamento?"
+
+msgid "No splits."
+msgstr "Nessun frazionamento."
+
+msgid "Add split"
+msgstr "Aggiungi frazionamento"
+
+#, python-format
+msgid ""
+"Used only to estimate the overnight cost of open CFDs (e.g. Fineco: SOFR + "
+"2.5%% for a long position in USD). Euribor 1M (EUR) and SOFR (USD) are "
+"downloaded every day; type the others by hand."
+msgstr ""
+"Servono solo a stimare il costo overnight dei CFD aperti (es. Fineco: SOFR +"
+" 2,5%% per una posizione lunga in USD). Euribor 1M (EUR) e SOFR (USD) si "
+"scaricano ogni giorno; gli altri scrivili a mano."
+
+msgid "None yet: they arrive with the daily exchange rate download."
+msgstr "Ancora nessuno: arrivano con il download giornaliero dei cambi."
+
+#, python-format
+msgid "Rate %% a year"
+msgstr "Tasso %% annuo"
+
+msgid "Back"
+msgstr "Indietro"
+
+msgid "Edit movement"
+msgstr "Modifica movimento"
+
+msgid ""
+"This movement comes from a bank statement or the Sheets. Changing date or "
+"amount makes it differ from the bank: usually only description, category and"
+" note need editing."
+msgstr ""
+"Questo movimento viene da un estratto conto o dai fogli. Cambiare data o "
+"importo lo rende diverso dalla banca: di solito basta modificare "
+"descrizione, categoria e nota."
+
+msgid "time if you want"
+msgstr "ora se vuoi"
+
+#, python-format
+msgid "See %(n)s earlier one like this"
+msgid_plural "See %(n)s earlier ones like this"
+msgstr[0] "Vedi %(n)s movimento precedente simile"
+msgstr[1] "Vedi %(n)s movimenti precedenti simili"
+
+msgid "Paid to (from the bank's email)"
+msgstr "Pagato a (dall'email della banca)"
+
+#, python-format
+msgid ""
+"Also give this category to the other unconfirmed movement of this account "
+"with the same bank text (and this description, if it has none of its own)"
+msgid_plural ""
+"Also give this category to the %(n)s other unconfirmed movements of this "
+"account with the same bank text (and this description, to those with none of"
+" their own)"
+msgstr[0] ""
+"Dai questa categoria anche all'altro movimento non confermato di questo "
+"conto con lo stesso testo della banca (e questa descrizione, se non ne ha "
+"una sua)"
+msgstr[1] ""
+"Dai questa categoria anche agli altri %(n)s movimenti non confermati di "
+"questo conto con lo stesso testo della banca (e questa descrizione a quelli "
+"che non ne hanno una loro)"
+
+#, python-format
+msgid "Change the other movement with this bank text too?"
+msgid_plural "Change all %(n)s other movements with this bank text too?"
+msgstr[0] "Cambiare anche l'altro movimento con questo testo della banca?"
+msgstr[1] ""
+"Cambiare anche tutti gli altri %(n)s movimenti con questo testo della banca?"
+
+#, python-format
+msgid ""
+"Make the other movement of this account with the same bank text the same as "
+"this one: description, category, who spent it and Confirmed (even if already"
+" confirmed)"
+msgid_plural ""
+"Make all %(n)s other movements of this account with the same bank text the "
+"same as this one: description, category, who spent it and Confirmed (even "
+"those already confirmed)"
+msgstr[0] ""
+"Rendi uguale a questo l'altro movimento di questo conto con lo stesso testo "
+"della banca: descrizione, categoria, chi ha speso e Confermato (anche se già"
+" confermato)"
+msgstr[1] ""
+"Rendi uguali a questo tutti gli altri %(n)s movimenti di questo conto con lo"
+" stesso testo della banca: descrizione, categoria, chi ha speso e Confermato"
+" (anche quelli già confermati)"
+
+#, python-format
+msgid ""
+"Make the other movement of this account with the same bank text the same as "
+"this one: description, category and who spent it"
+msgid_plural ""
+"Make all %(n)s other movements of this account with the same bank text the "
+"same as this one: description, category and who spent it"
+msgstr[0] ""
+"Rendi uguale a questo l'altro movimento di questo conto con lo stesso testo "
+"della banca: descrizione, categoria e chi ha speso"
+msgstr[1] ""
+"Rendi uguali a questo tutti gli altri %(n)s movimenti di questo conto con lo"
+" stesso testo della banca: descrizione, categoria e chi ha speso"
+
+msgid "Earlier with the same bank text"
+msgstr "Prima, con lo stesso testo della banca"
+
+msgid "Earlier with the same description"
+msgstr "Prima, con la stessa descrizione"
+
+msgid "(no description)"
+msgstr "(nessuna descrizione)"
+
+msgid "The movements"
+msgstr "I movimenti"
+
+#, python-format
+msgid "Show all %(n)s"
+msgid_plural "Show all %(n)s"
+msgstr[0] "Mostra tutti e %(n)s"
+msgstr[1] "Mostra tutti e %(n)s"
+
+msgid ""
+"Use fills in the description and category above; nothing is saved until you "
+"press Save."
+msgstr ""
+"Usa compila descrizione e categoria qui sopra; non viene salvato nulla "
+"finché non premi Salva."
+
+msgid "Unlink"
+msgstr "Scollega"
+
+msgid "Moved between own accounts?"
+msgstr "Spostati tra i propri conti?"
+
+#, python-format
+msgid ""
+"If this is money moved between own accounts, choose the other side of it: "
+"movements of the other accounts going the other way, up to %(days)s days "
+"apart, closest amount first."
+msgstr ""
+"Se sono soldi spostati tra conti propri, scegli l'altro lato: movimenti "
+"degli altri conti nel verso opposto, fino a %(days)s giorni di distanza, "
+"prima l'importo più vicino."
+
+msgid "Link"
+msgstr "Collega"
+
+msgid "Moved to another account"
+msgstr "Spostati su un altro conto"
+
+msgid "Came from another account"
+msgstr "Arrivato da un altro conto"
+
+msgid "Amount there (optional)"
+msgstr "Importo lì (facoltativo)"
+
+msgid ""
+"For money not in the app yet, e.g. cash taken at an ATM into the cash "
+"wallet: the movement there is created and linked. Leave the amount empty for"
+" the same amount (or that day's exchange rate)."
+msgstr ""
+"Per soldi non ancora nell'app, per esempio contanti prelevati al bancomat "
+"nel portafoglio: il movimento lì viene creato e collegato. Lascia vuoto "
+"l'importo per lo stesso importo (o il cambio di quel giorno)."
+
+msgid "Create and link"
+msgstr "Crea e collega"
+
+msgid ""
+"Both get the category Banks › Giroconto, unless they already have a transfer"
+" category. Unlink undoes it."
+msgstr ""
+"Entrambi prendono la categoria Banche › Giroconto, se non hanno già una "
+"categoria di giroconto. Scollega annulla."
+
+msgid "Delete this movement?"
+msgstr "Eliminare questo movimento?"
+
+msgid "Transactions"
+msgstr "Movimenti"
+
+#, python-format
+msgid "%(n)s transaction"
+msgid_plural "%(n)s transactions"
+msgstr[0] "%(n)s movimento"
+msgstr[1] "%(n)s movimenti"
+
+msgid ""
+"These movements together, converted at each day's rate. Transfers between "
+"own accounts and trading are left out."
+msgstr ""
+"Questi movimenti insieme, convertiti al cambio di ogni giorno. Giroconti e "
+"trading esclusi."
+
+msgid "No transactions yet."
+msgstr "Nessun movimento."
+
+msgid "Users"
+msgstr "Utenti"
+
+msgid "Choose which pages each person can open."
+msgstr "Scegli quali pagine può aprire ogni persona."
+
+msgid "Admin: sees every page."
+msgstr "Admin: vede tutte le pagine."
+
+msgid "last login"
+msgstr "ultimo accesso"
+
+msgid "Can log in"
+msgstr "Può accedere"
+
+msgid ""
+"Profile is always available. Review, Fees and Users are for the admin only."
+msgstr ""
+"Il profilo è sempre disponibile. Revisione, Commissioni e Utenti sono solo "
+"per l'admin."
+
+msgid "Menu order"
+msgstr "Ordine del menu"
+
+msgid ""
+"The menu is split into groups (Everyday, Banks, Investing, Settings): this "
+"order applies inside each group."
+msgstr ""
+"Il menu è diviso in gruppi (Quotidiano, Banche, Investimenti, Impostazioni):"
+" questo ordine vale dentro ogni gruppo."
+
+#, python-format
+msgid ""
+"The same order for everyone (each person still sees only their pages). Tick "
+"up to %(n)s entries for the phone's bottom bar; the + button sits in the "
+"middle."
+msgstr ""
+"Lo stesso ordine per tutti (ognuno vede comunque solo le sue pagine). Spunta"
+" fino a %(n)s voci per la barra in basso del telefono; il + sta al centro."
+
+msgid "admin only"
+msgstr "solo admin"
+
+msgid "the + button"
+msgstr "il pulsante +"
+
+msgid "Phone bar"
+msgstr "Barra del telefono"
+
+msgid "Up"
+msgstr "Su"
+
+msgid "Down"
+msgstr "Giù"
+
+msgid "Work taxes"
+msgstr "Tasse sul lavoro"
+
+msgid "off"
+msgstr "disattivato"
+
+msgid ""
+"The estimate is off: Net worth does not show it. Switch it on in the "
+"settings below; the figures here are a preview."
+msgstr ""
+"La stima è disattivata: Patrimonio non la mostra. Attivala nelle "
+"impostazioni qui sotto; le cifre qui sono un'anteprima."
+
+msgid "No work income categories chosen yet: tick them in the settings below."
+msgstr ""
+"Nessuna categoria di reddito da lavoro scelta: spuntale nelle impostazioni "
+"qui sotto."
+
+#, python-format
+msgid "No exchange rate for %(c)s: that income is not counted."
+msgstr "Nessun cambio per %(c)s: quelle entrate non sono contate."
+
+#, python-format
+msgid "To pay in %(year)s"
+msgstr "Da pagare nel %(year)s"
+
+#, python-format
+msgid "usual: −%(v)s from %(y)s"
+msgstr "di solito: −%(v)s dal %(y)s"
+
+#, python-format
+msgid "Balance %(y)s"
+msgstr "Saldo %(y)s"
+
+#, python-format
+msgid ""
+"Tax and INPS of %(y)s minus the advances already paid for it · by 30 June"
+msgstr ""
+"Imposta e INPS del %(y)s meno gli acconti già pagati · entro il 30 giugno"
+
+#, python-format
+msgid "First advance %(year)s"
+msgstr "Primo acconto %(year)s"
+
+msgid "By 30 June, with the balance"
+msgstr "Entro il 30 giugno, con il saldo"
+
+msgid "From the year before, as the accountant asks by default"
+msgstr "Dall'anno prima, come il commercialista chiede di solito"
+
+#, python-format
+msgid "Second advance %(year)s"
+msgstr "Secondo acconto %(year)s"
+
+msgid "By 30 November"
+msgstr "Entro il 30 novembre"
+
+msgid "Paid so far"
+msgstr "Pagato finora"
+
+#, python-format
+msgid "%(n)s payment under the tax payment categories"
+msgid_plural "%(n)s payments under the tax payment categories"
+msgstr[0] "%(n)s pagamento nelle categorie delle tasse"
+msgstr[1] "%(n)s pagamenti nelle categorie delle tasse"
+
+msgid "Choose the tax payment categories in the settings below."
+msgstr ""
+"Scegli le categorie dei pagamenti delle tasse nelle impostazioni qui sotto."
+
+msgid "Left to pay"
+msgstr "Da pagare ancora"
+
+msgid ""
+"Paid more than the estimate: interest on instalments, or a payment that is "
+"not a tax (e.g. the accountant) under the tax categories."
+msgstr ""
+"Pagato più della stima: interessi sulla rateizzazione, o un pagamento che "
+"non è una tassa (es. il commercialista) nelle categorie delle tasse."
+
+msgid "Amounts from your accountant; the empty ones are estimated."
+msgstr "Importi del commercialista; quelli vuoti sono stimati."
+
+#, python-format
+msgid ""
+"Estimate as your accountant counts it: the balance of %(y)s and the advances"
+" for this year, both from %(y)s (tax: 100%%, half in June and half in "
+"November; INPS: 80%%, half and half). The first year of the activity has no "
+"advances."
+msgstr ""
+"Stima come la calcola il commercialista: il saldo del %(y)s e gli acconti di"
+" quest'anno, entrambi dal %(y)s (imposta: 100%%, metà a giugno e metà a "
+"novembre; INPS: 80%%, metà e metà). Il primo anno di attività non ha "
+"acconti."
+
+#, python-format
+msgid "%(y)s is not over: an estimate from the income so far."
+msgstr "Il %(y)s non è finito: una stima dal reddito finora."
+
+#, python-format
+msgid "The advances of %(year)s follow the income of %(year)s so far"
+msgstr "Gli acconti del %(year)s seguono il reddito del %(year)s finora"
+
+#, python-format
+msgid ""
+"(the \"previsionale\" way): no work, no advances; they grow with each "
+"payment received. After 30 November they are the ones from %(y)s, what the "
+"accountant asks by default."
+msgstr ""
+"(metodo previsionale): niente lavoro, niente acconti; crescono a ogni "
+"pagamento ricevuto. Dopo il 30 novembre sono quelli dal %(y)s, che il "
+"commercialista chiede di solito."
+
+msgid "Type the amounts from your accountant"
+msgstr "Inserisci gli importi del commercialista"
+
+msgid ""
+"E.g. the F24s Fiscozen shows for the year. Leave a box empty to use the "
+"estimate; all empty goes back to the estimate."
+msgstr ""
+"Es. gli F24 che Fiscozen mostra per l'anno. Lascia vuota una casella per "
+"usare la stima; tutte vuote tornano alla stima."
+
+#, python-format
+msgid "Income of %(year)s and its taxes"
+msgstr "Reddito del %(year)s e le sue tasse"
+
+msgid "Work income so far"
+msgstr "Reddito da lavoro finora"
+
+msgid "Work income"
+msgstr "Reddito da lavoro"
+
+#, python-format
+msgid "Taxable (%(p)s%%)"
+msgstr "Imponibile (%(p)s%%)"
+
+#, python-format
+msgid "INPS (%(p)s%%)"
+msgstr "INPS (%(p)s%%)"
+
+#, python-format
+msgid "Substitute tax (%(p)s%%)"
+msgstr "Imposta sostitutiva (%(p)s%%)"
+
+#, python-format
+msgid "Due on it (paid mostly in %(n)s)"
+msgstr "Dovuto (pagato per lo più nel %(n)s)"
+
+msgid "Left after taxes"
+msgstr "Resta dopo le tasse"
+
+#, python-format
+msgid ""
+"How it is computed: taxable = income received × coefficient; INPS = taxable "
+"× INPS %%; tax = (taxable − INPS paid in the year) × substitute tax %%. INPS"
+" paid in %(year)s: %(d)s (the balance of the year before and this year's "
+"advances; none in the first year). In EUR at each day's rate."
+msgstr ""
+"Come si calcola: imponibile = incassato × coefficiente; INPS = imponibile × "
+"INPS %%; imposta = (imponibile − INPS pagata nell'anno) × imposta "
+"sostitutiva %%. INPS pagata nel %(year)s: %(d)s (il saldo dell'anno prima e "
+"gli acconti di quest'anno; nulla il primo anno). In EUR al cambio di ogni "
+"giorno."
+
+msgid "Work income per month"
+msgstr "Reddito da lavoro per mese"
+
+msgid "Income counted"
+msgstr "Entrate contate"
+
+msgid "No work income in this year."
+msgstr "Nessun reddito da lavoro in quest'anno."
+
+msgid ""
+"Switch on to see on Net worth an estimate of the tax and INPS to pay on your"
+" work income. Leave it off if your salary is already taxed."
+msgstr ""
+"Attivalo per vedere in Patrimonio una stima di imposte e INPS da pagare sul "
+"reddito da lavoro. Lascialo spento se lo stipendio è già tassato."
+
+msgid "Wrong username or password."
+msgstr "Nome utente o password errati."
+
+msgid "Username"
+msgstr "Nome utente"
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Log in"
+msgstr "Accedi"

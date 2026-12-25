@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% load i18n %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% if account %}{{ account.name }}{% else %}{% translate "New account" %}{% endif %}</h1>
+    <div class="sub"><a href="{% url 'accounts' %}">‹ {% translate "Accounts" %}</a></div>
+  </div>
+  {% if account %}{% include "ledger/_account_logo.html" with a=account icon="bank" %}{% endif %}
+</div>
+
+<form method="post" enctype="multipart/form-data" class="card">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}
+    <div class="field">
+      <label for="{{ field.id_for_label }}">{{ field.label|capfirst }}</label>
+      {{ field }}
+      {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+      {{ field.errors }}
+    </div>
+  {% endfor %}
+  <button type="submit" class="btn block">{% translate "Save" %}</button>
+</form>
+
+{% if wallet %}
+<h2>{% translate "Cash wallet" %}</h2>
+<div class="card">
+  <div class="label">{% translate "In the wallet, according to the app" %}</div>
+  <div class="amount big"><b>{{ wallet.balance|floatformat:"2g" }}</b> {{ account.currency }}</div>
+  <p class="muted small">{% translate "ATM withdrawals come in, cash payments you add go out. Count the real cash now and then: what nobody wrote down is added as Cash › Not tracked, so the spending is right." %}</p>
+  <form method="post" class="count-cash">{% csrf_token %}
+    <div class="field"><label for="counted">{% translate "Cash counted" %} ({{ account.currency }})</label>
+      <input id="counted" name="counted" type="text" inputmode="decimal" required autocomplete="off"></div>
+    <div class="field"><label for="count-date">{% translate "Date" %}</label>
+      <input id="count-date" name="date" type="date" value="{{ wallet.today|date:'Y-m-d' }}" min="{{ account.opening_date|date:'Y-m-d' }}"></div>
+    <button class="btn" name="count_cash" value="1">{% translate "Count the cash" %}</button>
+  </form>
+  {% if wallet.last_count %}<p class="muted small">{% blocktranslate with d=wallet.last_count.date|date:"SHORT_DATE_FORMAT" %}Last count: {{ d }}.{% endblocktranslate %}</p>{% endif %}
+</div>
+<div class="card">
+  <div class="label">{% translate "ATM withdrawals" %}</div>
+  {% if wallet.waiting %}
+    <p class="small">{% blocktranslate count n=wallet.waiting|length with d=account.opening_date|date:"SHORT_DATE_FORMAT" t=wallet.waiting_total|floatformat:"2g" c=account.currency %}{{ n }} withdrawal since {{ d }} is still counted as spending ({{ t }} {{ c }}).{% plural %}{{ n }} withdrawals since {{ d }} are still counted as spending ({{ t }} {{ c }}).{% endblocktranslate %}</p>
+    <form method="post">{% csrf_token %}<button class="btn small" name="move_atm" value="1">{% translate "Move them into the wallet" %}</button></form>
+  {% else %}
+    <p class="muted small">{% blocktranslate with d=account.opening_date|date:"SHORT_DATE_FORMAT" %}Every ATM withdrawal since {{ d }} is in the wallet. New ones go in by themselves when a statement is imported; earlier ones stay as spending (set the opening date to change that).{% endblocktranslate %}</p>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

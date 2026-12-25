@@ -1,0 +1,71 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Currencies" %}</h1>
+    <div class="sub">{% translate "The currencies you can use for accounts, movements and totals." %}</div>
+  </div>
+</div>
+
+<div class="card flat table-card">
+  <div class="table-scroll">
+    <table class="recap">
+      <thead><tr>
+        <th class="sticky">{% translate "Currency" %}</th>
+        <th class="left">{% translate "Name" %}</th>
+        <th class="left">{% translate "Rates" %}</th>
+        <th>{% translate "Last rate" %}</th>
+        <th></th>
+      </tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr{% if not r.c.active %} class="muted"{% endif %}>
+          <th class="sticky">{{ r.c.code }}</th>
+          <td class="left">{{ r.c.name }}</td>
+          <td class="left">{% if r.c.code == "EUR" %}{% translate "base currency" %}{% elif r.c.ecb %}{% translate "downloaded every day" %} ({{ r.count }}){% else %}<span class="badge warn">{% translate "typed by hand" %}</span> ({{ r.count }}){% endif %}</td>
+          <td class="amount">{% if r.last %}1 EUR = {{ r.last.rate|floatformat:"-4" }} · {{ r.last.date|date:"SHORT_DATE_FORMAT" }}{% elif r.c.code != "EUR" %}<span class="badge warn">{% translate "no rate yet" %}</span>{% endif %}</td>
+          <td>
+            {% if r.c.code != "EUR" %}
+            <form method="post">{% csrf_token %}
+              <input type="hidden" name="code" value="{{ r.c.code }}">
+              <button class="btn ghost small" name="action" value="toggle">{% if r.c.active %}{% translate "Turn off" %}{% else %}{% translate "Turn on" %}{% endif %}</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="grid two" style="margin-top:var(--gap)">
+  <form method="post" class="card">
+    {% csrf_token %}
+    <div class="label">{% translate "Add a currency" %}</div>
+    <div class="grid two">
+      <div class="field"><label for="c-code">{% translate "Code" %}</label>
+        <input id="c-code" name="code" maxlength="3" required placeholder="GBP" style="text-transform:uppercase"></div>
+      <div class="field"><label for="c-name">{% translate "Name" %}</label>
+        <input id="c-name" name="name" maxlength="60" placeholder="{% translate 'Optional' %}"></div>
+    </div>
+    <button class="btn" name="action" value="add"><svg class="icon"><use href="#i-plus"/></svg>{% translate "Add" %}</button>
+    <p class="muted small">{% translate "About 30 currencies (GBP, SGD, MYR, IDR, JPY…) get their rates from the European Central Bank every day, history included. For the others (e.g. VND) type the rates by hand." %}</p>
+  </form>
+
+  <form method="post" class="card">
+    {% csrf_token %}
+    <div class="label">{% translate "Type a rate by hand" %}</div>
+    <div class="grid two">
+      <div class="field"><label for="r-code">{% translate "Currency" %}</label>
+        <select id="r-code" name="code">{% for r in rows %}{% if r.c.code != "EUR" %}<option>{{ r.c.code }}</option>{% endif %}{% endfor %}</select></div>
+      <div class="field"><label for="r-date">{% translate "Date" %}</label>
+        <input id="r-date" name="date" type="date" value="{{ today|date:'Y-m-d' }}"></div>
+    </div>
+    <div class="field"><label for="r-rate">{% translate "1 EUR =" %}</label>
+      <input id="r-rate" name="rate" inputmode="decimal" placeholder="27500"></div>
+    <button class="btn ghost" name="action" value="rate">{% translate "Save" %}</button>
+    <p class="muted small">{% translate "A rate is used from its date until the next one." %}</p>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+.venv/
+.git/
+data/
+staticfiles/
+.env
+__pycache__/
+*.pyc
+.claude/
+
+*.sqlite3
+*.sqlite3-*
+media/
+bank_emails*.json
+docs/

@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Checklist" %}</h1>
+    <div class="sub">{% translate "Payments that should happen every month, and the statements to import. Ticked by themselves when the movement is in the app." %}</div>
+  </div>
+  <a class="btn small" href="{% url 'expected_new' %}"><svg class="icon"><use href="#i-plus"/></svg>{% translate "Expected payment" %}</a>
+</div>
+
+<div class="card flat">
+  <div class="card-title" style="padding:12px 14px 0">
+    <a class="btn ghost small" href="?month={{ prev|date:'Y-m' }}" aria-label="{% translate 'Previous month' %}">‹</a>
+    <div class="label">{% blocktranslate with m=month|date:"F Y" %}Payments in {{ m }}{% endblocktranslate %}</div>
+    <a class="btn ghost small" href="?month={{ next|date:'Y-m' }}" aria-label="{% translate 'Next month' %}">›</a>
+  </div>
+  {% if payments %}
+  <ul class="list">{% for p in payments %}{% include "ledger/_checklist_item.html" with f=None %}{% endfor %}</ul>
+  {% else %}
+  <p class="muted" style="padding:0 14px 12px">{% translate "No expected payments for this month. Add the ones you must not forget, e.g. the rent before the 16th." %}</p>
+  {% endif %}
+</div>
+
+<div class="card flat" style="margin-top:var(--gap)">
+  <div class="card-title" style="padding:12px 14px 0">
+    <div class="label">{% translate "Statements to import" %}</div>
+    {% if can_import %}<a class="small" href="{% url 'imports' %}">{% translate "Import" %} ›</a>{% endif %}
+  </div>
+  {% if files %}
+  <ul class="list">{% for f in files %}{% include "ledger/_checklist_item.html" with p=None %}{% endfor %}</ul>
+  {% else %}
+  <p class="muted" style="padding:0 14px 12px">{% translate "No account is in the checklist: set Statement to import on the account's page." %}</p>
+  {% endif %}
+</div>
+{% endblock %}

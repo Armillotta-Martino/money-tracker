@@ -1,0 +1,57 @@
+{% load i18n %}{# One line of the checklist: `p` (checklist.PaymentStatus) or `f` (checklist.FileStatus). #}
+{% if p %}
+<li class="row check-item {{ p.state }}">
+  <span class="check-mark" aria-hidden="true">{% if p.state == "paid" or p.state == "ticked" %}✓{% elif p.state == "late" %}!{% elif p.state == "different" %}≈{% else %}○{% endif %}</span>
+  <div class="main">
+    {% if p.editable %}<a class="title" href="{% url 'expected_edit' p.payment.pk %}">{{ p.payment.name }}</a>{% else %}<span class="title">{{ p.payment.name }}</span>{% endif %}
+    <div class="meta">
+      {% if p.state == "paid" %}{% blocktranslate with d=p.movement.date|date:"j M" %}Paid on {{ d }}{% endblocktranslate %}
+      {% elif p.state == "ticked" %}{% translate "Marked as done" %}
+      {% elif p.state == "different" %}{% blocktranslate with d=p.movement.date|date:"j M" n=p.movement.amount|floatformat:"2g" %}Found on {{ d }}, but {{ n }}: a different amount{% endblocktranslate %}
+      {% elif p.state == "late" %}{% blocktranslate with d=p.due|date:"j M" %}Not found: it was due by {{ d }}{% endblocktranslate %}
+      {% elif p.state == "waiting" %}{% blocktranslate with d=p.due|date:"j M" %}Due by {{ d }}: import the statement to check{% endblocktranslate %}
+      {% else %}{% blocktranslate with d=p.due|date:"j M" %}Due by {{ d }}{% endblocktranslate %}{% endif %}
+      · {{ p.payment.account.name }}
+      {% if p.movement and p.editable %}· <form method="post" action="{% url 'checklist' %}" class="inline">{% csrf_token %}
+        <input type="hidden" name="pk" value="{{ p.payment.pk }}"><input type="hidden" name="day" value="{{ p.month|date:'Y-m-d' }}">
+        <input type="hidden" name="next" value="{{ request.get_full_path }}"><input type="hidden" name="movement" value="{{ p.movement.pk }}">
+        <button class="link" name="action" value="not_this" title="{% translate 'The movement found is not this payment: look for another one' %}">{% translate "Not this one" %}</button></form>{% endif %}
+      {% if p.set_aside %}<div class="set-aside">{% translate "Not this payment:" %} {% for t in p.set_aside %}{{ t.date|date:"j M" }} {{ t.amount|floatformat:"2g" }}{% if not forloop.last %}, {% endif %}{% endfor %}
+        {% if p.editable %}<form method="post" action="{% url 'checklist' %}" class="inline">{% csrf_token %}
+          <input type="hidden" name="pk" value="{{ p.payment.pk }}"><input type="hidden" name="day" value="{{ p.month|date:'Y-m-d' }}">
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button class="link" name="action" value="take_back">{% translate "Undo" %}</button></form>{% endif %}</div>{% endif %}
+    </div>
+  </div>
+  <span class="end amount">{% if p.payment.direction == "out" %}−{% else %}+{% endif %}{{ p.payment.amount|floatformat:"2g" }} {{ p.payment.account.currency }}</span>
+  {% if p.editable and p.state != "paid" %}
+  <form method="post" action="{% url 'checklist' %}" class="check-tick">{% csrf_token %}
+    <input type="hidden" name="pk" value="{{ p.payment.pk }}"><input type="hidden" name="day" value="{{ p.month|date:'Y-m-d' }}">
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    {% if p.state == "ticked" %}<button class="btn ghost small" name="action" value="untick_payment">{% translate "Undo" %}</button>
+    {% else %}<button class="btn ghost small" name="action" value="tick_payment" title="{% translate 'Paid in another way: tick it by hand' %}">{% translate "Done" %}</button>{% endif %}
+  </form>
+  {% endif %}
+</li>
+{% else %}
+<li class="row check-item {% if f.state == 'ok' %}paid{% else %}missing{% endif %}">
+  <span class="check-mark" aria-hidden="true">{% if f.state == "ok" %}✓{% else %}○{% endif %}</span>
+  <div class="main">
+    <span class="title">{{ f.account.name }}</span>
+    <div class="meta">
+      {% if f.ticked_until %}{% blocktranslate with d=f.ticked_until|date:"j M Y" %}Nothing to import up to {{ d }}{% endblocktranslate %}{% if f.imported_until %} · {% blocktranslate with d=f.imported_until|date:"j M Y" %}imported up to {{ d }}{% endblocktranslate %}{% endif %}{% if f.state != "ok" %}<br>{% endif %}{% endif %}
+      {% if f.state == "ok" %}{% if not f.ticked_until %}{% blocktranslate with d=f.imported_until|date:"j M Y" %}Imported up to {{ d }}{% endblocktranslate %}{% endif %}
+      {% else %}{% if f.months %}{% translate "Missing:" %} {% if f.months|length > 3 %}{{ f.months.0|date:"M Y" }} – {{ f.months|last|date:"M Y" }} ({% blocktranslate count n=f.months|length %}{{ n }} month{% plural %}{{ n }} months{% endblocktranslate %}){% else %}{% for m in f.months %}{{ m|date:"M Y" }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}{% endif %}{% if f.imported_until %} · {% blocktranslate with d=f.imported_until|date:"j M Y" %}imported up to {{ d }}{% endblocktranslate %}{% endif %}{% endif %}
+      {% if f.file_label %}<br><span class="muted">{{ f.file_label }}</span>{% endif %}
+    </div>
+  </div>
+  {% if f.editable %}{% if f.state != "ok" or f.ticked_until %}
+  <form method="post" action="{% url 'checklist' %}" class="check-tick">{% csrf_token %}
+    <input type="hidden" name="pk" value="{{ f.account.pk }}"><input type="hidden" name="day" value="{{ f.due|date:'Y-m-d' }}">
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    {% if f.state != "ok" %}<button class="btn ghost small" name="action" value="tick_account" title="{% translate 'The account was not used: nothing to import up to this date' %}">{% translate "Nothing to import" %}</button>
+    {% else %}<button class="btn ghost small" name="action" value="untick_account">{% translate "Undo" %}</button>{% endif %}
+  </form>
+  {% endif %}{% endif %}
+</li>
+{% endif %}

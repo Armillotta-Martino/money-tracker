@@ -1,0 +1,110 @@
+{% extends "base.html" %}{% load i18n %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% translate "New transaction" %}</h1></div>
+
+<div id="saved" class="alert success" hidden><svg class="icon"><use href="#i-check"/></svg><div>{% translate "Saved." %}</div></div>
+<div id="pending" class="alert warning" hidden></div>
+
+<form method="post" action="{% url 'add' %}" id="quick-add" class="card" data-suggest="{% url 'add_suggest' %}">
+  {% csrf_token %}
+  {{ form.client_uuid }}
+  {{ form.non_field_errors }}
+
+  <div class="say" id="say">
+    <input type="text" id="say-text" autocomplete="off" enterkeyhint="go"
+           placeholder="{% translate 'Say or type: coffee 2 euro' %}"
+           aria-label="{% translate 'Say or type the expense' %}">
+    <select id="say-lang" class="say-lang" hidden aria-label="{% translate 'Language you speak' %}" title="{% translate 'Language you speak' %}">
+      <option value="it-IT">IT</option><option value="en-US">EN</option><option value="th-TH">TH</option>
+    </select>
+    <button type="button" class="btn ghost small" id="say-mic" hidden aria-label="{% translate 'Speak' %}"><svg class="icon"><use href="#i-mic"/></svg></button>
+    <button type="button" class="btn small" id="say-go">{% translate "Fill" %}</button>
+    <button type="button" class="btn ghost small" id="say-clear" title="{% translate 'Empty the whole form' %}">{% translate "Clear" %}</button>
+  </div>
+  <div class="help" id="say-status" aria-live="polite"></div>
+
+  <div class="segmented">{% for radio in form.direction %}{{ radio }}{% endfor %}</div>
+
+  <!-- The account first: the amount's currency follows it. -->
+  <div class="grid two">
+    <div class="field"><label for="{{ form.account.id_for_label }}" data-label-transfer="{% translate 'From account' %}" data-label="{{ form.account.label }}">{{ form.account.label }}</label>{{ form.account }}{{ form.account.errors }}</div>
+    <div class="field"><label for="{{ form.date.id_for_label }}">{{ form.date.label }}</label>{{ form.date }}{{ form.date.errors }}</div>
+  </div>
+  <div class="amount-input">
+    <label class="sr-only" for="{{ form.amount.id_for_label }}">{{ form.amount.label }}</label>
+    {{ form.amount }}
+    {{ form.currency }}
+  </div>
+  {{ form.amount.errors }}
+
+  <div class="not-transfer">
+    <div class="label">{{ form.category.label }}</div>
+    {% include "ledger/_category_picker.html" with field=form.category %}
+  </div>
+
+  <div class="only-transfer">
+    <div class="field"><label for="{{ form.to_account.id_for_label }}">{{ form.to_account.label }}</label>{{ form.to_account }}{{ form.to_account.errors }}</div>
+    <div class="field" id="received-field">
+      <label for="{{ form.received_amount.id_for_label }}">{{ form.received_amount.label }}</label>
+      <div class="with-unit">{{ form.received_amount }}<b id="received-currency"></b></div>
+      <div class="help">{{ form.received_amount.help_text }}</div>
+      {{ form.received_amount.errors }}
+    </div>
+    <p class="muted small">{% translate "Both movements are saved at once, linked, under Banks › Giroconto: neither counts as spending or income. When the statements are imported, each is matched and gets the bank's amount." %}</p>
+  </div>
+  <div class="field"><label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>{{ form.description }}</div>
+
+  <details class="more not-transfer" id="who-spent" {% if form.who.value %}open{% endif %}>
+    <summary>{% translate "Spent by someone else, or shared?" %}</summary>
+    <div class="field">
+      <label for="{{ form.who.id_for_label }}">{{ form.who.label }}</label>
+      {{ form.who }}
+      <div class="help">{{ form.who.help_text }}</div>
+    </div>
+  </details>
+
+  <details class="more" id="other-currency" {% if form.charged_amount.errors %}open{% endif %}>
+    <summary>{% translate "Paid in another currency?" %}</summary>
+    <div class="field">
+      <label for="{{ form.charged_amount.id_for_label }}">{{ form.charged_amount.label }}</label>
+      {{ form.charged_amount }}
+      <div class="help">{{ form.charged_amount.help_text }}</div>
+      {{ form.charged_amount.errors }}
+    </div>
+  </details>
+
+  <button type="submit" class="btn block">{% translate "Save" %}</button>
+</form>
+
+{% translate "No connection: saved on this phone, it will be sent automatically." as msg_queued %}
+{% translate "Waiting to be sent:" as msg_pending %}
+{{ account_currencies|json_script:"account-currencies" }}
+{{ account_owners|json_script:"account-owners" }}
+{% translate "Listening… say all you want, then tap the microphone again." as msg_listening %}
+{% translate "Understanding…" as msg_thinking %}
+{% translate "Not understood now: check the connection and try again." as msg_failed %}
+{% translate "The microphone is blocked: allow it for this site in the browser settings." as msg_blocked %}
+{% translate "Nothing heard: tap the microphone and try again." as msg_nothing %}
+{% translate "Filled in: check and save." as msg_filled %}
+{% translate "No amount understood: type it in." as msg_no_amount %}
+{% translate "Also heard (tap to fill after saving this one):" as msg_more %}
+{% translate "(The AI is not available right now, so it was read with simple rules: one movement only, the category may be wrong.)" as msg_simple %}
+<script>
+  window.SAY = {
+    url: "{% url 'add_parse' %}",
+    lang: "{{ speech_lang }}",
+    listening: "{{ msg_listening|escapejs }}",
+    thinking: "{{ msg_thinking|escapejs }}",
+    failed: "{{ msg_failed|escapejs }}",
+    blocked: "{{ msg_blocked|escapejs }}",
+    nothing: "{{ msg_nothing|escapejs }}",
+    filled: "{{ msg_filled|escapejs }}",
+    noAmount: "{{ msg_no_amount|escapejs }}",
+    simple: "{{ msg_simple|escapejs }}",
+    more: "{{ msg_more|escapejs }}",
+  };
+  window.MSG_QUEUED = "{{ msg_queued|escapejs }}";
+  window.MSG_PENDING = "{{ msg_pending|escapejs }}";
+</script>
+{% endblock %}

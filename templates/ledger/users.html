@@ -1,0 +1,72 @@
+{% extends "base.html" %}{% load i18n %}
+{% block main_class %}wide{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Users" %}</h1>
+    <div class="sub">{% translate "Choose which pages each person can open." %}</div>
+  </div>
+</div>
+
+<form method="post">
+  {% csrf_token %}
+  <div class="user-cards">
+  {% for r in rows %}
+    <div class="card">
+      <div class="card-title">
+        <div>
+          <div class="label">{{ r.u.get_username }}</div>
+          <div class="muted small">{% if r.staff %}{% translate "Admin: sees every page." %}{% else %}{{ r.u.profile.get_language_display }} · {{ r.u.profile.display_currency }}{% if r.u.last_login %} · {% translate "last login" %} {{ r.u.last_login|date:"SHORT_DATETIME_FORMAT" }}{% endif %}{% endif %}</div>
+        </div>
+        {% if not r.staff %}
+        <label class="switch"><input type="checkbox" name="active_{{ r.u.pk }}" value="1" {% if r.u.is_active %}checked{% endif %}> {% translate "Can log in" %}</label>
+        {% endif %}
+      </div>
+      {% if not r.staff %}
+      <div class="page-switches">
+        {% for key, label, on in r.pages %}
+          <label class="switch"><input type="checkbox" name="page_{{ r.u.pk }}_{{ key }}" value="1" {% if on %}checked{% endif %}> {{ label }}</label>
+        {% endfor %}
+      </div>
+      <p class="muted small">{% translate "Profile is always available. Review, Fees and Users are for the admin only." %}</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+  </div>
+  <button type="submit" class="btn"><svg class="icon"><use href="#i-check"/></svg>{% translate "Save" %}</button>
+</form>
+
+<h2 id="menu">{% translate "Menu order" %}</h2>
+<p class="muted small">{% translate "The menu is split into groups (Everyday, Banks, Investing, Settings): this order applies inside each group." %}</p>
+<p class="muted small">{% blocktranslate with n=max_phone %}The same order for everyone (each person still sees only their pages). Tick up to {{ n }} entries for the phone's bottom bar; the + button sits in the middle.{% endblocktranslate %}</p>
+<form method="post" class="card menu-order">
+  {% csrf_token %}
+  <input type="hidden" name="form" value="menu">
+  <ul class="list" id="menu-list">
+    {% for m in menu %}
+    <li class="row">
+      <input type="hidden" name="order" value="{{ m.key }}">
+      <span class="avatar sm"><svg class="icon"><use href="#i-{{ m.icon }}"/></svg></span>
+      <div class="main"><div class="title">{{ m.label }}</div>
+        <div class="meta">{% if m.staff %}{% translate "admin only" %}{% elif m.add %}{% translate "the + button" %}{% endif %}</div>
+        {% if not m.add %}<label class="switch small-switch"><input type="checkbox" name="phone_{{ m.key }}" value="1" {% if m.phone %}checked{% endif %}> {% translate "Phone bar" %}</label>{% endif %}</div>
+      <div class="move">
+        <button type="button" class="btn ghost small" data-move="up" aria-label="{% translate 'Up' %}">↑</button>
+        <button type="button" class="btn ghost small" data-move="down" aria-label="{% translate 'Down' %}">↓</button>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  <button type="submit" class="btn"><svg class="icon"><use href="#i-check"/></svg>{% translate "Save" %}</button>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.querySelectorAll("#menu-list [data-move]").forEach((b) => b.addEventListener("click", () => {
+  const li = b.closest("li");
+  if (b.dataset.move === "up" && li.previousElementSibling) li.parentNode.insertBefore(li, li.previousElementSibling);
+  if (b.dataset.move === "down" && li.nextElementSibling) li.parentNode.insertBefore(li.nextElementSibling, li);
+}));
+</script>
+{% endblock %}

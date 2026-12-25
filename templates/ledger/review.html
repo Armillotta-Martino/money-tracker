@@ -1,0 +1,333 @@
+{% extends "base.html" %}{% load i18n %}{% load money %}{% load columns %}
+{% block main_class %}wide{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Review" %}</h1>
+    <div class="sub">{% blocktranslate with d=counts.done n=counts.all %}{{ d }} of {{ n }} confirmed{% endblocktranslate %}</div>
+  </div>
+</div>
+
+{% if doc %}{% include "ledger/_doc_review.html" %}{% endif %}
+
+{% if candidates and not doc %}
+<details class="transfers-box" id="transfers">
+  <summary><h2>{% translate "Transfers to check" %} <span class="badge accent">{{ candidates_total }}</span></h2></summary>
+<p class="muted small">{% translate "Money moved between your own accounts is not spending or income." %} {% translate "Until a pair is linked, its money out counts as spending and its money in as income." %}</p>
+{% if sure_candidates %}
+<form method="post" action="{% url 'transfers' %}" class="sure-link">{% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}#transfers">
+  <button class="btn small" name="action" value="link_sure"><svg class="icon"><use href="#i-check"/></svg>{% blocktranslate count n=sure_candidates %}Link the sure one{% plural %}Link the {{ n }} sure ones{% endblocktranslate %}</button>
+  <span class="muted small">{% translate "Same amount on the same day, with an account number or transfer words in the text. The others below one by one." %}</span>
+</form>
+{% endif %}
+<div class="card flat pairs">
+  {% for c in candidates %}
+  <div class="pair">
+    <div class="legs">
+      <div class="leg out">
+        <div class="title">{{ c.out_tx.account.name }}</div>
+        <div class="amount neg"><b>{{ c.out_tx.amount|exact }}</b> {{ c.out_tx.account.currency }}</div>
+        <div class="meta">{{ c.out_tx.date|date:"SHORT_DATE_FORMAT" }} · {{ c.out_tx.description|default:c.out_tx.bank_description|default:"—" }}</div>
+      </div>
+      <svg class="icon arrow"><use href="#i-arrow-right"/></svg>
+      <div class="leg in">
+        <div class="title">{{ c.in_tx.account.name }}</div>
+        <div class="amount pos"><b>+{{ c.in_tx.amount|exact }}</b> {{ c.in_tx.account.currency }}</div>
+        <div class="meta">{{ c.in_tx.date|date:"SHORT_DATE_FORMAT" }} · {{ c.in_tx.description|default:c.in_tx.bank_description|default:"—" }}</div>
+      </div>
+    </div>
+    <div class="why">
+      {% if c.same_currency %}<span class="badge">{% translate "Same amount" %}</span>
+      {% else %}<span class="badge">{% blocktranslate with p=c.received_percent %}Received {{ p }}% of the market rate{% endblocktranslate %}</span>{% endif %}
+      {% if c.days == 0 %}<span class="badge">{% translate "Same day" %}</span>
+      {% else %}<span class="badge">{% blocktranslate count n=c.days_apart %}{{ n }} day apart{% plural %}{{ n }} days apart{% endblocktranslate %}</span>{% endif %}
+      {% if c.reason == "account number" %}<span class="badge accent">{% translate "Account number in the description" %}</span>
+      {% elif c.reason == "keyword" %}<span class="badge accent">{% translate "Looks like a transfer" %}</span>{% endif %}
+    </div>
+    <form method="post" action="{% url 'transfers' %}">{% csrf_token %}
+      <input type="hidden" name="out" value="{{ c.out_tx.pk }}">
+      <input type="hidden" name="in" value="{{ c.in_tx.pk }}">
+      <input type="hidden" name="next" value="{{ request.get_full_path }}#transfers">
+      <button class="btn small" name="action" value="link"><svg class="icon"><use href="#i-check"/></svg>{% translate "It is a transfer" %}</button>
+      <button class="btn ghost small" name="action" value="dismiss">{% translate "Not a transfer" %}</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+{% if more_candidates %}<p class="muted small">{% blocktranslate with n=more_candidates %}{{ n }} more after these.{% endblocktranslate %}</p>{% endif %}
+</details>
+<h2>{% translate "All movements" %}</h2>
+{% endif %}
+
+{% url 'review' as review_url %}{% include "ledger/_movement_filters.html" with review=True clear_url=review_url %}
+
+{% column_picker "review" %}{% columns_of "review" as cols %}
+<form method="post" id="review-form">
+  {% csrf_token %}
+  {% if ai_on and ai_waiting or ai_on_page %}
+  {# AI categories (guess.py): ask for the uncategorised movements of this list, use them all. #}
+  <div class="ai-bar card flat">
+    <span class="small">🤖 {% translate "AI categories" %}</span>
+    {% if ai_waiting %}<button class="btn ghost small" name="ask_ai" value="1">{% blocktranslate count n=ai_waiting %}Ask the AI for {{ n }} movement without a category{% plural %}Ask the AI for {{ n }} movements without a category{% endblocktranslate %}</button>{% endif %}
+    {% if ai_on_page %}<input type="hidden" name="ids_guess" value="{{ ai_ids }}">
+    <button class="btn small" name="use_guess_all" value="1" onclick="return confirm('{% blocktranslate count n=ai_on_page asvar q %}Use the AI's category for {{ n }} movement of this page?{% plural %}Use the AI's category for all {{ n }} movements of this page?{% endblocktranslate %}{{ q|escapejs }}')">{% blocktranslate count n=ai_on_page %}Use the {{ n }} AI suggestion of this page{% plural %}Use the {{ n }} AI suggestions of this page{% endblocktranslate %}</button>{% endif %}
+    <span class="muted small">{% translate "Nothing changes until you press Use. Check them first: the AI can be wrong." %}</span>
+  </div>
+  {% endif %}
+  <div class="card flat table-card">
+    <div class="table-scroll">
+      <table class="recap review-table">
+        <thead>
+          <tr>
+            <th class="check-col">✓</th>
+            <th class="left">{% translate "Date" %}</th>
+            {% if cols.account %}<th class="left">{% translate "Account" %}</th>{% endif %}
+            <th class="left">{% translate "Description" %}</th>
+            {% if cols.bank %}<th class="left">{% translate "Bank text" %}</th>{% endif %}
+            <th class="left">{% translate "Category" %}</th>
+            {% if cols.who %}<th class="left">{% translate "Who spent it" %}</th>{% endif %}
+            {% if cols.note %}<th class="left">{% translate "Note" %}</th>{% endif %}
+            <th>{% translate "Amount" %}</th>
+            {% if cols.balance %}<th title="{% translate 'Balance of the account after this movement, counting every movement.' %}">{% translate "Balance" %}</th>{% endif %}
+            {% if cols.checked %}<th title="{% translate 'Balance of the account after this movement, counting only the confirmed movements.' %}">{% translate "Confirmed balance" %}</th>{% endif %}
+            {% if cols.original %}<th>{% translate "Original" %}</th>{% endif %}
+            {% if doc_info.ok %}<th class="left">{% translate "In the file" %}</th>{% endif %}
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for t in page %}
+          <tr class="{% if t.confirmed %}done{% endif %}{% if t.like %} has-like{% endif %}" data-account="{{ t.account_id }}" data-amount="{{ t.amount|stringformat:'s' }}" data-order="{{ t.date|date:'Ymd' }}-{{ t.pk|stringformat:'010d' }}">
+            <td class="check-col">
+              <input type="hidden" name="ids" value="{{ t.pk }}">
+              <input type="checkbox" class="confirm-box" data-url="{% url 'review_toggle' t.pk %}" {% if t.confirmed %}checked{% endif %} aria-label="{% translate 'Confirmed' %}">
+            </td>
+            <td class="left r-date">{{ t.date|date:"SHORT_DATE_FORMAT" }}{% if t.time %}<span class="r-time">{{ t.time|time:"H:i" }}</span>{% endif %}</td>
+            {% if cols.account %}<td class="left r-acct">{{ t.account.name }}</td>{% endif %}
+            <td class="left desc r-desc" title="{{ t.bank_description }}">{{ t.shown_description|default:"—" }}{% if t.payee %} <span class="r-payee" title="{% translate 'From the bank email' %}">→ {{ t.payee }}</span>{% endif %}{% if t.translated %} <span class="tr-mark" title="{{ t.description|default:t.bank_description }}">🌐</span>{% endif %}{% if t.transfer_peer_id %} <span class="badge accent">⇄ {{ t.transfer_peer.account.name }}</span>{% endif %}{% for g in t.tags.all %} <span class="tag-badge">#{{ g.name }}</span>{% endfor %}{% if t.like %}{% include "ledger/_like_before.html" with like=t.like tx=t %}{% endif %}{% if t.ai_guess and not t.like or t.ai_guess and t.like.mixed %}
+              <div class="like ai-guess"><div class="like-head">🤖 {% translate "AI suggestion" %}{% if not t.ai_guess.sure %} <span class="muted">({% translate "not sure" %})</span>{% endif %}</div>
+                <div class="like-choice"><span>{% if t.ai_guess.description %}<b>{{ t.ai_guess.description }}</b> · {% endif %}{{ t.ai_guess.category.display_icon }} {{ t.ai_guess.category }}</span>
+                  <span class="like-btns"><button class="btn ghost small" name="use_guess" value="{{ t.pk }}">{% translate "Use" %}</button></span></div></div>{% endif %}</td>
+            {% if cols.bank %}<td class="left muted r-bank"{% if t.bank_translated %} title="{{ t.bank_description }}"{% endif %}>{{ t.shown_bank }}{% if t.bank_translated %} <span class="tr-mark">🌐</span>{% endif %}</td>{% endif %}
+            <td class="left r-cat"><label class="pick"><input type="checkbox" name="pick" value="{{ t.pk }}" aria-label="{% translate 'Select for a new category' %}"> {% if t.category %}{{ t.category }}{% else %}<span class="badge warn">{% translate "Uncategorised" %}</span>{% endif %}</label></td>
+            {% if cols.who %}<td class="left r-who">{% if t.shared_expense %}<span class="badge">{% translate "Shared" %}</span>{% elif t.spent_by_id %}<span class="badge">{{ t.who }}</span>{% else %}{{ t.who }}{% endif %}</td>{% endif %}
+            {% if cols.note %}<td class="left r-note">{{ t.note }}</td>{% endif %}
+            <td class="amount r-amt {% if t.amount < 0 %}neg{% else %}pos{% endif %}">{{ t.amount|exact }} {{ t.account.currency }}</td>
+            {% if cols.balance %}<td class="amount balance r-bal{% if t.balance_all < 0 %} below{% endif %}" data-label="{% translate 'Balance' %}">{{ t.balance_all|exact }}</td>{% endif %}
+            {% if cols.checked %}<td data-label="{% translate 'Confirmed balance' %}" class="amount balance checked-balance r-cbal{% if t.balance_checked < 0 %} below{% endif %}{% if t.balance_checked != t.balance_all %} differs{% endif %}" data-value="{{ t.balance_checked|stringformat:'s' }}" data-all="{{ t.balance_all|stringformat:'s' }}">{{ t.balance_checked|exact }}</td>{% endif %}
+            {% if cols.original %}<td class="amount muted r-orig">{% if t.original_currency != t.account.currency %}{{ t.original_amount|exact }} {{ t.original_currency }}{% endif %}</td>{% endif %}
+            {% if doc_info.ok %}<td class="left in-file r-file">{% if t.in_file == "yes" %}<span class="badge accent">✓</span>{% elif t.in_file == "diff" %}<span class="badge warn">≠ {{ t.file_amount|floatformat:"2g" }}</span>{% else %}<span class="badge warn">✗ {% translate "not in the file" %}</span>{% endif %}</td>{% endif %}
+            <td class="r-edit"><a class="tx-edit" href="{% url 'transaction_edit' t.pk %}?next={{ request.get_full_path|urlencode }}">{% translate "Edit" %}</a></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="14" class="left muted">{% translate "Nothing matches these filters." %}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% if page.object_list %}
+  {# The bar under the table: what is ticked, then what to do with it. #}
+  <div class="bulk-bar" id="bulk-bar">
+    <div class="bulk-sel">
+      <span class="muted small" id="bulk-count" data-none="{% translate 'Tick the box next to a category to work on several at once.' %}" data-some="{% blocktranslate with n="__N__" %}{{ n }} selected{% endblocktranslate %}">{% translate "Tick the box next to a category to work on several at once." %}</span>
+      <button type="button" class="btn ghost small" id="bulk-none" hidden>✕ {% translate "Unselect all" %}</button>
+      <button type="button" class="btn ghost small" id="bulk-all">{% translate "Select all on this page" %}</button>
+      {% if counts.all > page.object_list|length %}<button type="button" class="btn ghost small" id="bulk-every" data-label="{% blocktranslate with n="__N__" %}All {{ n }} movements matching the filters{% endblocktranslate %}" data-n="{{ counts.all }}">{% blocktranslate with n=counts.all %}Select all {{ n }} matching the filters{% endblocktranslate %}</button>{% endif %}
+      <input type="hidden" name="all_matching" id="bulk-every-on" value="0">
+    </div>
+    <div class="bulk-group">
+      <span class="bulk-label">{% translate "Check" %}</span>
+      <button class="btn small" name="confirm_page" value="1" id="bulk-confirm-page" onclick="return confirm('{% translate "Confirm all the movements on this page?" as q %}{{ q|escapejs }}')"><svg class="icon"><use href="#i-check"/></svg>{% translate "Confirm all on this page" %}</button>
+      <button class="btn small" name="confirm_picked" value="1" id="bulk-confirm" hidden><svg class="icon"><use href="#i-check"/></svg>{% translate "Confirm" %}</button>
+      <button class="btn ghost small" name="unconfirm" value="1" id="bulk-unconfirm" hidden>↺ {% translate "Unconfirm" %}</button>
+    </div>
+    {# One Apply for all three: only what is chosen changes, the rest stays as it is. #}
+    <div class="bulk-group bulk-change">
+      <span class="bulk-label">{% translate "Change" %}</span>
+      <label class="bulk-field"><span>{% translate "Category" %}</span>
+        <select name="bulk_category" data-options="cat-options">
+          <option value="">{% translate "Leave as it is" %}</option>
+        </select></label>
+      <label class="bulk-field"><span>{% translate "Who spent it" %}</span>
+        <select name="bulk_who">
+          <option value="">{% translate "Leave as it is" %}</option>
+          {% for value, label in who_options %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+        </select></label>
+      <label class="bulk-field"><span>{% translate "Add a tag" %}</span>
+        <input name="bulk_tag" list="bulk-tag-names" maxlength="40" class="bulk-tag" placeholder="{% translate 'Tag…' %}" autocomplete="off"></label>
+      <datalist id="bulk-tag-names">{% for name in tag_names %}<option value="{{ name }}">{% endfor %}</datalist>
+      <button class="btn small" name="bulk_apply" value="1" id="bulk-apply"><svg class="icon"><use href="#i-check"/></svg>{% translate "Apply" %}</button>
+    </div>
+  </div>
+  {% endif %}
+</form>
+{% include "ledger/_pager.html" %}
+<template id="cat-options"><option value="none">✕ {% translate "No category (remove it)" %}</option>{% for c in categories %}<option value="{{ c.pk }}">{{ c.display_icon }} {{ c }}</option>{% endfor %}</template>
+
+{% include "ledger/_documents.html" %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Several movements at once: tick the box next to their category, choose one.
+(function () {
+  const bar = document.getElementById("bulk-bar");
+  if (!bar) return;
+  // Read each time: a row refreshed after an edit in the panel is a new element.
+  const boxes = () => [...document.querySelectorAll("#review-form input[name=pick]")];
+  const count = document.getElementById("bulk-count");
+  const none = document.getElementById("bulk-none");
+  const all = document.getElementById("bulk-all");
+  const every = document.getElementById("bulk-every");
+  const everyOn = document.getElementById("bulk-every-on");
+  const show = () => {
+    const n = boxes().filter((b) => b.checked).length;
+    const wide = everyOn.value === "1";
+    count.textContent = wide ? every.dataset.label.replace("__N__", every.dataset.n)
+      : n ? count.dataset.some.replace("__N__", n) : count.dataset.none;
+    bar.classList.toggle("active", n > 0 || wide);
+    none.hidden = !n && !wide;
+    all.hidden = n === boxes().length || wide;
+    if (every) every.hidden = wide;
+    // Check: the whole page when nothing is ticked, else the ticked ones.
+    const picked = n > 0 || wide;
+    document.getElementById("bulk-confirm-page").hidden = picked;
+    document.getElementById("bulk-confirm").hidden = !picked;
+    document.getElementById("bulk-unconfirm").hidden = !picked;
+  };
+  document.getElementById("review-form").addEventListener("change", (e) => {
+    if (e.target.name === "pick") { everyOn.value = "0"; show(); }
+  });
+  all.addEventListener("click", () => { boxes().forEach((b) => { b.checked = true; }); show(); });
+  if (every) every.addEventListener("click", () => {
+    boxes().forEach((b) => { b.checked = true; });
+    everyOn.value = "1";
+    show();
+  });
+  none.addEventListener("click", () => {
+    boxes().forEach((b) => { b.checked = false; });
+    everyOn.value = "0";
+    show();
+  });
+  // Enter in the tag box means "Apply", never another button of the form.
+  bar.querySelector("[name=bulk_tag]").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); bar.querySelector("[name=bulk_apply]").click(); }
+  });
+  // Apply: what is chosen in the three fields, said once before it happens.
+  bar.querySelector("[name=bulk_apply]").addEventListener("click", (e) => {
+    const n = everyOn.value === "1" ? +every.dataset.n : boxes().filter((b) => b.checked).length;
+    const cat = bar.querySelector("[name=bulk_category]");
+    const who = bar.querySelector("[name=bulk_who]");
+    const tag = bar.querySelector("[name=bulk_tag]");
+    const parts = [];
+    if (cat.value) parts.push(cat.options[cat.selectedIndex].text.trim());
+    if (who.value) parts.push(who.options[who.selectedIndex].text.trim());
+    if (tag.value.trim()) parts.push("#" + tag.value.trim());
+    if (!n) { e.preventDefault(); return; }
+    if (!parts.length) { e.preventDefault(); cat.focus(); return; }
+    if (!confirm(`${count.textContent} → ${parts.join(" · ")}?`)) e.preventDefault();
+  });
+  // The Apply button stands out once something is chosen.
+  const ready = () => {
+    const any = ["bulk_category", "bulk_who"].some((k) => bar.querySelector(`[name=${k}]`).value)
+      || bar.querySelector("[name=bulk_tag]").value.trim();
+    document.getElementById("bulk-apply").classList.toggle("ghost", !any);
+  };
+  bar.addEventListener("input", ready);
+  bar.addEventListener("change", ready);
+  ready();
+  ["confirm_picked", "unconfirm"].forEach((name) => {
+    const b = bar.querySelector(`[name=${name}]`);
+    b.addEventListener("click", (e) => {
+      if (!confirm(`${count.textContent} → ${b.textContent.trim()}?`)) e.preventDefault();
+    });
+  });
+  show();
+})();
+// Arriving from "transfers to check": open that section.
+if (location.hash === "#transfers") { const d = document.getElementById("transfers"); if (d) d.open = true; }
+// Bank documents: show the chosen files, accept drag and drop.
+(function () {
+  const zone = document.getElementById("doc-drop");
+  if (!zone) return;
+  const input = document.getElementById("doc-files");
+  const names = document.getElementById("doc-names");
+  const show = () => {
+    const n = input.files.length;
+    if (n) names.textContent = n === 1 ? input.files[0].name : Array.from(input.files).map((f) => f.name).join(", ");
+  };
+  input.addEventListener("change", show);
+  ["dragenter", "dragover"].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.add("over"); }));
+  ["dragleave", "drop"].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.remove("over"); }));
+  zone.addEventListener("drop", (e) => { if (e.dataTransfer.files.length) { input.files = e.dataTransfer.files; show(); } });
+})();
+// Confirming a row changes the "confirmed balance" of that row and of the
+// later rows of the same account on this page.
+const money = new Intl.NumberFormat(document.documentElement.lang || undefined,
+                                    { minimumFractionDigits: 2, maximumFractionDigits: 8 });
+function moveConfirmedBalance(row, confirmed) {
+  const amount = parseFloat(row.dataset.amount) || 0;
+  const delta = confirmed ? amount : -amount;
+  document.querySelectorAll(`#review-form tr[data-account="${row.dataset.account}"]`).forEach((r) => {
+    if (r.dataset.order < row.dataset.order) return;
+    const cell = r.querySelector(".checked-balance");
+    if (!cell) return;
+    const value = Math.round(((parseFloat(cell.dataset.value) || 0) + delta) * 1e8) / 1e8;
+    cell.dataset.value = String(value);
+    cell.textContent = money.format(value);
+    cell.classList.toggle("below", value < 0);
+    cell.classList.toggle("differs", Math.abs(value - (parseFloat(cell.dataset.all) || 0)) > 0.004);
+  });
+}
+(function () {
+  const token = document.querySelector("#review-form [name=csrfmiddlewaretoken]").value;
+  // One listener for the table: a row refreshed after an edit in the panel
+  // is a new element and must still save its tick.
+  document.getElementById("review-form").addEventListener("change", async (e) => {
+    const box = e.target;
+    if (!box.classList.contains("confirm-box")) return;
+    {
+      const body = new FormData();
+      body.append("confirmed", box.checked ? "1" : "0");
+      body.append("csrfmiddlewaretoken", token);
+      box.disabled = true;
+      try {
+        const resp = await fetch(box.dataset.url, { method: "POST", body, credentials: "same-origin" });
+        if (!resp.ok) throw new Error(resp.status);
+        const data = await resp.json();
+        box.checked = data.confirmed;
+        const row = box.closest("tr");
+        const was = row.classList.contains("done");
+        row.classList.toggle("done", data.confirmed);
+        if (was !== data.confirmed) moveConfirmedBalance(row, data.confirmed);
+      } catch (e) {
+        box.checked = !box.checked;
+      } finally {
+        box.disabled = false;
+      }
+    }
+  });
+})();
+// Every button of the table and its bar reloads the page: come back to the
+// same place, with the message floating on top instead of up there.
+(function () {
+  const KEY = "review-scroll";
+  document.getElementById("review-form").addEventListener("submit", () => {
+    try {
+      sessionStorage.setItem(KEY, JSON.stringify({ y: window.scrollY, url: location.pathname + location.search }));
+    } catch (e) {}
+  });
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(KEY) || "null"); sessionStorage.removeItem(KEY); } catch (e) {}
+  if (!saved || location.hash || saved.url !== location.pathname + location.search) return;
+  window.scrollTo(0, saved.y || 0);
+  document.querySelectorAll("main > .alert").forEach((a) => {
+    a.classList.add("toast");
+    setTimeout(() => a.classList.add("gone"), 4000);
+    a.addEventListener("click", () => a.classList.add("gone"));
+  });
+})();
+</script>
+{% endblock %}

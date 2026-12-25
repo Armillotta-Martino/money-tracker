@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load i18n money %}
+{% block main_class %}wide{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Transactions" %}</h1>
+    <div class="sub">{% blocktranslate count n=page.paginator.count %}{{ n }} transaction{% plural %}{{ n }} transactions{% endblocktranslate %}</div>
+  </div>
+  <div class="head-actions">
+    {% if account and "accounts" in can and account.owner_id == user.id or account and user.is_staff %}<a class="btn ghost small" href="{% url 'account_edit' account.pk %}"><svg class="icon"><use href="#i-settings"/></svg>{% translate "Account settings" %}</a>{% endif %}
+  </div>
+</div>
+
+{% url 'transactions' as clear_url %}{% include "ledger/_movement_filters.html" with clear_url=clear_url %}
+{% if month %}<div class="chips"><span class="chip selected">{{ month|date:"F Y" }}</span></div>{% endif %}
+{% if totals %}
+<div class="card list-totals">
+  <div><div class="k">{% translate "Spent" %}</div><div class="v amount {% if totals.spending < 0 %}pos{% else %}neg{% endif %}">{{ totals.spending|spent }} {{ totals.target }}</div></div>
+  <div><div class="k">{% translate "Income" %}</div><div class="v amount pos">{% if totals.income %}+{{ totals.income|floatformat:"2g" }}{% else %}0{% endif %} {{ totals.target }}</div></div>
+  <div class="help">{% translate "These movements together, converted at each day's rate. Transfers between own accounts and trading are left out." %}{% if totals.missing_rates %} <span class="badge warn">{% translate "Exchange rate missing" %}: {{ totals.missing_rates|join:", " }}</span>{% endif %}</div>
+</div>
+{% endif %}
+
+{% regroup page by date as days %}
+{% for day in days %}
+  <div class="day-head"><span>{{ day.grouper|date:"l j F Y" }}</span></div>
+  <div class="card flat" style="padding:4px 14px">
+    <ul class="list">{% for t in day.list %}{% include "ledger/_tx_row.html" %}{% endfor %}</ul>
+  </div>
+{% empty %}
+  <div class="card"><p class="muted">{% if filtered %}{% translate "Nothing matches these filters." %}{% else %}{% translate "No transactions yet." %}{% endif %}</p></div>
+{% endfor %}
+
+{% include "ledger/_pager.html" %}
+{% endblock %}

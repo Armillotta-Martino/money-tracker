@@ -1,0 +1,137 @@
+{% extends "base.html" %}{% load i18n %}
+{% block main_class %}wide{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Work taxes" %}</h1>
+    <div class="sub">{{ conf.get_regime_display }}{% if not conf.enabled %} · <span class="badge warn">{% translate "off" %}</span>{% endif %}</div>
+  </div>
+</div>
+
+<div class="year-nav big">
+  {% if prev_year %}<a class="btn ghost" href="?year={{ prev_year }}" aria-label="{% translate 'Previous year' %}">‹</a>{% else %}<span class="btn ghost" aria-hidden="true" style="visibility:hidden">‹</span>{% endif %}
+  <b>{{ year }}</b>
+  {% if next_year %}<a class="btn ghost" href="?year={{ next_year }}" aria-label="{% translate 'Next year' %}">›</a>{% else %}<span class="btn ghost" aria-hidden="true" style="visibility:hidden">›</span>{% endif %}
+</div>
+
+{% if not conf.enabled %}
+<div class="alert info"><svg class="icon"><use href="#i-info"/></svg>
+  <div>{% translate "The estimate is off: Net worth does not show it. Switch it on in the settings below; the figures here are a preview." %}</div></div>
+{% endif %}
+{% if not has_categories %}
+<div class="alert warning"><svg class="icon"><use href="#i-alert"/></svg>
+  <div>{% translate "No work income categories chosen yet: tick them in the settings below." %}</div></div>
+{% endif %}
+{% if est.missing %}
+<div class="alert warning"><svg class="icon"><use href="#i-alert"/></svg>
+  <div>{% blocktranslate with c=est.missing|join:", " %}No exchange rate for {{ c }}: that income is not counted.{% endblocktranslate %}</div></div>
+{% endif %}
+
+<div class="card" id="due">
+  <div class="card-title"><div class="label">{% blocktranslate %}To pay in {{ year }}{% endblocktranslate %}</div>
+    <div style="text-align:right"><b class="amount neg">−{{ due.total|floatformat:"2g" }} EUR</b>{% if due.progressive %}<div class="meta amount usual">({% blocktranslate with v=due.usual_total|floatformat:"2g" y=due.basis.year %}usual: −{{ v }} from {{ y }}{% endblocktranslate %})</div>{% endif %}</div></div>
+  <ul class="list">
+    <li class="row"><div class="main"><div class="title">{% blocktranslate with y=due.basis.year %}Balance {{ y }}{% endblocktranslate %}</div>
+      <div class="meta">{% blocktranslate with y=due.basis.year %}Tax and INPS of {{ y }} minus the advances already paid for it · by 30 June{% endblocktranslate %}</div></div>
+      <span class="end amount">{% if due.balance %}−{{ due.balance|floatformat:"2g" }}{% else %}0{% endif %}</span></li>
+    <li class="row"><div class="main"><div class="title">{% blocktranslate %}First advance {{ year }}{% endblocktranslate %}</div>
+      <div class="meta">{% translate "By 30 June, with the balance" %}</div></div>
+      <span class="end"><span class="amount">{% if due.advance_june %}−{{ due.advance_june|floatformat:"2g" }}{% else %}0{% endif %}</span>{% if due.progressive %}<div class="meta amount usual" title="{% translate 'From the year before, as the accountant asks by default' %}">({% blocktranslate with v=due.usual_june|floatformat:"2g" y=due.basis.year %}usual: −{{ v }} from {{ y }}{% endblocktranslate %})</div>{% endif %}</span></li>
+    <li class="row"><div class="main"><div class="title">{% blocktranslate %}Second advance {{ year }}{% endblocktranslate %}</div>
+      <div class="meta">{% translate "By 30 November" %}</div></div>
+      <span class="end"><span class="amount">{% if due.advance_nov %}−{{ due.advance_nov|floatformat:"2g" }}{% else %}0{% endif %}</span>{% if due.progressive %}<div class="meta amount usual" title="{% translate 'From the year before, as the accountant asks by default' %}">({% blocktranslate with v=due.usual_nov|floatformat:"2g" y=due.basis.year %}usual: −{{ v }} from {{ y }}{% endblocktranslate %})</div>{% endif %}</span></li>
+    <li class="row"><div class="main"><div class="title">{% translate "Paid so far" %}</div>
+      <div class="meta">{% if conf.payment_categories.exists %}{% blocktranslate count n=due.payments|length %}{{ n }} payment under the tax payment categories{% plural %}{{ n }} payments under the tax payment categories{% endblocktranslate %}{% else %}{% translate "Choose the tax payment categories in the settings below." %}{% endif %}</div></div>
+      <span class="end amount pos">{{ due.paid|floatformat:"2g" }}</span></li>
+    <li class="row"><div class="main"><b class="title">{% translate "Left to pay" %}</b>
+      {% if due.paid > due.total %}<div class="meta">{% blocktranslate with d=due.paid|floatformat:"2g" %}Paid more than the estimate: interest on instalments, or a payment that is not a tax (e.g. the accountant) under the tax categories.{% endblocktranslate %}</div>{% endif %}</div>
+      <span class="end"><b class="amount {% if due.left %}neg{% endif %}">{% if due.left %}−{{ due.left|floatformat:"2g" }}{% else %}0{% endif %}</b>{% if due.progressive %}<div class="meta amount usual">({% blocktranslate with v=due.usual_left|floatformat:"2g" y=due.basis.year %}usual: −{{ v }} from {{ y }}{% endblocktranslate %})</div>{% endif %}</span></li>
+  </ul>
+  {% if due.from_accountant %}<p class="small"><span class="badge accent">✓</span> {% translate "Amounts from your accountant; the empty ones are estimated." %}</p>{% endif %}
+  <p class="muted small">{% if not due.progressive %}{% blocktranslate with y=due.basis.year %}Estimate as your accountant counts it: the balance of {{ y }} and the advances for this year, both from {{ y }} (tax: 100%, half in June and half in November; INPS: 80%, half and half). The first year of the activity has no advances.{% endblocktranslate %}{% endif %}{% if due.estimated_basis %} {% blocktranslate with y=due.basis.year %}{{ y }} is not over: an estimate from the income so far.{% endblocktranslate %}{% endif %}</p>
+  {% if due.progressive %}<p class="small"><b>{% blocktranslate %}The advances of {{ year }} follow the income of {{ year }} so far{% endblocktranslate %}</b> {% blocktranslate with y=due.basis.year %}(the "previsionale" way): no work, no advances; they grow with each payment received. After 30 November they are the ones from {{ y }}, what the accountant asks by default.{% endblocktranslate %}</p>{% endif %}
+  <details{% if figures_form.errors %} open{% endif %}>
+    <summary>{% translate "Type the amounts from your accountant" %}</summary>
+    <form method="post" class="grid three" style="margin-top:var(--gap)">
+      {% csrf_token %}<input type="hidden" name="action" value="figures">
+      {% for field in figures_form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label|capfirst }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}
+      <p class="muted small" style="grid-column:1/-1">{% translate "E.g. the F24s Fiscozen shows for the year. Leave a box empty to use the estimate; all empty goes back to the estimate." %}</p>
+      <button type="submit" class="btn" style="grid-column:1/-1">{% translate "Save" %}</button>
+    </form>
+  </details>
+  {% if payments %}<ul class="list">{% for t, v in payments %}{% include "ledger/_tx_row.html" with show_date=True %}{% endfor %}</ul>{% endif %}
+</div>
+
+<h2>{% blocktranslate %}Income of {{ year }} and its taxes{% endblocktranslate %}</h2>
+<div class="stats" style="margin-bottom:var(--gap)">
+  <div class="stat"><div class="k">{% if is_current %}{% translate "Work income so far" %}{% else %}{% translate "Work income" %}{% endif %}</div>
+    <div class="v amount pos">+{{ est.income|floatformat:"2g" }}</div></div>
+  <div class="stat"><div class="k">{% blocktranslate with p=conf.coefficient_pct|floatformat:"-2" %}Taxable ({{ p }}%){% endblocktranslate %}</div>
+    <div class="v amount">{{ est.taxable|floatformat:"2g" }}</div></div>
+  <div class="stat"><div class="k">{% blocktranslate with p=conf.inps_pct|floatformat:"-2" %}INPS ({{ p }}%){% endblocktranslate %}</div>
+    <div class="v amount neg">−{{ est.inps|floatformat:"2g" }}</div></div>
+  <div class="stat"><div class="k">{% blocktranslate with p=conf.tax_rate_pct|floatformat:"-2" %}Substitute tax ({{ p }}%){% endblocktranslate %}</div>
+    <div class="v amount neg">−{{ est.tax|floatformat:"2g" }}</div></div>
+</div>
+
+<div class="card hero">
+  <div class="split">
+    <div><div class="k">{% blocktranslate with n=year|add:1 %}Due on it (paid mostly in {{ n }}){% endblocktranslate %}</div><div class="v amount">−{{ est.total|floatformat:"2g" }} EUR</div></div>
+    <div><div class="k">{% translate "Left after taxes" %}</div><div class="v amount">{{ net|floatformat:"2g" }} EUR</div></div>
+  </div>
+</div>
+<p class="muted small">{% blocktranslate with d=est.inps_deducted|floatformat:"2g" %}How it is computed: taxable = income received × coefficient; INPS = taxable × INPS %; tax = (taxable − INPS paid in the year) × substitute tax %. INPS paid in {{ year }}: {{ d }} (the balance of the year before and this year's advances; none in the first year). In EUR at each day's rate.{% endblocktranslate %}</p>
+
+<div class="grid two">
+  <div class="card">
+    <div class="card-title"><div class="label">{% translate "Work income per month" %}</div></div>
+    <ul class="list month-bars">
+      {% for m in months %}
+      <li class="row">
+        <span class="main title">{{ m.date|date:"F" }}</span>
+        <span class="track"><span class="fill" style="width:{{ m.pct }}%"></span></span>
+        <span class="end amount">{% if m.value %}+{{ m.value|floatformat:"2g" }}{% else %}–{% endif %}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="label">{% translate "Income counted" %}</div></div>
+    {% if items %}
+    <ul class="list">{% for t, v in items %}{% include "ledger/_tx_row.html" with show_date=True %}{% endfor %}</ul>
+    {% if more %}<p class="muted small">{% blocktranslate count n=more %}and {{ n }} more{% plural %}and {{ n }} more{% endblocktranslate %}</p>{% endif %}
+    {% else %}<p class="muted">{% translate "No work income in this year." %}</p>{% endif %}
+  </div>
+</div>
+
+<form method="post" class="card" id="settings">
+  {% csrf_token %}
+  <div class="label">{% translate "Settings" %}</div>
+  <p class="muted small">{% translate "Switch on to see on Net worth an estimate of the tax and INPS to pay on your work income. Leave it off if your salary is already taxed." %}</p>
+  {{ form.non_field_errors }}
+  <div class="grid two">
+  {% for field in form %}{% if field.name != "work_categories" and field.name != "payment_categories" %}
+    <div class="field{% if field.name == 'enabled' %} check{% endif %}">
+      {% if field.name == "enabled" %}<label>{{ field }} {{ field.label|capfirst }}</label>
+      {% else %}<label for="{{ field.id_for_label }}">{{ field.label|capfirst }}</label>{{ field }}{% endif %}
+      {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+      {{ field.errors }}
+    </div>
+  {% endif %}{% endfor %}
+  </div>
+  <div class="field">
+    <label>{{ form.work_categories.label|capfirst }}</label>
+    <div class="check-list">{{ form.work_categories }}</div>
+    <div class="help">{{ form.work_categories.help_text }}</div>
+    {{ form.work_categories.errors }}
+  </div>
+  <div class="field">
+    <label>{{ form.payment_categories.label|capfirst }}</label>
+    <div class="check-list">{{ form.payment_categories }}</div>
+    <div class="help">{{ form.payment_categories.help_text }}</div>
+    {{ form.payment_categories.errors }}
+  </div>
+  <button type="submit" class="btn block">{% translate "Save" %}</button>
+</form>
+{% endblock %}

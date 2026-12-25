@@ -1,0 +1,17 @@
+{% load i18n %}{# Review: what earlier movements with the same bank text had (ledger/suggest.py, like_before). Nothing changes until Use. #}
+<div class="like">
+  <div class="like-head">💡 {% if like.sure %}{% translate "Like before" %}{% else %}{% translate "Before it was one of these" %}{% endif %}{% if like.other_account %} <span class="muted">({% translate "seen on another account" %})</span>{% endif %}</div>
+  {% if like.mixed %}{% include "ledger/_like_mixed.html" %}{% endif %}
+  {% for c in like.choices|slice:":12" %}
+  <div class="like-choice">
+    <span>{% if c.description %}<b>{{ c.description }}</b>{% if c.category %} · {% endif %}{% endif %}{% if c.category %}{{ c.category.display_icon }} {{ c.category }}{% endif %}
+      <span class="muted">· {% blocktranslate count n=c.count %}{{ n }} time{% plural %}{{ n }} times{% endblocktranslate %}, {% translate "last" %} {{ c.last|date:"SHORT_DATE_FORMAT" }}</span>
+      {% if c.confirmed %}<span class="badge accent" title="{% translate 'Confirmed on Review' %}">✓ {% if c.confirmed == c.count %}{% translate "all confirmed" %}{% else %}{% blocktranslate with n=c.confirmed %}{{ n }} confirmed{% endblocktranslate %}{% endif %}</span>{% else %}<span class="badge" title="{% translate 'Not checked yet: may still be what the import guessed' %}">{% translate "none confirmed" %}</span>{% endif %}</span>
+    <span class="like-btns">
+      <button class="btn ghost small" name="use_like" value="{{ tx.pk }}:{{ forloop.counter0 }}">{% translate "Use" %}</button>
+      {% if like.alike > 1 %}<button class="btn ghost small" name="use_like_all" value="{{ tx.pk }}:{{ forloop.counter0 }}"
+        onclick="return confirm('{% blocktranslate with n=like.alike asvar q %}Give this to all {{ n }} uncategorised movements of this account with the same bank text?{% endblocktranslate %}{{ q|escapejs }}')">{% blocktranslate with n=like.alike %}Use for all {{ n }}{% endblocktranslate %}</button>{% endif %}
+    </span>
+  </div>
+  {% endfor %}
+</div>

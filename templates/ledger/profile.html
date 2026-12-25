@@ -1,0 +1,100 @@
+{% extends "base.html" %}{% load i18n static %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Profile" %}</h1>
+    <div class="sub">{{ user.get_username }}</div>
+  </div>
+</div>
+
+<form method="post" class="card">
+  {% csrf_token %}
+  {% for field in form %}
+    <div class="field">
+      <label for="{{ field.id_for_label }}">{{ field.label|capfirst }}</label>
+      {{ field }}
+      {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+      {{ field.errors }}
+    </div>
+  {% endfor %}
+  <button type="submit" class="btn block">{% translate "Save" %}</button>
+</form>
+
+<div class="card more-links">
+  {% for item in nav_items %}{% if item not in mobile_items and item.key != "profile" %}
+  <a class="btn ghost" href="{% url item.url %}"><svg class="icon"><use href="#i-{{ item.icon }}"/></svg>{{ item.label }}</a>
+  {% endif %}{% endfor %}
+</div>
+
+<div class="card">
+  <div class="label">{% translate "Widgets" %}</div>
+  <p class="muted small">{% translate "A key lets a home-screen widget read your net worth and this month's spending (nothing else). iPhone: Scriptable app with the script below. Android: KWGT or any app that can read a web address." %}</p>
+  {% if new_key %}
+    <div class="alert warning"><svg class="icon"><use href="#i-alert"/></svg>
+      <div>{% translate "Copy it now: the key is shown only this time." %}</div></div>
+    <div class="label">{% translate "iPhone" %}</div>
+    <ol class="steps small">
+      <li>{% translate "Install Scriptable (free) from the App Store." %}</li>
+      <li>{% translate "Tap Copy script below." %}</li>
+      <li>{% translate "In Scriptable tap +, paste, and name the script Money (tap the title at the top). Tap Done." %}</li>
+      <li>{% translate "On the home screen: long-press an empty spot › + (top left) › Scriptable › choose the size › Add widget." %}</li>
+      <li>{% translate "Long-press the new widget › Edit Widget › Script: Money. Tapping the widget opens New transaction." %}</li>
+    </ol>
+    <textarea class="script-box" id="widget-script" readonly rows="6" aria-label="{% translate 'Widget script' %}">{{ widget_script }}</textarea>
+    <button type="button" class="btn block" id="copy-script"><svg class="icon"><use href="#i-check"/></svg>{% translate "Copy script" %}</button>
+    <p class="muted small" id="copy-done" hidden>✓ {% translate "Copied: now paste it in Scriptable." %}</p>
+    <div class="label" style="margin-top:12px">{% translate "Android or other apps" %}</div>
+    <p class="muted small">{% translate "Address" %}: <code>{{ request.scheme }}://{{ request.get_host }}{% url 'api_summary' %}?key=…</code> · {% translate "Key" %}:</p>
+    <div class="key-box">{{ new_key }}</div>
+  {% endif %}
+  <ul class="list">
+    {% for k in keys %}
+      <li class="row">
+        <div class="main"><div class="title">{{ k.name }}</div>
+          <div class="meta">{% translate "Created" %} {{ k.created_at|date:"SHORT_DATE_FORMAT" }}{% if k.last_used %} · {% translate "last used" %} {{ k.last_used|date:"SHORT_DATETIME_FORMAT" }}{% endif %}</div></div>
+        <form method="post">{% csrf_token %}<button class="btn danger small" name="revoke_key" value="{{ k.pk }}">{% translate "Revoke" %}</button></form>
+      </li>
+    {% endfor %}
+  </ul>
+  <form method="post" class="say" style="margin-top:10px">
+    {% csrf_token %}
+    <input type="text" name="key_name" maxlength="60" placeholder="{% translate 'Name, e.g. iPhone widget' %}" aria-label="{% translate 'Key name' %}">
+    <button class="btn small" name="new_key" value="1">{% translate "Create key" %}</button>
+  </form>
+  <p class="muted small">{% translate "Create a key to get the iPhone script already filled in with your address and key." %}
+    <a href="{% static 'widget/money-widget.js' %}">{% translate "Script without key (to fill in by hand)" %}</a></p>
+</div>
+
+{% if status %}{% include "ledger/_app_status.html" %}{% endif %}
+
+<div class="grid two">
+  {% if user.is_staff %}
+  <a class="btn ghost" href="{% url 'admin:index' %}"><svg class="icon"><use href="#i-settings"/></svg>{% translate "Administration" %}</a>
+  {% endif %}
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="btn danger block"><svg class="icon"><use href="#i-logout"/></svg>{% translate "Log out" %}</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const button = document.getElementById("copy-script");
+  const box = document.getElementById("widget-script");
+  if (!button || !box) return;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(box.value);
+    } catch (e) {                      // older iPhones: select and copy
+      box.focus();
+      box.setSelectionRange(0, box.value.length);
+      document.execCommand("copy");
+    }
+    document.getElementById("copy-done").hidden = false;
+  });
+})();
+</script>
+{% endblock %}

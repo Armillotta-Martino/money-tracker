@@ -1,0 +1,149 @@
+{% extends "base.html" %}{% load i18n %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Edit movement" %}</h1>
+    {% if came_from %}<div class="sub"><a href="{% url 'transaction_edit' came_from %}?next={{ next|urlencode }}{% if in_panel %}&panel=1{% endif %}">‹ {% translate "Back" %}</a></div>
+    {% elif not in_panel %}<div class="sub"><a href="{{ next }}">‹ {% translate "Back" %}</a></div>{% endif %}
+  </div>
+</div>
+
+{% if imported %}
+<div class="alert info"><svg class="icon"><use href="#i-info"/></svg>
+  <div>{% translate "This movement comes from a bank statement or the Sheets. Changing date or amount makes it differ from the bank: usually only description, category and note need editing." %}</div></div>
+{% endif %}
+
+<form method="post" class="card">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {{ form.non_field_errors }}
+  <div class="segmented">{% for radio in form.direction %}{{ radio }}{% endfor %}</div>
+  <div class="grid two">
+    <div class="field"><label for="{{ form.amount_abs.id_for_label }}">{{ form.amount_abs.label }} ({{ tx.account.currency }})</label>{{ form.amount_abs }}{{ form.amount_abs.errors }}</div>
+    <div class="field"><label for="{{ form.date.id_for_label }}">{{ form.date.label }} <span class="muted small">· {% translate "time if you want" %}</span></label>
+      <div class="date-time">{{ form.date }}{{ form.time }}</div>{{ form.date.errors }}{{ form.time.errors }}</div>
+  </div>
+  <div class="field"><label for="{{ form.account.id_for_label }}">{{ form.account.label }}</label>{{ form.account }}{{ form.account.errors }}</div>
+  <div class="field"><label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>{{ form.description }}{{ form.description.errors }}
+    {% if tx.translated %}<div class="help">🌐 {{ tx.shown_description }}</div>{% endif %}
+    {% if like %}<div class="help"><a href="#earlier">💡 {% blocktranslate count n=like.total %}See {{ n }} earlier one like this{% plural %}See {{ n }} earlier ones like this{% endblocktranslate %} ↓</a></div>{% endif %}</div>
+  <div class="label">{{ form.category.label }}</div>
+  {% include "ledger/_category_picker.html" with field=form.category %}{{ form.category.errors }}
+  <details class="more" {% if tx.original_currency != tx.account.currency or form.original_abs.errors %}open{% endif %}>
+    <summary>{% translate "Paid in another currency?" %}</summary>
+    <div class="grid two">
+      <div class="field"><label for="{{ form.original_abs.id_for_label }}">{{ form.original_abs.label }}</label>{{ form.original_abs }}<div class="help">{{ form.original_abs.help_text }}</div>{{ form.original_abs.errors }}</div>
+      <div class="field"><label for="{{ form.original_currency.id_for_label }}">{{ form.original_currency.label }}</label>{{ form.original_currency }}</div>
+    </div>
+  </details>
+  <div class="field"><label for="{{ form.who.id_for_label }}">{{ form.who.label }}</label>{{ form.who }}<div class="help">{{ form.who.help_text }}</div>{{ form.who.errors }}</div>
+  <div class="field"><label for="{{ form.tags_text.id_for_label }}">{{ form.tags_text.label }}</label>{{ form.tags_text }}<div class="help">{{ form.tags_text.help_text }}</div>{{ form.tags_text.errors }}
+    <datalist id="tag-names">{% for name in tag_names %}<option value="{{ name }}">{% endfor %}</datalist>
+    {% if tag_names %}<div class="tag-suggest">{% for name in tag_names|slice:":12" %}<button type="button" class="chip tag" data-tag="{{ name }}">#{{ name }}</button>{% endfor %}</div>{% endif %}</div>
+  <div class="field"><label for="{{ form.note.id_for_label }}">{{ form.note.label }}</label>{{ form.note }}</div>
+  {% if tx.payee %}<p class="small">{% translate "Paid to (from the bank's email)" %}: <strong>{{ tx.payee }}</strong></p>{% endif %}
+  {% if tx.bank_description %}<p class="muted small">{% translate "Bank text" %}: {{ tx.shown_bank|default:tx.bank_description }}{% if tx.bank_translated %}<br>🌐 {% translate "Original" %}: {{ tx.bank_description }}{% endif %}</p>{% endif %}
+  {% if form.checked %}<label class="check-line"><input type="checkbox" name="{{ form.checked.html_name }}" id="{{ form.checked.id_for_label }}"{% if form.checked.value %} checked{% endif %}> ✓ {{ form.checked.label }}</label>{% endif %}
+  {% if alike %}<label class="check-line apply-alike"><input type="checkbox" name="apply_alike" value="1">
+    <span>{% blocktranslate count n=alike %}Also give this category to the other unconfirmed movement of this account with the same bank text (and this description, if it has none of its own){% plural %}Also give this category to the {{ n }} other unconfirmed movements of this account with the same bank text (and this description, to those with none of their own){% endblocktranslate %}</span></label>{% endif %}
+  {% if same %}<label class="check-line apply-alike"><input type="checkbox" name="unify_alike" value="1"
+      data-confirm-submit="{% blocktranslate count n=same asvar q %}Change the other movement with this bank text too?{% plural %}Change all {{ n }} other movements with this bank text too?{% endblocktranslate %}{{ q }}">
+    <span>{% if form.checked %}{% blocktranslate count n=same %}Make the other movement of this account with the same bank text the same as this one: description, category, who spent it and Confirmed (even if already confirmed){% plural %}Make all {{ n }} other movements of this account with the same bank text the same as this one: description, category, who spent it and Confirmed (even those already confirmed){% endblocktranslate %}{% else %}{% blocktranslate count n=same %}Make the other movement of this account with the same bank text the same as this one: description, category and who spent it{% plural %}Make all {{ n }} other movements of this account with the same bank text the same as this one: description, category and who spent it{% endblocktranslate %}{% endif %}</span></label>{% endif %}
+  <button type="submit" class="btn block">{% translate "Save" %}</button>
+</form>
+
+{% if like %}
+{# Earlier movements with the same bank text: Use fills the form above, Save keeps it. #}
+<div class="card" id="earlier">
+  <div class="label">💡 {% if tx.bank_description %}{% translate "Earlier with the same bank text" %}{% else %}{% translate "Earlier with the same description" %}{% endif %}{% if like.other_account %} <span class="muted small">({% translate "seen on another account" %})</span>{% endif %}</div>
+  {% if like.mixed %}
+  {# Every answer once, most used first: pick one; the movements themselves follow. #}
+  {% include "ledger/_like_mixed.html" %}
+  <ul class="earlier-list like-answers">
+    {% for c in like.choices %}
+    <li><span>{% if c.description %}<b>{{ c.description }}</b>{% else %}<span class="muted">{% translate "(no description)" %}</span>{% endif %}{% if c.category %} · {{ c.category.display_icon }} {{ c.category }}{% endif %}
+      <span class="muted">· {% blocktranslate count n=c.count %}{{ n }} time{% plural %}{{ n }} times{% endblocktranslate %}, {% translate "last" %} {{ c.last|date:"SHORT_DATE_FORMAT" }}</span>
+      {% if c.confirmed %}<span class="badge accent">✓ {% if c.confirmed == c.count %}{% translate "all confirmed" %}{% else %}{% blocktranslate with n=c.confirmed %}{{ n }} confirmed{% endblocktranslate %}{% endif %}</span>{% endif %}</span>
+      <button type="button" class="btn ghost small use-earlier" data-description="{{ c.description }}" data-category="{{ c.category.pk|default:'' }}">{% translate "Use" %}</button></li>
+    {% endfor %}
+  </ul>
+  <div class="label">{% translate "The movements" %}</div>
+  {% endif %}
+  <ul class="earlier-list">
+    {% for pk, day, amount, currency, description, category, checked in like.earlier %}
+    <li>
+      {% if pk in earlier_editable %}<a class="earlier-open" href="{% url 'transaction_edit' pk %}?next={{ next|urlencode }}&from={{ tx.pk }}{% if in_panel %}&panel=1{% endif %}">
+      {% else %}<a class="earlier-open" href="{% url 'transaction_detail' pk %}?next={{ request.get_full_path|urlencode }}" target="_top">{% endif %}
+        <span class="muted">{{ day|date:"SHORT_DATE_FORMAT" }} · {{ amount|floatformat:"2g" }} {{ currency }}</span>
+        {% if checked %}<span class="badge accent" title="{% translate 'Confirmed on Review' %}">✓ {% translate "Confirmed" %}</span>{% else %}<span class="badge" title="{% translate 'Not checked yet: may still be what the import guessed' %}">{% translate "To check" %}</span>{% endif %}<br>
+        {% if description %}<b>{{ description }}</b>{% if category %} · {% endif %}{% endif %}{% if category %}{{ category.display_icon }} {{ category }}{% endif %} ›</a>
+      <button type="button" class="btn ghost small use-earlier" data-description="{{ description }}" data-category="{{ category.pk|default:'' }}">{% translate "Use" %}</button>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if like.total > like.earlier|length %}<p class="small"><a href="{{ earlier_all_url }}">{% blocktranslate count n=like.total %}Show all {{ n }}{% plural %}Show all {{ n }}{% endblocktranslate %} ↓</a></p>{% endif %}
+  <p class="muted small">{% translate "Use fills in the description and category above; nothing is saved until you press Save." %}</p>
+</div>
+{% endif %}
+
+{% if peer_visible %}
+<div class="card">
+  <div class="label">{% translate "Transfer between own accounts" %}</div>
+  <p class="small">{% if tx.amount < 0 %}→{% else %}←{% endif %} {{ tx.transfer_peer.account.name }} · {{ tx.transfer_peer.date|date:"SHORT_DATE_FORMAT" }} · {{ tx.transfer_peer.amount|floatformat:"2g" }} {{ tx.transfer_peer.account.currency }}</p>
+  <form method="post" action="{% url 'transfers' %}">{% csrf_token %}
+    <input type="hidden" name="tx" value="{{ tx.pk }}">
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="btn ghost small" name="action" value="unlink">{% translate "Unlink" %}</button>
+  </form>
+</div>
+{% elif link_options or other_side_accounts %}
+<details class="card">
+  <summary class="label">🔁 {% translate "Moved between own accounts?" %}</summary>
+  <p class="muted small">{% blocktranslate with days=link_days %}If this is money moved between own accounts, choose the other side of it: movements of the other accounts going the other way, up to {{ days }} days apart, closest amount first.{% endblocktranslate %}</p>
+  {% if link_options %}
+  <ul class="earlier-list">
+    {% for o in link_options %}
+    <li>
+      <span><span class="muted">{{ o.tx.date|date:"SHORT_DATE_FORMAT" }} · {{ o.tx.account.name }}</span><br>
+        <b class="amount">{{ o.tx.amount|floatformat:"2g" }} {{ o.tx.account.currency }}</b>
+        {% if o.off is not None %}<span class="muted small">({% if o.off > 0 %}+{% endif %}{{ o.off }}%)</span>{% endif %}
+        · {{ o.tx.description|default:o.tx.bank_description|truncatechars:50 }}{% if o.tx.category %} · {{ o.tx.category.display_icon }} {{ o.tx.category }}{% endif %}</span>
+      <form method="post" action="{% url 'transfers' %}">{% csrf_token %}
+        {% if tx.amount < 0 %}<input type="hidden" name="out" value="{{ tx.pk }}"><input type="hidden" name="in" value="{{ o.tx.pk }}">
+        {% else %}<input type="hidden" name="out" value="{{ o.tx.pk }}"><input type="hidden" name="in" value="{{ tx.pk }}">{% endif %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="btn ghost small" name="action" value="link">{% translate "Link" %}</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if other_side_accounts %}
+  {# Not in the app (e.g. cash from an ATM into the wallet): create it. #}
+  <form method="post" action="{% url 'transfers' %}" class="other-side">{% csrf_token %}
+    <input type="hidden" name="tx" value="{{ tx.pk }}">
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <div class="label">{% if tx.amount < 0 %}{% translate "Moved to another account" %}{% else %}{% translate "Came from another account" %}{% endif %}</div>
+    <div class="grid two">
+      <div class="field"><label for="other-account">{% translate "Account" %}</label>
+        <select name="account" id="other-account" required>
+          {% for a in other_side_accounts %}<option value="{{ a.pk }}"{% if a.pk == other_side_default %} selected{% endif %}>{{ a.name }} ({{ a.currency }})</option>{% endfor %}
+        </select></div>
+      <div class="field"><label for="other-amount">{% translate "Amount there (optional)" %}</label>
+        <input type="text" name="amount" id="other-amount" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <p class="muted small">{% translate "For money not in the app yet, e.g. cash taken at an ATM into the cash wallet: the movement there is created and linked. Leave the amount empty for the same amount (or that day's exchange rate)." %}</p>
+    <button class="btn ghost small" name="action" value="create_other_side">{% translate "Create and link" %}</button>
+  </form>
+  {% endif %}
+  <p class="muted small">{% translate "Both get the category Banks › Giroconto, unless they already have a transfer category. Unlink undoes it." %}</p>
+</details>
+{% endif %}
+
+<form method="post" onsubmit="return confirm('{% translate "Delete this movement?" as q %}{{ q|escapejs }}')">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button type="submit" name="delete" value="1" class="btn danger block">{% translate "Delete" %}</button>
+</form>
+{% endblock %}

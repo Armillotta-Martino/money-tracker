@@ -1,0 +1,189 @@
+{% extends "base.html" %}{% load i18n %}{% load columns %}
+{% block main_class %}wide{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Net worth" %}</h1>
+    <div class="sub">{% if is_today %}{% translate "Today" %}{% else %}{{ on_date|date:"j F Y" }}{% endif %}</div>
+  </div>
+  <form method="get" class="report-options">
+    <input type="hidden" name="range" value="{{ range }}">
+    <select name="currency" aria-label="{% translate 'Currency' %}" onchange="this.form.submit()">
+      {% for c in currencies %}<option {% if c == target %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+    {% if show_scope %}
+    <select name="scope" aria-label="{% translate 'Accounts' %}" onchange="this.form.submit()">
+      <option value="mine" {% if scope == "mine" %}selected{% endif %}>{% translate "My accounts" %}</option>
+      <option value="all" {% if scope == "all" %}selected{% endif %}>{% translate "All accounts" %}</option>
+    </select>
+    {% endif %}
+    <noscript><button class="btn small">{% translate "Show" %}</button></noscript>
+  </form>
+</div>
+
+{% if now.missing %}
+<div class="alert warning"><svg class="icon"><use href="#i-alert"/></svg>
+  <div>{% blocktranslate with c=now.missing|join:", " %}No price or exchange rate for {{ c }}: not included.{% endblocktranslate %}</div></div>
+{% endif %}
+
+<div class="nw-top">
+<div class="card hero">
+  <div class="label">{% translate "Net worth" %}</div>
+  <div class="big amount">{{ now.total|floatformat:"2g" }} {{ target }}</div>
+  <div class="split">
+    <div><div class="k">{% translate "Since last month" %}</div><div class="v amount">{% if change_month is not None %}{% if change_month >= 0 %}+{% endif %}{{ change_month|floatformat:"0g" }}{% else %}–{% endif %}</div></div>
+    <div><div class="k">{% translate "In 12 months" %}</div><div class="v amount">{% if change_year is not None %}{% if change_year >= 0 %}+{% endif %}{{ change_year|floatformat:"0g" }}{% else %}–{% endif %}</div></div>
+  </div>
+  {% if not goal %}<div class="hero-note"><a class="hero-link small" href="{% url 'net_worth_goal' %}">+ {% translate "Set a goal" %}</a></div>{% endif %}
+</div>
+
+<div class="stats nw-stats">
+  <div class="stat"><div class="k">{% translate "Cash" %}</div><div class="v amount">{{ now.cash|floatformat:"0g" }}</div></div>
+  <div class="stat"><div class="k">{% translate "Investments" %}</div><div class="v amount">{{ now.investments|floatformat:"0g" }}</div></div>
+  <div class="stat"><div class="k">{% translate "Assets" %}</div><div class="v amount">{{ now.assets_total|floatformat:"0g" }}</div></div>
+  <a class="stat" id="taxes" href="{% url 'work_taxes' %}" title="{% translate 'Work taxes still to pay this year and next year, plus the capital gain tax. Estimates.' %}"><div class="k">{% translate "Taxes" %}</div><div class="v amount {% if taxes.total %}neg{% endif %}">{% if taxes.total %}−{% endif %}{{ taxes.total|floatformat:"0g" }}</div></a>
+</div>
+</div>
+
+{% if goal %}{% include "ledger/_net_worth_goal.html" with g=goal_progress %}{% endif %}
+
+{% if chart %}
+<div class="card">
+  <div class="card-title">
+    <div>
+      <div class="label">{% translate "Month by month" %}</div>
+      <div class="muted small">{% blocktranslate %}In {{ target }}. Tap a month to see what it was made of.{% endblocktranslate %}</div>
+    </div>
+    <nav class="chips" aria-label="{% translate 'Period' %}" style="margin:0">
+      <a class="chip{% if range == '1y' %} selected{% endif %}" href="?range=1y&currency={{ target }}&scope={{ scope }}">1Y</a>
+      <a class="chip{% if range == '3y' %} selected{% endif %}" href="?range=3y&currency={{ target }}&scope={{ scope }}">3Y</a>
+      <a class="chip{% if range == '5y' %} selected{% endif %}" href="?range=5y&currency={{ target }}&scope={{ scope }}">5Y</a>
+      <a class="chip{% if range == 'all' %} selected{% endif %}" href="?range=all&currency={{ target }}&scope={{ scope }}">{% translate "All" %}</a>
+    </nav>
+  </div>
+  <div class="chart-wrap" id="nw-chart">
+    <svg class="chart line-chart" viewBox="0 0 {{ chart.w }} {{ chart.h }}" role="img" aria-label="{% translate 'Net worth month by month' %}">
+      {% for t in chart.ticks %}
+        <line class="grid{% if t.zero %} base{% endif %}" x1="{{ chart.left }}" x2="{{ chart.right }}" y1="{{ t.y }}" y2="{{ t.y }}"/>
+        <text class="tick" x="{{ chart.left|add:-8 }}" y="{{ t.y }}" text-anchor="end" dominant-baseline="middle">{{ t.value|floatformat:"0g" }}</text>
+      {% endfor %}
+      <path class="area" d="{{ chart.area }}"/>
+      <path class="line" d="{{ chart.line }}"/>
+      {% if chart.goal %}
+        <line class="goal-line" x1="{{ chart.left }}" x2="{{ chart.right }}" y1="{{ chart.goal.y }}" y2="{{ chart.goal.y }}"/>
+        <text class="goal-name" x="{{ chart.right }}" y="{{ chart.goal.text_y }}" text-anchor="end">{% translate "Goal" %} {{ chart.goal.value|floatformat:"0g" }}</text>
+      {% endif %}
+      {% for l in chart.labels %}
+        <text class="month-label" x="{{ l.x }}" y="{{ chart.label_y }}" text-anchor="middle">{% if l.year_only %}{{ l.date|date:"Y" }}{% else %}{{ l.date|date:"M" }}{% endif %}</text>
+      {% endfor %}
+      {% for h in chart.hits %}
+        <a href="?month={{ h.date|date:'Y-m' }}&range={{ range }}&currency={{ target }}&scope={{ scope }}#detail" class="hit-link{% if h.date == on_date %} current{% endif %}">
+          <rect class="hit" x="{{ h.x }}" y="{{ chart.top }}" width="{{ h.w }}" height="{{ chart.bottom|add:-12 }}"
+                data-tip="{{ h.date|date:'F Y' }}: {{ h.value|floatformat:'0g' }} {{ target }}"/>
+          <circle class="dot" cx="{{ h.cx }}" cy="{{ h.cy }}" r="4"/>
+        </a>
+      {% endfor %}
+    </svg>
+    <div class="tooltip" id="chart-tip" hidden></div>
+  </div>
+</div>
+{% endif %}
+
+<h2 id="detail">{% if is_today %}{% translate "What it is made of today" %}{% else %}{% blocktranslate with d=on_date|date:"F Y" %}What it was made of at the end of {{ d }}{% endblocktranslate %}{% endif %}</h2>
+
+<div class="grid two">
+  <div class="card">
+    <div class="card-title"><div class="label">{% translate "Cash" %}</div><b class="amount">{{ now.cash|floatformat:"2g" }}</b></div>
+    <ul class="list">
+      {% for a, bal, v in accounts %}
+      <li class="row">
+        <a class="main" href="{% url 'transactions' %}?account={{ a.pk }}">
+          <div class="title">{{ a.name }}</div>
+          <div class="meta">{{ bal|floatformat:"2g" }} {{ a.currency }}</div>
+        </a>
+        <span class="end amount {% if v < 0 %}neg{% endif %}">{% if v is None %}–{% else %}{{ v|floatformat:"2g" }}{% endif %}</span>
+      </li>
+      {% empty %}<li class="muted">{% translate "No money in the accounts." %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="label">{% translate "Assets" %}</div><b class="amount">{{ now.assets_total|floatformat:"2g" }}</b></div>
+    <ul class="list">
+      {% for a, v in assets %}
+      <li class="row">
+        <div class="main"><div class="title">{{ a.name }}</div>
+          <div class="meta">{% blocktranslate with p=a.price|floatformat:"0g" c=a.currency y=a.purchase_date|date:"Y" %}Bought for {{ p }} {{ c }} in {{ y }}{% endblocktranslate %}</div></div>
+        <span class="end amount">{{ v|floatformat:"2g" }}</span>
+      </li>
+      {% empty %}<li class="muted">{% translate "No depreciating assets." %}</li>
+      {% endfor %}
+    </ul>
+    <a class="btn ghost small" href="{% url 'assets' %}">{% translate "Manage assets" %} ›</a>
+  </div>
+</div>
+
+<h2>{% translate "Investments" %}
+  {% if can_trade %}<a class="small" style="float:right;text-transform:none" href="{% url 'trades' %}">{% translate "Trades" %} ›</a>{% endif %}</h2>
+{% if positions %}{% column_picker "positions" %}{% endif %}{% columns_of "positions" as cols %}
+<div class="card flat table-card">
+  {% if positions %}
+  <div class="table-scroll">
+    <table class="recap positions">
+      <thead><tr>
+        <th class="sticky">{% translate "Instrument" %}</th>
+        {% if cols.lots %}<th>{% translate "Lots" %}</th>{% endif %}
+        {% if cols.avg_price %}<th>{% translate "Avg. price" %}</th>{% endif %}
+        {% if cols.price %}<th>{% translate "Price" %}</th>{% endif %}
+        {% if cols.margin %}<th>{% translate "Margin" %}</th>{% endif %}
+        {% if cols.pl %}<th>{% translate "Profit / loss" %}</th>{% endif %}
+        {% if cols.overnight %}<th title="{% translate 'Estimated from the fee rules' %}">{% translate "Overnight / night" %}</th>{% endif %}
+        {% if cols.value %}<th>{% translate "Value" %}</th>{% endif %}
+      </tr></thead>
+      <tbody>
+      {% for r in positions %}
+        <tr>
+          <th class="sticky">{{ r.p.instrument.name }} <span class="muted small">{{ r.p.instrument.get_kind_display }}</span></th>
+          {% if cols.lots %}<td class="amount">{{ r.p.lots|floatformat:"-4" }}</td>{% endif %}
+          {% if cols.avg_price %}<td class="amount">{% if r.p.average_price %}{{ r.p.average_price|floatformat:"2g" }}{% else %}–{% endif %}</td>{% endif %}
+          {% if cols.price %}<td class="amount">{% if r.p.price %}{{ r.p.price|floatformat:"2g" }} {{ r.p.instrument.currency }}{% if r.p.stale %} <span class="badge warn" title="{{ r.p.price_date }}">{{ r.p.price_date|date:"SHORT_DATE_FORMAT" }}</span>{% endif %}{% else %}<span class="badge warn">{% translate "no price" %}</span>{% endif %}</td>{% endif %}
+          {% if cols.margin %}<td class="amount">{% if r.p.instrument.is_leveraged %}{{ r.margin|floatformat:"2g" }}{% else %}–{% endif %}</td>{% endif %}
+          {% if cols.pl %}<td class="amount {% if r.pl < 0 %}neg{% elif r.pl > 0 %}pos{% endif %}">{% if r.p.instrument.is_leveraged %}{{ r.pl|floatformat:"2g" }}{% else %}–{% endif %}</td>{% endif %}
+          {% if cols.overnight %}<td class="amount {% if r.p.overnight_day > 0 %}neg{% elif r.p.overnight_day < 0 %}pos{% endif %}">{% if r.p.overnight_day %}{{ r.p.overnight_day|floatformat:"2g" }}{% else %}–{% endif %}{% if r.p.overnight_explain %}<div class="muted small">{{ r.p.overnight_explain }}</div>{% endif %}</td>{% endif %}
+          {% if cols.value %}<td class="amount total">{{ r.value|floatformat:"2g" }}</td>{% endif %}
+        </tr>
+      {% endfor %}
+      </tbody>
+      {% if now.tax and cols.value %}
+      <tfoot><tr><th class="sticky">{% translate "Capital gain tax" %}</th>{% if cols.lots %}<td></td>{% endif %}{% if cols.avg_price %}<td></td>{% endif %}{% if cols.price %}<td></td>{% endif %}{% if cols.margin %}<td></td>{% endif %}{% if cols.pl %}<td></td>{% endif %}{% if cols.overnight %}<td></td>{% endif %}{% if cols.value %}<td class="amount neg">{{ now.tax_total|floatformat:"2g" }}</td>{% endif %}</tr></tfoot>
+      {% endif %}
+    </table>
+  </div>
+  <p class="muted small table-note">{% translate "CFDs and futures count as margin + profit/loss. Tax: 26% of the open profit minus the losses you can still use, plus the tax of the last two months not yet charged." %}</p>
+  {% else %}
+  <p class="muted table-note">{% translate "No open positions." %}</p>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  var wrap = document.getElementById("nw-chart");
+  if (!wrap) return;
+  var tip = document.getElementById("chart-tip");
+  wrap.addEventListener("pointermove", function (e) {
+    var t = e.target.getAttribute && e.target.getAttribute("data-tip");
+    if (!t) { tip.hidden = true; return; }
+    tip.textContent = t;
+    tip.hidden = false;
+    var box = wrap.getBoundingClientRect();
+    tip.style.left = Math.min(Math.max(e.clientX - box.left, 80), box.width - 80) + "px";
+    tip.style.top = (e.clientY - box.top - 12) + "px";
+  });
+  wrap.addEventListener("pointerleave", function () { tip.hidden = true; });
+  if (wrap.scrollWidth > wrap.clientWidth) wrap.scrollLeft = wrap.scrollWidth;
+})();
+</script>
+{% endblock %}

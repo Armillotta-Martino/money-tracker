@@ -1,0 +1,71 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% if cat.pk %}{{ cat.display_icon }} {{ cat.name }}{% elif cat.parent %}{% translate "New specific category" %}{% else %}{% translate "New general category" %}{% endif %}</h1>
+    <div class="sub"><a href="{% url 'categories' %}">‹ {% translate "Categories" %}</a></div>
+  </div>
+</div>
+
+<form method="post" class="card">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="grid two">
+    {% for field in form %}
+      {% if field.field.widget.input_type != "checkbox" %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label|capfirst }}</label>{{ field }}
+        {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+        {{ field.errors }}
+      </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <div class="label" style="margin-top:12px">{% translate "How it counts" %}</div>
+  {% for field in form %}
+    {% if field.field.widget.input_type == "checkbox" %}
+    <div class="field">
+      <label class="switch">{{ field }} {{ field.label|capfirst }}</label>
+      {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+    </div>
+    {% endif %}
+  {% endfor %}
+  <button type="submit" class="btn"><svg class="icon"><use href="#i-check"/></svg>{% translate "Save" %}</button>
+</form>
+
+{% if children %}
+<div class="card flat" style="margin-top:var(--gap)">
+  <div class="label" style="padding:12px 14px 0">{% translate "Specific categories" %}</div>
+  <ul class="list">
+    {% for c in children %}
+    <li class="row clickable"><span class="cat-icon">{{ c.display_icon }}</span>
+      <div class="main"><a class="title stretched" href="{% url 'category_edit' c.pk %}">{{ c.name }}</a>
+        <div class="meta">{% blocktranslate count n=c.used %}{{ n }} movement{% plural %}{{ n }} movements{% endblocktranslate %}</div></div>
+      <span class="end muted">›</span></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+{% if cat.pk %}
+<form method="post" class="card danger-zone" style="margin-top:var(--gap)"
+      onsubmit="return confirm('{% translate "Delete this category?" as q %}{{ q|escapejs }}')">
+  {% csrf_token %}
+  <div class="label">{% translate "Delete" %}</div>
+  {% if children %}
+    <p class="muted small">{% translate "It has specific categories: move or delete them first." %}</p>
+  {% else %}
+    {% if used %}
+    <div class="field">
+      <label for="move-to">{% blocktranslate count n=used %}Its {{ n }} movement goes to{% plural %}Its {{ n }} movements go to{% endblocktranslate %}</label>
+      <select id="move-to" name="move_to" required>
+        <option value="">–</option>
+        {% for t in targets %}<option value="{{ t.pk }}">{{ t.display_icon }} {{ t }}</option>{% endfor %}
+      </select>
+    </div>
+    {% endif %}
+    <button class="btn ghost danger" name="action" value="delete">{% translate "Delete" %}</button>
+  {% endif %}
+</form>
+{% endif %}
+{% endblock %}

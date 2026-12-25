@@ -1,0 +1,79 @@
+{% load i18n %}{# Top of Review when it is filtered on a bank document. #}
+<div class="card doc-review" id="doc-review">
+  <div class="doc-review-head">
+    <div>
+      <div class="label">{% translate "Reviewing a bank document" %}</div>
+      <div class="title"><svg class="icon"><use href="#i-file"/></svg> {{ doc.account.name }} · {{ doc.filename }}</div>
+      {% if doc_info.ok %}<div class="meta muted small">{{ doc_info.start|date:"SHORT_DATE_FORMAT" }} – {{ doc_info.end|date:"SHORT_DATE_FORMAT" }} · {% blocktranslate with t=doc_info.checked_at|date:"SHORT_DATETIME_FORMAT" %}checked {{ t }}{% endblocktranslate %}</div>{% endif %}
+    </div>
+    <div class="doc-review-links">
+      <a class="btn ghost small" href="{% url 'document_open' doc.pk %}" target="_blank" rel="noopener">{% translate "Open the file" %}</a>
+      {% if doc_info.check.protected %}
+      <form method="post" action="{% url 'document_check' doc.pk %}" class="pw-form">{% csrf_token %}
+        <input type="password" name="password" autocomplete="off" required aria-label="{% translate 'PDF password' %}" placeholder="{% translate 'PDF password' %}">
+        <button class="btn ghost small">{% translate "Check again" %}</button>
+      </form>
+      {% else %}<a class="btn ghost small" href="{% url 'document_check' doc.pk %}">{% translate "Check again" %}</a>{% endif %}
+      <a class="btn ghost small" href="{% url 'review' %}">{% translate "Close" %} ✕</a>
+    </div>
+  </div>
+
+  {% if not doc_info.ok %}
+  <div class="alert warning"><svg class="icon"><use href="#i-alert"/></svg><div>
+    {% if doc_info.reason == "password" %}{% translate "This PDF is protected by a password. Type it to check the file: it is used for this check only and never saved." %}
+    <form method="post" action="{% url 'document_check' doc.pk %}" class="pw-form">{% csrf_token %}
+      <input type="password" name="password" autocomplete="off" required aria-label="{% translate 'PDF password' %}" placeholder="{% translate 'PDF password' %}">
+      <button class="btn small">{% translate "Check" %}</button>
+    </form>
+    {% elif doc_info.reason == "empty" %}{% translate "The file has no movements." %}
+    {% elif doc_info.reason == "missing" %}{% translate "The file is missing on the server: delete this document and add it again." %}
+    {% else %}{% translate "This file cannot be read automatically yet (known: Fineco statement PDF and movements Excel, Hype statement PDF and movements Excel or CSV, Trade Republic CSV export, Bangkok Bank and KBank): open it and review the movements by date." %}{% endif %}
+  </div></div>
+  {% else %}
+  {% with c=doc_info.check %}
+  {% if c.other_account %}
+  <div class="alert warning"><svg class="icon"><use href="#i-alert"/></svg><div>
+    {% if c.other_account_name %}{% blocktranslate with ref=c.other_account name=c.other_account_name acc=doc.account.name %}This file is for account {{ ref }}, which is <b>{{ name }}</b>, not {{ acc }}: the comparison below is probably meaningless. Delete it here and add it to {{ name }}.{% endblocktranslate %}
+    {% else %}{% blocktranslate with ref=c.other_account acc=doc.account.name %}This file is for account {{ ref }}, not {{ acc }}.{% endblocktranslate %}{% endif %}
+  </div></div>
+  {% endif %}
+
+  <div class="doc-review-stats">
+    <span class="badge accent">✓ {% blocktranslate count n=doc_info.found %}{{ n }} in the file{% plural %}{{ n }} in the file{% endblocktranslate %}</span>
+    {% if c.different %}<span class="badge warn">≠ {% blocktranslate count n=c.different|length %}{{ n }} other amount{% plural %}{{ n }} other amount{% endblocktranslate %}</span>{% endif %}
+    {% if c.extra %}<span class="badge warn">✗ {% blocktranslate count n=c.extra %}{{ n }} not in the file{% plural %}{{ n }} not in the file{% endblocktranslate %}</span>{% endif %}
+    {% if c.missing %}<a class="badge warn" href="#doc-missing">{% blocktranslate count n=c.missing %}{{ n }} line of the file not in the app{% plural %}{{ n }} lines of the file not in the app{% endblocktranslate %}</a>{% endif %}
+    {% for b in doc_info.balances %}<span class="badge{% if b.same %} accent{% else %} warn{% endif %}">{{ b.label }}: {% if b.same %}✓ {{ b.file|floatformat:"2g" }}{% else %}{% translate "file" %} {{ b.file|floatformat:"2g" }} · {% translate "app" %} {{ b.app|floatformat:"2g" }}{% endif %}</span>{% endfor %}
+  </div>
+
+  {% if c.other_account %}{% elif not doc_info.open %}
+  <div class="alert success"><svg class="icon"><use href="#i-check"/></svg><div>{% translate "Reviewed: every movement of this file is confirmed." %}</div></div>
+  {% endif %}
+  {% if c.other_account %}{% elif doc_info.to_confirm %}
+  <form method="post" class="doc-confirm">{% csrf_token %}
+    <button class="btn" name="confirm_doc" value="1"><svg class="icon"><use href="#i-check"/></svg>{% blocktranslate count n=doc_info.to_confirm %}Confirm the {{ n }} movement found in the file{% plural %}Confirm the {{ n }} movements found in the file{% endblocktranslate %}</button>
+    <span class="muted small">{% translate "Same amount and date (or a few days apart) in the bank's file. Rows with another amount or not in the file stay to check." %}</span>
+  </form>
+  {% elif doc_info.found and doc_info.open %}
+  <p class="muted small">✓ {% blocktranslate count n=doc_info.open %}All the movements found in the file are confirmed: {{ n }} row with another amount or not in the file is left to check.{% plural %}All the movements found in the file are confirmed: {{ n }} rows with another amount or not in the file are left to check.{% endblocktranslate %}</p>
+  {% endif %}
+
+  {% if doc_info.missing %}
+  <details class="doc-missing" id="doc-missing">
+    <summary>{% blocktranslate count n=c.missing %}{{ n }} line of the file is not in the app{% plural %}{{ n }} lines of the file are not in the app{% endblocktranslate %}</summary>
+    <ul class="list">{% for l in doc_info.missing %}
+      <li class="row"><div class="main"><div class="title">{{ l.description|default:"—" }}</div><div class="meta">{{ l.date|date:"SHORT_DATE_FORMAT" }}</div></div>
+        <div class="end amount {% if l.amount < 0 %}neg{% else %}pos{% endif %}">{{ l.amount|floatformat:"2g" }}</div></li>
+    {% endfor %}</ul>
+    {% if not c.other_account %}
+    <form method="post" action="{% url 'document_import' doc.pk %}">{% csrf_token %}
+      {% if c.protected %}<input type="password" name="password" autocomplete="off" required aria-label="{% translate 'PDF password' %}" placeholder="{% translate 'PDF password' %}">{% endif %}
+      <button class="btn ghost small"><svg class="icon"><use href="#i-upload"/></svg>{% translate "Add them with Import" %}</button>
+      <span class="muted small">{% translate "Import shows a preview first: nothing is saved until you confirm." %}</span>
+    </form>
+    {% endif %}
+  </details>
+  {% endif %}
+  {% endwith %}
+  {% endif %}
+</div>
